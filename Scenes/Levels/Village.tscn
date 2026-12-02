@@ -3188,17 +3188,17 @@ roughness = 0.92
 radius = 0.34
 height = 0.68
 
-[sub_resource type="StandardMaterial3D" id="Material_strange_aura"]
-albedo_color = Color(0.28, 0.68, 1, 0.48)
-emission_enabled = true
-emission = Color(0.18, 0.58, 1, 1)
-emission_energy_multiplier = 0.65
-
 [sub_resource type="StandardMaterial3D" id="Material_owner_aura"]
 albedo_color = Color(1, 0.72, 0.28, 0.58)
 emission_enabled = true
 emission = Color(1, 0.68, 0.24, 1)
 emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Material_strange_aura"]
+albedo_color = Color(0.28, 0.68, 1, 0.48)
+emission_enabled = true
+emission = Color(0.18, 0.58, 1, 1)
+emission_energy_multiplier = 0.65
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger_wide"]
 size = Vector3(8, 2, 5)
@@ -23469,9 +23469,7 @@ interaction_id = "chapter1_car_tracks"
 required_quest_id = "Quest_02_InspectTracksWithCatVision"
 interaction_radius = 3.5
 requires_cat_vision_for_interaction = true
-one_shot_interaction = true
 interaction_hint = "E — Исследовать следы"
-cat_vision_required_hint = "Удерживай Q, чтобы использовать кошачье зрение"
 
 [node name="Visual" type="MeshInstance3D" parent="Chapter1/02_CarTracks_Investigation/OBJ_CarTracks" unique_id=259854964]
 mesh = SubResource("BoxMesh_tracks")
@@ -23481,13 +23479,12 @@ surface_material_override/0 = SubResource("Material_tracks")
 transform = Transform3D(0.9998816, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9998816, 0, -1.7637208, 0)
 omni_range = 3.5
 
-[node name="OBJ_OwnerAura_CarTracks" type="Node3D" parent="Chapter1/02_CarTracks_Investigation"]
+[node name="OBJ_OwnerAura_CarTracks" type="Node3D" parent="Chapter1/02_CarTracks_Investigation" unique_id=1861991153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 0.42, -8.45)
 script = ExtResource("27_sddaf")
 highlight_color = Color(0.14, 0.48, 1, 0.78)
-reveal_type = 0
 
-[node name="Visual" type="MeshInstance3D" parent="Chapter1/02_CarTracks_Investigation/OBJ_OwnerAura_CarTracks"]
+[node name="Visual" type="MeshInstance3D" parent="Chapter1/02_CarTracks_Investigation/OBJ_OwnerAura_CarTracks" unique_id=1150134860]
 mesh = SubResource("SphereMesh_aura")
 surface_material_override/0 = SubResource("Material_owner_aura")
 
@@ -23505,7 +23502,7 @@ surface_material_override/0 = SubResource("Material_strange_aura")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.839615, 0, -0.48098755)
 
 [node name="04_CatVisionTutorial" type="Node3D" parent="Chapter1" unique_id=1661967132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.539536, 0, 0.41770935)
+transform = Transform3D(0.1010883, 0, 0, 0, 1, 0, 0, 0, 0.21274215, -52.871628, 0, -11.570877)
 
 [node name="TR_CarTracksCatVision" type="Area3D" parent="Chapter1/04_CatVisionTutorial" unique_id=1361428354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.2, -9)
@@ -23529,7 +23526,7 @@ mesh = SubResource("SphereMesh_aura")
 surface_material_override/0 = SubResource("Material_owner_aura")
 
 [node name="05_OwnerAuraTrail_ToAnimalControl" type="Node3D" parent="Chapter1" unique_id=1996520608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.785202, 0, -27.553055)
+transform = Transform3D(0.018158913, 0, 0, 0, 1, 0, 0, 0, 1, -53.96283, 0, -22.581985)
 
 [node name="M_AuraTrail_01" type="Marker3D" parent="Chapter1/05_OwnerAuraTrail_ToAnimalControl" unique_id=1143194256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
@@ -23636,15 +23633,15 @@ mesh = SubResource("BoxMesh_car")
 surface_material_override/0 = SubResource("Material_car")
 
 [node name="07_JumpTutorial" type="Node3D" parent="Chapter1" unique_id=1982335417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.982513, 0, -66.60041)
+transform = Transform3D(0.4061892, 0, 0, 0, 1, 0, 0, 0, 1, -40.376976, 0, -66.60041)
 
 [node name="OBJ_LowFence_JumpTutorial" type="MeshInstance3D" parent="Chapter1/07_JumpTutorial" unique_id=1421380252]
-transform = Transform3D(1.8, 0, 0, 0, 0.35, 0, 0, 0, 0.18, 14, 0.2, 5)
+transform = Transform3D(1.8, 0, 0, 0, 0.35, 0, 0, 0, 0.18, 14, 0.2, 2.1694107)
 mesh = SubResource("BoxMesh_car")
 surface_material_override/0 = SubResource("Material_tracks")
 
 [node name="08_KindNeighbor_Purr" type="Node3D" parent="Chapter1" unique_id=1620864324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.76912, 0, -70.211525)
+transform = Transform3D(0.14369029, 0, 0, 0, 1, 0, 0, 0, 0.63039315, -22.87864, 0, -64.854)
 
 [node name="M_Neighbor" type="Marker3D" parent="Chapter1/08_KindNeighbor_Purr" unique_id=217460824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 8)
@@ -23670,7 +23667,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.9, 8)
 shape = SubResource("BoxShape3D_lnk3k")
 
 [node name="09_OtherCat_Dialogue" type="Node3D" parent="Chapter1" unique_id=2079464672]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.900101, 0, -65.493675)
+transform = Transform3D(0.1047042, 0, 0, 0, 1, 0, 0, 0, 1, -4.091591, 0, -65.493675)
 
 [node name="M_OtherCat" type="Marker3D" parent="Chapter1/09_OtherCat_Dialogue" unique_id=15176995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
@@ -23689,7 +23686,7 @@ shape = SubResource("SphereShape3D_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 
 [node name="10_OwnerAuraTrail_ToRoad" type="Node3D" parent="Chapter1" unique_id=426070315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -65.16416)
+transform = Transform3D(0.1784885, 0, 0, 0, 1, 0, 0, 0, 0.8663582, 5.7088394, 0, -64.35944)
 
 [node name="OBJ_OwnerAuraTrail_Road_01" type="Node3D" parent="Chapter1/10_OwnerAuraTrail_ToRoad" unique_id=740022011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0.18, 5)
@@ -23712,7 +23709,7 @@ mesh = SubResource("SphereMesh_aura")
 surface_material_override/0 = SubResource("Material_strange_aura")
 
 [node name="11_RoadCrossing" type="Node3D" parent="Chapter1" unique_id=645668784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.059105, 0, -64.34975)
+transform = Transform3D(0.2002325, 0, 0, 0, 1, 0, 0, 0, 1, 20.059105, 0, -63.500076)
 
 [node name="M_RoadStart" type="Marker3D" parent="Chapter1/11_RoadCrossing" unique_id=1407950619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 4)
@@ -23829,7 +23826,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.9, 4)
 shape = SubResource("BoxShape3D_k24ga")
 
 [node name="12_ChapterEnd_ParkExit" type="Node3D" parent="Chapter1" unique_id=1005353530]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.33455, 0, -65.46643)
+transform = Transform3D(0.12966502, 0, 0, 0, 1, 0, 0, 0, 1, 49.33455, 0, -65.46643)
 
 [node name="M_ParkExit" type="Marker3D" parent="Chapter1/12_ChapterEnd_ParkExit" unique_id=46446362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 4)
