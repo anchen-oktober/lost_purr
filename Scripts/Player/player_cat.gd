@@ -123,7 +123,7 @@ func _input(event: InputEvent) -> void:
 			_keep_mouse_target_until_motion = false
 			mouse_down = true
 			hold_time = 0.0
-			update_target_from_mouse()
+			update_target_from_mouse(event.position)
 			moving = true
 			cat_animation_player.play("cat_armature|walk")
 			cat_animation_player.speed_scale = 5
@@ -356,14 +356,14 @@ func preserve_camera_movement_target() -> void:
 	# A deliberate mouse movement or a new click resumes normal targeting.
 	_keep_mouse_target_until_motion = mouse_down
 
-func update_target_from_mouse() -> void:
+func update_target_from_mouse(event_position: Vector2 = Vector2.INF) -> void:
 	if _keep_mouse_target_until_motion:
 		return
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
 		return
 
-	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position() if event_position == Vector2.INF else event_position
 	var ray_origin: Vector3 = camera.project_ray_origin(mouse_pos)
 	var ray_direction: Vector3 = camera.project_ray_normal(mouse_pos)
 

@@ -235,7 +235,7 @@ func _ready() -> void:
 	load_progress()
 
 func _input(event: InputEvent) -> void:
-	if is_player_control_locked():
+	if is_player_control_locked() or is_story_dialogue_open():
 		return
 	if event is InputEventKey and not event.echo:
 		if event.physical_keycode == KEY_Q and not event.pressed:
@@ -282,8 +282,8 @@ func clear_nearby_object(object: Node) -> void:
 func collect_entry(entry: Dictionary) -> void:
 	_collect_entries([entry], true)
 
-func collect_entries(entries: Array[Dictionary]) -> void:
-	_collect_entries(entries, true)
+func collect_entries(entries: Array[Dictionary], show_popup: bool = true) -> void:
+	_collect_entries(entries, show_popup)
 
 func _collect_entries(entries: Array[Dictionary], show_popup: bool) -> void:
 	var last_new_entry: Dictionary = {}
@@ -343,10 +343,16 @@ func is_player_control_locked() -> bool:
 	var player: Node = get_tree().get_first_node_in_group("player")
 	return is_instance_valid(player) and player.get("controls_locked") == true
 
+func is_story_dialogue_open() -> bool:
+	var scene := get_tree().current_scene
+	var dialogue := scene.find_child("DialogueManager", true, false) if scene != null else null
+	return dialogue != null and dialogue.get("is_open") == true
+
 func is_scene_input_blocked() -> bool:
-	return is_player_control_locked() or (journal_ui != null and (journal_ui.is_journal_open() or journal_ui.is_memory_popup_open()))
+	return is_story_dialogue_open() or is_player_control_locked() or (journal_ui != null and (journal_ui.is_journal_open() or journal_ui.is_memory_popup_open()))
 
 func save_progress() -> void:
+	if "--village-regression" in OS.get_cmdline_user_args(): return
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		return
@@ -356,6 +362,7 @@ func save_progress() -> void:
 	file.store_string(JSON.stringify(save_data))
 
 func load_progress() -> void:
+	if "--village-regression" in OS.get_cmdline_user_args(): return
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 

@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@export var authored_dimensions: Vector3 = Vector3.ONE
+@export var story_npc: bool = false
 @export var id: String = "npc"
 @export var character_name: String = "Stranger"
 @export_enum("Human", "Cat", "Dog", "Bird", "Rat", "Shadow") var character_type: int = CharacterJournalManager.CharacterType.HUMAN
@@ -32,7 +34,12 @@ var random: RandomNumberGenerator = RandomNumberGenerator.new()
 @onready var glow_light: OmniLight3D = $GlowLight
 @onready var voice_player: AudioStreamPlayer3D = $VoicePlayer
 
+func _enter_tree() -> void:
+	_normalize_physics_transform()
+
 func _ready() -> void:
+	if story_npc:
+		_build_story_placeholder()
 	random.randomize()
 	spawn_position = global_position
 	patrol_target = global_position
@@ -84,15 +91,16 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 func player_entered(body: Node3D) -> void:
-	if not body is CharacterBody3D:
+	if not body.is_in_group("player"):
 		return
 
 	player_is_near = true
 	highlight_on()
-	CharacterJournalManager.set_nearby_npc(self)
+	if not story_npc:
+		CharacterJournalManager.set_nearby_npc(self)
 
 func player_exited(body: Node3D) -> void:
-	if not body is CharacterBody3D:
+	if not body.is_in_group("player"):
 		return
 
 	player_is_near = false
@@ -295,3 +303,39 @@ func _validate_attitude(value: int) -> int:
 		CharacterJournalManager.CharacterType.DEMON:
 			return CharacterJournalManager.CharacterAttitude.HOSTILE
 	return value
+
+# Jolt capsules require uniform body scale. Keep the authored world position,
+# bake dimensions into unique shapes, and detach inherited nonuniform scale.
+func _normalize_physics_transform() -> void:
+	var authored := global_transform
+	var dimensions := authored.basis.get_scale().abs() * authored_dimensions
+	top_level = true
+	global_transform = Transform3D(authored.basis.orthonormalized(), authored.origin)
+	for shape_node in [get_node("CollisionShape3D"), get_node("InteractionArea/CollisionShape3D")]:
+		shape_node.shape = shape_node.shape.duplicate()
+		if shape_node.shape is CapsuleShape3D:
+			shape_node.shape.radius *= maxf(dimensions.x, dimensions.z)
+			shape_node.shape.height = maxf(shape_node.shape.radius * 2.0, shape_node.shape.height * dimensions.y)
+		elif shape_node.shape is SphereShape3D:
+			shape_node.shape.radius *= maxf(dimensions.x, dimensions.z)
+		shape_node.position *= dimensions
+	get_node("Billboard").scale *= dimensions
+
+func _build_story_placeholder() -> void:
+	var model := MeshInstance3D.new()
+	var mesh := CapsuleMesh.new()
+	mesh.radius = 0.24 if character_type == CharacterJournalManager.CharacterType.CAT else 0.32
+	mesh.height = 0.55 if character_type == CharacterJournalManager.CharacterType.CAT else 1.7
+	model.mesh = mesh
+	model.position.y = mesh.height * 0.5
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("cf8e44") if character_type == CharacterJournalManager.CharacterType.CAT else (Color("626eae") if name.begins_with("NPC_AnimalControl") else Color("9b69a8"))
+	model.material_override = material
+	add_child(model)
+	var label := Label3D.new()
+	label.text = character_name
+	label.position.y = mesh.height + 0.4
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 36
+	label.pixel_size = 0.008
+	add_child(label)

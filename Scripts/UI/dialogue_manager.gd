@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name DialogueManager
 
+signal dialogue_started(dialogue_id: String)
+signal line_displayed(dialogue_id: String, index: int, text: String)
 signal dialogue_finished(dialogue_id: String)
 
 var dialogues: Dictionary = {}
@@ -39,11 +41,15 @@ func start_dialogue(dialogue_id: String) -> void:
 		push_warning("Dialogue not found: %s" % dialogue_id)
 		return
 
+	if is_open:
+		return
 	active_dialogue_id = dialogue_id
 	active_lines = dialogues[dialogue_id]
 	active_index = 0
 	is_open = true
 	show()
+	dialogue_started.emit(dialogue_id)
+	print("[DIALOGUE] Started: ", dialogue_id)
 	_show_current_line()
 
 func next_line() -> void:
@@ -63,6 +69,7 @@ func finish_dialogue() -> void:
 	active_index = 0
 	is_open = false
 	hide()
+	print("[DIALOGUE] Finished: ", finished_id)
 	dialogue_finished.emit(finished_id)
 
 func _show_current_line() -> void:
@@ -73,6 +80,8 @@ func _show_current_line() -> void:
 	var line: Dictionary = active_lines[active_index]
 	_speaker_label.text = str(line.get("speaker_name", ""))
 	_text_label.text = str(line.get("text", ""))
+	line_displayed.emit(active_dialogue_id, active_index, _text_label.text)
+	print("[DIALOGUE] Line: ", active_dialogue_id, " ", active_index, " ", _text_label.text)
 	var callback: Callable = line.get("optional_callback", Callable())
 	if callback.is_valid():
 		callback.call()

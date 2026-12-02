@@ -59,12 +59,19 @@ var _run_tutorial_completed: bool = false
 var _jump_tutorial_completed: bool = false
 var _chapter_finished: bool = false
 var _last_story_trigger: String = ""
+var _neighbor_spoken: bool = false
+var _story_props: Node
+var _traffic_time := 0.0
+var traffic_green := false
 
 func _ready() -> void:
 	_reset_chapter_state()
 	for quest_id in QUEST_ORDER:
 		quest_states[quest_id] = QuestState.INACTIVE
 	_find_nodes()
+	_story_props = preload("res://Scripts/Chapter1/village_story_props.gd").new()
+	add_child(_story_props)
+	_story_props.call_deferred("build", _chapter_root, _chapter_root.find_child("OBJ_CarTracks",true,false))
 	_configure_dialogues()
 	_connect_helpers()
 	_set_all_triggers_enabled(false)
@@ -83,10 +90,20 @@ func _reset_chapter_state() -> void:
 	_jump_tutorial_completed = false
 	_chapter_finished = false
 	_last_story_trigger = ""
+	_neighbor_spoken = false
 	if JournalManager.has_method("reset_chapter1_story"):
 		JournalManager.call("reset_chapter1_story")
 
 func _process(delta: float) -> void:
+	if is_quest_active("Quest_07_CrossRoadToPark"):
+		_traffic_time += delta
+		var green := fmod(_traffic_time, 11.0) >= 6.0
+		if green != traffic_green:
+			traffic_green = green
+			_set_road_cars_enabled(not green)
+			var light := _chapter_root.find_child("OBJ_TrafficLight", true, false) as OmniLight3D
+			if light != null: light.light_color = Color.GREEN if green else Color.RED
+			show_hint("Зелёный свет — переходи к островку и дальше." if green else "Красный свет — подожди у края дороги.")
 	if _chase_active:
 		_update_chase(delta)
 
@@ -101,7 +118,7 @@ func _input(event: InputEvent) -> void:
 		complete_quest("Tutorial_01_Run")
 		show_transient_hint("Бег помогает быстрее добираться до следа.", 2.5)
 		print("[Chapter1Quest] tutorial=run result=completed")
-	elif is_quest_active("Quest_04_EscapeAnimalControl") and not _jump_tutorial_completed and key_event.physical_keycode == KEY_SPACE:
+	elif is_quest_active("Quest_04_EscapeAnimalControl") and not _jump_tutorial_completed and key_event.physical_keycode == KEY_SPACE and _player != null and _player.is_on_floor():
 		_jump_tutorial_completed = true
 		complete_quest("Tutorial_03_Jump")
 		show_transient_hint("Прыжок помогает преодолевать низкие препятствия.", 2.5)
@@ -165,6 +182,10 @@ func start_dialogue(dialogue_id: String) -> void:
 	if dialogue_id == "":
 		return
 	if _dialogue_manager != null and _dialogue_manager.has_method("start_dialogue"):
+		hide_hint()
+		hide_context_hint()
+		if _hint_manager != null: _hint_manager.call("hide_transient_hint")
+		if JournalManager.journal_ui != null: JournalManager.journal_ui.hide_prompt()
 		_dialogue_manager.call("start_dialogue", dialogue_id)
 
 func start_intro_cutscene() -> void:
@@ -334,7 +355,8 @@ func _start_intro() -> void:
 		_play_intro_cutscene()
 
 func _activate_stage(stage_id: String) -> void:
-	current_stage = stage_id
+	if not stage_id.begins_with("Tutorial_"):
+		current_stage = stage_id
 	if quest_states.has(stage_id) and quest_states[stage_id] == QuestState.INACTIVE:
 		quest_states[stage_id] = QuestState.ACTIVE
 		if JournalManager.has_method("record_chapter1_quest"):
@@ -348,6 +370,12 @@ func _play_intro_cutscene() -> void:
 	_intro_played = true
 	_activate_stage("Cutscene_Intro")
 	_set_player_controls_locked(true)
+	var intro_layer := CanvasLayer.new()
+	intro_layer.layer = 30
+	var artwork := Node2D.new()
+	artwork.set_script(preload("res://Scripts/Chapter1/village_intro.gd"))
+	intro_layer.add_child(artwork)
+	add_child(intro_layer)
 	show_transient_hint("Визг тормозов. Удар.", 1.8)
 	await get_tree().create_timer(1.9).timeout
 	show_transient_hint("За окном мелькнул высокий чёрный силуэт.", 2.2)
@@ -356,10 +384,11 @@ func _play_intro_cutscene() -> void:
 	if _cat_vision_manager != null and _cat_vision_manager.has_method("set_cat_vision_enabled"):
 		_cat_vision_manager.call("set_cat_vision_enabled", true)
 	await get_tree().create_timer(2.4).timeout
-	if _cat_vision_manager != null and _cat_vision_manager.has_method("set_cat_vision_enabled"):
-		_cat_vision_manager.call("set_cat_vision_enabled", false)
 	show_transient_hint("В углу что-то маленькое прячется в тени.", 2.0)
 	await get_tree().create_timer(2.1).timeout
+	if _cat_vision_manager != null:
+		_cat_vision_manager.call("set_cat_vision_enabled", false)
+	intro_layer.queue_free()
 	complete_quest("Cutscene_Intro")
 	_set_player_controls_locked(false)
 	_begin_car_tracks_quest()
@@ -414,9 +443,12 @@ func _on_chapter_triggered(trigger_id: String, reason: String, _player_node: Nod
 			else:
 				_print_inactive_result(trigger_id, "Quest_04_EscapeAnimalControl")
 		"TR_NeighborArea":
-			if is_quest_active("Quest_045_PurrWithNeighbor") and reason == "purr":
-				_complete_neighbor_purr()
-				print("[Chapter1Trigger] trigger=%s result=neighbor_purr_completed" % trigger_id)
+			if is_quest_active("Quest_045_PurrWithNeighbor"):
+				if reason == "interact" and not _neighbor_spoken:
+					_neighbor_spoken = true
+					start_dialogue("DIALOGUE_KindNeighbor_BeforePurr")
+				elif reason == "purr" and _neighbor_spoken and not _dialogue_manager.get("is_open"):
+					_complete_neighbor_purr()
 			else:
 				_print_inactive_result(trigger_id, "Quest_045_PurrWithNeighbor")
 		"TR_OtherCatDialogue":
@@ -433,7 +465,11 @@ func _on_chapter_triggered(trigger_id: String, reason: String, _player_node: Nod
 				_activate_stage("Quest_07_CrossRoadToPark")
 				_road_checkpoint = _markers.get("M_RoadStart") as Node3D
 				show_hint("Дождись зеленого света.")
+				_traffic_time = 0.0
+				traffic_green = false
 				_set_road_cars_enabled(true)
+				var traffic_light := _chapter_root.find_child("OBJ_TrafficLight", true, false) as OmniLight3D
+				if traffic_light != null: traffic_light.light_color = Color.RED
 				_set_trigger_enabled("TR_RoadSafeIsland", true)
 				_set_trigger_enabled("TR_RoadEnd", true)
 				print("[Chapter1Trigger] trigger=%s result=road_crossing_started" % trigger_id)
@@ -471,6 +507,13 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 			_begin_aura_quest()
 		"DIALOGUE_AnimalControl":
 			_begin_chase()
+		"DIALOGUE_KindNeighbor_BeforePurr":
+			var neighbor_trigger := _triggers.get("TR_NeighborArea") as Node
+			if neighbor_trigger != null:
+				neighbor_trigger.set("activation_type", 2)
+				neighbor_trigger.set("context_hint", "R — мурчать")
+			show_hint("Помурчать соседке")
+			show_context_hint("R — мурчать")
 		"DIALOGUE_KindNeighbor_AfterPurr":
 			_begin_other_cat_quest()
 		"DIALOGUE_OtherCat":
@@ -483,6 +526,7 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 
 func _begin_car_tracks_quest() -> void:
 	_activate_stage("Quest_01_GoToCarTracks")
+	_activate_stage("Tutorial_01_Run")
 	show_hint("Найти следы шин")
 	show_transient_hint("Удерживай Shift, чтобы бежать", 4.0)
 	_set_trigger_enabled("TR_CarTracks", true)
@@ -524,7 +568,8 @@ func _collect_chapter1_journal(entry_ids: Array[String]) -> void:
 	for entry_id in entry_ids:
 		entries.append({"id": entry_id})
 	if JournalManager.has_method("collect_entries"):
-		JournalManager.call("collect_entries", entries)
+		JournalManager.call("collect_entries", entries, false)
+		show_transient_hint("Журнал обновлён — J", 3.0)
 	else:
 		for entry in entries:
 			JournalManager.collect_entry(entry)
@@ -533,6 +578,7 @@ func _begin_aura_quest() -> void:
 	if _cat_vision_completed:
 		return
 	_cat_vision_completed = true
+	_story_props.trail(_chapter_root, "TR_AnimalControlScene")
 	hide_hint()
 	_activate_stage("Quest_03_FollowOwnerAura")
 	show_hint("Идти по следу хозяина")
@@ -558,16 +604,15 @@ func _complete_chase() -> void:
 	if _cat_vision_manager != null and _cat_vision_manager.has_method("set_danger_active"):
 		_cat_vision_manager.call("set_danger_active", false)
 	complete_quest("Quest_04_EscapeAnimalControl")
-	complete_quest("Tutorial_03_Jump")
 	hide_hint()
 	_activate_stage("Quest_045_PurrWithNeighbor")
 	show_hint("Найти способ пройти дальше")
-	show_transient_hint("Нажми R, чтобы мурчать", 4.0)
 	_set_trigger_enabled("TR_NeighborArea", true)
-	start_dialogue("DIALOGUE_KindNeighbor_BeforePurr")
 
 func _complete_neighbor_purr() -> void:
 	complete_quest("Quest_045_PurrWithNeighbor")
+	_set_trigger_enabled("TR_NeighborArea", false)
+	hide_context_hint()
 	hide_hint()
 	if _player != null and _player.has_method("play_purr_effect"):
 		_player.call("play_purr_effect")
@@ -596,6 +641,7 @@ func _begin_other_cat_quest() -> void:
 	_set_trigger_enabled("TR_OtherCatDialogue", true)
 
 func _begin_road_trail_quest() -> void:
+	_story_props.trail(_chapter_root, "TR_RoadStart")
 	_activate_stage("Quest_06_FollowTrailToRoad")
 	show_hint("Продолжить идти по следу хозяина")
 	_set_trigger_enabled("TR_RoadStart", true)
@@ -624,6 +670,7 @@ func _on_player_hit_car(player: Node) -> void:
 func _set_road_cars_enabled(is_enabled: bool) -> void:
 	for car in get_tree().get_nodes_in_group("chapter1_moving_cars"):
 		if car != null:
+			car.visible = is_enabled
 			car.set_physics_process(is_enabled)
 			car.set_deferred("monitoring", is_enabled)
 
@@ -653,3 +700,9 @@ func _update_chase_for_node(node: Node, delta: float) -> void:
 		npc.global_position = npc.global_position.move_toward(target, 2.4 * delta)
 	for child in node.get_children():
 		_update_chase_for_node(child, delta)
+
+func can_activate_story_trigger(trigger_id: String) -> bool:
+	if trigger_id == "TR_RoadEnd" and _road_checkpoint != _markers.get("M_RoadIsland"):
+		show_transient_hint("Перейди дорогу через островок безопасности.", 3.0)
+		return false
+	return true

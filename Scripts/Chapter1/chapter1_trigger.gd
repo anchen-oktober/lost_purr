@@ -8,6 +8,7 @@ signal chapter_triggered(trigger_id: String, reason: String, player: Node)
 signal player_entered_trigger(trigger_id: String, player: Node)
 signal player_exited_trigger(trigger_id: String, player: Node)
 
+@export var collision_dimensions: Vector3 = Vector3.ONE
 @export var trigger_id: String = ""
 @export_enum("Enter", "Interact", "Purr", "CatVision", "Exit") var activation_type: int = 0
 @export var context_hint: String = ""
@@ -19,6 +20,17 @@ var player_inside: bool = false
 var player_ref: Node = null
 var activated: bool = false
 var _cat_vision_was_active: bool = false
+
+func _enter_tree() -> void:
+	if Engine.is_editor_hint(): return
+	var authored := global_transform
+	var dimensions := authored.basis.get_scale().abs() * collision_dimensions
+	top_level = true
+	global_transform = Transform3D(authored.basis.orthonormalized(), authored.origin)
+	var collision := get_node("CollisionShape3D") as CollisionShape3D
+	collision.shape = collision.shape.duplicate()
+	if collision.shape is BoxShape3D:
+		collision.shape.size *= dimensions
 
 func _ready() -> void:
 	# This child only draws the zone; it never changes trigger collisions.
@@ -47,7 +59,7 @@ func _process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
-	if not enabled or not player_inside:
+	if not enabled or not player_inside or JournalManager.is_scene_input_blocked():
 		return
 
 	if event is not InputEventKey:
@@ -131,6 +143,10 @@ func _try_activate(reason: String) -> bool:
 		_print_blocked("Cat Vision (Q) is not active")
 		return false
 
+	var scene := get_tree().current_scene
+	var quest := scene.find_child("Chapter1QuestManager",true,false) if scene != null else null
+	if quest != null and quest.has_method("can_activate_story_trigger") and not quest.call("can_activate_story_trigger", _get_trigger_id()):
+		return false
 	activated = true
 	print("[TRIGGER] Conditions: passed | %s | reason=%s" % [_get_trigger_id(), reason])
 	print("[TRIGGER] Event emitted: %s" % _get_trigger_id())

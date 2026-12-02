@@ -43,7 +43,7 @@ func _ready() -> void:
 	load_progress()
 
 func _input(event: InputEvent) -> void:
-	if JournalManager.is_player_control_locked():
+	if JournalManager.is_scene_input_blocked():
 		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
@@ -116,6 +116,7 @@ func get_attitude_name(attitude: int) -> String:
 	return str(ATTITUDE_NAMES.get(attitude, "Neutral"))
 
 func save_progress() -> void:
+	if "--village-regression" in OS.get_cmdline_user_args(): return
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		return
@@ -123,6 +124,7 @@ func save_progress() -> void:
 	file.store_string(JSON.stringify(known_characters))
 
 func load_progress() -> void:
+	if "--village-regression" in OS.get_cmdline_user_args(): return
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 

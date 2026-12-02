@@ -1,5 +1,6 @@
 extends Area3D
 
+@export var visual_dimensions: Vector3 = Vector3.ONE
 @export var id: String = "memory_object"
 @export var title: String = "Unknown Memory"
 @export_multiline var short_description: String = "A quiet oddity at the edge of attention."
@@ -19,6 +20,13 @@ var cat_vision_amount: float = 1.0
 @onready var interaction_shape: CollisionShape3D = $CollisionShape3D
 @onready var glow_light: OmniLight3D = $GlowLight
 @onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
+
+func _enter_tree() -> void:
+	var authored := global_transform
+	var dimensions := authored.basis.get_scale().abs()
+	top_level = true
+	global_transform = Transform3D(authored.basis.orthonormalized(), authored.origin)
+	get_node("Visual").scale *= dimensions * visual_dimensions
 
 func _ready() -> void:
 	body_entered.connect(player_entered)
@@ -42,7 +50,7 @@ func _process(delta: float) -> void:
 	_update_material((0.55 + pulse * 0.18) * cat_vision_amount)
 
 func player_entered(body: Node3D) -> void:
-	if not body is CharacterBody3D:
+	if not body.is_in_group("player"):
 		return
 
 	player_is_near = true
@@ -50,7 +58,7 @@ func player_entered(body: Node3D) -> void:
 	JournalManager.set_nearby_object(self)
 
 func player_exited(body: Node3D) -> void:
-	if not body is CharacterBody3D:
+	if not body.is_in_group("player"):
 		return
 
 	player_is_near = false

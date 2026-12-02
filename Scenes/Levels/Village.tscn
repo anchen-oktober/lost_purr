@@ -23083,70 +23083,92 @@ mesh = SubResource("SphereMesh_um3ik")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.20703, 0, -194.85399)
 
 [node name="ScratchedFenceTrace" parent="Interactables" unique_id=154589896 instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.6, 0, 0, 0, 0.22, 0, 0, 0, 0.35, -50.9386, 0.04, 12.458679)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.9386, 0.04, 12.458679)
+visual_dimensions = Vector3(1.6, 0.22, 0.35)
 
 [node name="LostKeyObject" parent="Interactables" unique_id=1564958407 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.42, 0, 0, 0, 0.18, 0, 0, 0, 0.75, 99.565994, 11.606895, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.565994, 11.606895, 7)
+visual_dimensions = Vector3(0.42, 0.18, 0.75)
 
 [node name="ChalkSymbol" parent="Interactables" unique_id=2078208655 instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.1, 0, 0, 0, 0.08, 0, 0, 0, 1.1, -70.07014, 0.03, -25.209229)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.07014, 0.03, -25.209229)
+visual_dimensions = Vector3(1.1, 0.08, 1.1)
 
 [node name="QuietBenchPlace" parent="Interactables" unique_id=1012042785 instance=ExtResource("16_s4wul")]
-transform = Transform3D(-0.0071313027, 0, 0.54999566, 0, 0.35, 0, -1.7999858, 0, -0.0021790094, -35.85663, 0.05, 12.540039)
+transform = Transform3D(-0.00708791586, 0, 0.99997488, -2.22025942e-16, 1, -2.87881217e-18, -0.99997488, 0, -0.00708791586, -35.85663, 0.05, 12.540039)
+visual_dimensions = Vector3(0.550041891, 0.35, 1.79998712)
 
 [node name="ColdWindowAnomaly" parent="Interactables" unique_id=2048162780 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.8, 0, 0, 0, 1.4, 0, 0, 0, 0.18, -10.316322, 0.08, -37.03351)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.316322, 0.08, -37.03351)
+visual_dimensions = Vector3(0.8, 1.4, 0.18)
 
 [node name="RaincoatSmell" parent="Interactables" unique_id=1748810968 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.9, 0, 0, 0, 0.24, 0, 0, 0, 1.4, -31.25003, 0.04, 5.2165527)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.25003, 0.04, 5.2165527)
+visual_dimensions = Vector3(0.9, 0.24, 1.4)
 
 [node name="SpilledMilkSmell" parent="Interactables" unique_id=928668268 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.55, 0, 0, 0, 0.16, 0, 0, 0, 0.55, -4.6187286, 0.035, -37.26709)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6187286, 0.035, -37.26709)
+visual_dimensions = Vector3(0.55, 0.16, 0.55)
 
 [node name="TinyPawTrace" parent="Interactables" unique_id=159204872 instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.35, 0, 0, 0, 0.08, 0, 0, 0, 0.22, -48.26039, 0.03, 11.274902)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.26039, 0.03, 11.274902)
+visual_dimensions = Vector3(1.35, 0.08, 0.22)
 
 [node name="AshFootprintTrace" parent="Interactables" unique_id=1934396176 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.85, 0, 0, 0, 0.07, 0, 0, 0, 0.45, -53.952156, 0.03, -2.8684082)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.952156, 0.03, -2.8684082)
+visual_dimensions = Vector3(0.85, 0.07, 0.45)
 
 [node name="CrackedCupObject" parent="Interactables" unique_id=1350829281 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.35, 0, 0, 0, 0.28, 0, 0, 0, 0.35, -46.599464, 0.05, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.599464, 0.05, 10)
+visual_dimensions = Vector3(0.35, 0.28, 0.35)
 
 [node name="BentLanternObject" parent="Interactables" unique_id=347446417 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.32, 0, 0, 0, 1.35, 0, 0, 0, 0.32, -35.73755, 0.08, 24.290161)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.73755, 0.08, 24.290161)
+visual_dimensions = Vector3(0.32, 1.35, 0.32)
 
 [node name="RedThreadObject" parent="Interactables" unique_id=995026372 instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.4, 0, 0, 0, 0.06, 0, 0, 0, 0.12, -38.651703, 0.025, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.651703, 0.025, -3)
+visual_dimensions = Vector3(1.4, 0.06, 0.12)
 
 [node name="DoorScratchSymbol" parent="Interactables" unique_id=1428437510 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.055738032, 0, -0.119668156, 0, 1, 0, 0.747926, 0, 0.008918084, -17.682396, 0.12582123, -12.07523)
+transform = Transform3D(0.222041324, 0, -0.975037256, 0, 1, 0, 0.975037256, 2.22044605e-16, 0.222041324, -17.682396, 0.12582123, -12.07523)
+visual_dimensions = Vector3(0.132012105, 1, 0.747979167)
 
 [node name="CrookedMoonSymbol" parent="Interactables" unique_id=1115911489 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.95, 0, 0, 0, 0.07, 0, 0, 0, 0.95, -62.40915, 0.95028806, 26.655273)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.40915, 0.95028806, 26.655273)
+visual_dimensions = Vector3(0.95, 0.07, 0.95)
 
 [node name="WarmWindowPlace" parent="Interactables" unique_id=334683290 instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.25, 0, 0, 0, 1.2, 0, 0, 0, 0.14, -27.825882, 0.12, 9.896362)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.825882, 0.12, 9.896362)
+visual_dimensions = Vector3(1.25, 1.2, 0.14)
 
 [node name="WarmWindowPlace2" parent="Interactables" unique_id=1855105225 instance=ExtResource("16_s4wul")]
-transform = Transform3D(-0.019241467, 0, 0.13998342, 0, 1.2, 0, -1.2498516, 0, -0.0021550478, -36.826767, 0.76123536, 16.402252)
+transform = Transform3D(-0.0691066562, 0, 0.997609277, -2.19976217e-16, 1, -3.02369033e-17, -0.997609277, 0, -0.0691066562, -36.826767, 0.76123536, 16.402252)
+visual_dimensions = Vector3(0.141299653, 1.2, 1.24985346)
 
 [node name="NarrowAlleyPlace" parent="Interactables" unique_id=1003794940 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.7, 0, 0, 0, 0.45, 0, 0, 0, 1.9, -77.167015, 0.07011108, -14.56567)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.167015, 0.07011108, -14.56567)
+visual_dimensions = Vector3(0.7, 0.45, 1.9)
 
 [node name="WhisperingStoneAnomaly" parent="Interactables" unique_id=251300745 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.75, 0, 0, 0, 0.55, 0, 0, 0, 0.75, -16.611786, 0.06, -18.342712)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.611786, 0.06, -18.342712)
+visual_dimensions = Vector3(0.75, 0.55, 0.75)
 
 [node name="HiddenBellAnomaly" parent="Interactables" unique_id=622590162 groups=["cat_vision_revealed"] instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.52, 0, 0, 0, 0.82, 0, 0, 0, 0.52, -69.67355, 0.07, -11.730225)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.67355, 0.07, -11.730225)
+visual_dimensions = Vector3(0.52, 0.82, 0.52)
 
 [node name="BlueThreadTrace" parent="Interactables" unique_id=271164524 groups=["cat_vision_revealed"] instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.8, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -30.175934, 9.333349, -8.145691)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.175934, 9.333349, -8.145691)
+visual_dimensions = Vector3(1.8, 0.05, 0.12)
 
 [node name="MirrorShardObject" parent="Interactables" unique_id=1224498680 groups=["cat_vision_revealed"] instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.46, 0, 0, 0, 0.08, 0, 0, 0, 0.78, -67.42389, 0.03, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.42389, 0.03, 8)
+visual_dimensions = Vector3(0.46, 0.08, 0.78)
 
 [node name="ColdFishboneSymbol" parent="Interactables" unique_id=353612120 groups=["cat_vision_revealed"] instance=ExtResource("16_s4wul")]
-transform = Transform3D(1.05, 0, 0, 0, 0.06, 0, 0, 0, 0.42, -26.023788, 0.025, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.023788, 0.025, -4)
+visual_dimensions = Vector3(1.05, 0.06, 0.42)
 
 [node name="qute" type="Node3D" parent="Interactables" unique_id=927605707]
 
@@ -23351,32 +23373,40 @@ material_override = SubResource("StandardMaterial3D_p4rl7")
 mesh = SubResource("CylinderMesh_8vsoq")
 
 [node name="OldTobaccoSmell" parent="Interactables/qute/angry" unique_id=1856492240 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.7, 0, 0, 0, 0.35, 0, 0, 0, 1.2, -205.1909, 0.05, 232.3757)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -205.1909, 0.05, 232.3757)
+visual_dimensions = Vector3(0.7, 0.35, 1.2)
 
 [node name="NPCs" type="Node3D" parent="." unique_id=354551645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.70804, 0, 213.37917)
 
 [node name="StrayCat" parent="NPCs" unique_id=267664119 instance=ExtResource("17_28pre")]
-transform = Transform3D(0.7, 0, 0, 0, 0.55, 0, 0, 0, 0.7, -29.466492, 0.05, -120.51077)
+authored_dimensions = Vector3(0.7, 0.55, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.466492, 0.05, -120.51077)
 
 [node name="OldWoman" parent="NPCs" unique_id=1142439175 instance=ExtResource("17_28pre")]
-transform = Transform3D(0.85, 0, 0, 0, 1.15, 0, 0, 0, 0.85, 4.7431946, 0.08, 2.7195764)
+authored_dimensions = Vector3(0.85, 1.15, 0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7431946, 0.08, 2.7195764)
 visible = false
 
 [node name="YardDog" parent="NPCs" unique_id=1126439114 instance=ExtResource("17_28pre")]
-transform = Transform3D(1.1, 0, 0, 0, 0.72, 0, 0, 0, 0.85, -44.396065, 0.06, 15)
+authored_dimensions = Vector3(1.1, 0.72, 0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.396065, 0.06, 15)
 
 [node name="RoofBird" parent="NPCs" unique_id=1537616708 instance=ExtResource("17_28pre")]
-transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -14, 0.08, -7)
+authored_dimensions = Vector3(0.45, 0.45, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.08, -7)
 
 [node name="RoofBird2" parent="NPCs" unique_id=926136242 instance=ExtResource("17_28pre")]
-transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -14, 0.08, -7)
+authored_dimensions = Vector3(0.45, 0.45, 0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.08, -7)
 
 [node name="PipeRat" parent="NPCs" unique_id=583182739 instance=ExtResource("17_28pre")]
-transform = Transform3D(0.45, 0, 0, 0, 0.32, 0, 0, 0, 0.7, -112.075325, 0.04, -7.433855)
+authored_dimensions = Vector3(0.45, 0.32, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.075325, 0.04, -7.433855)
 
 [node name="WrongShadow" parent="NPCs" unique_id=1736152238 instance=ExtResource("17_28pre")]
-transform = Transform3D(0.7, 0, 0, 0, 1.6, 0, 0, 0, 0.511029, -31.627518, 1.1442989, 33.8968)
+authored_dimensions = Vector3(0.7, 1.6, 0.511029)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.627518, 1.1442989, 33.8968)
 
 [node name="CatVisionManager" type="Node" parent="." unique_id=33666976]
 script = ExtResource("VillageCatVision")
@@ -23453,6 +23483,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -9)
 
 [node name="TR_CarTracks" type="Area3D" parent="Chapter1/02_CarTracks_Investigation" unique_id=808862521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.2, -9)
+collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_CarTracks"
 
@@ -23505,7 +23536,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.839615, 0, -0.48098755)
 transform = Transform3D(0.1010883, 0, 0, 0, 1, 0, 0, 0, 0.21274215, -52.871628, 0, -11.570877)
 
 [node name="TR_CarTracksCatVision" type="Area3D" parent="Chapter1/04_CatVisionTutorial" unique_id=1361428354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.2, -9)
+transform = Transform3D(9.89234165, 0, 0, 0, 1, 0, 0, 0, 4.70052597, -11, 0.2, -9)
+collision_dimensions = Vector3(0.1010883, 1, 0.21274215)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_CarTracksCatVision"
 activation_type = 1
@@ -23538,7 +23570,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
 
 [node name="TR_AuraTrailProgress" type="Area3D" parent="Chapter1/05_OwnerAuraTrail_ToAnimalControl" unique_id=1863453129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2, -2)
+transform = Transform3D(55.0693756, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2, -2)
+collision_dimensions = Vector3(0.018158913, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_AuraTrailProgress"
 one_shot = false
@@ -23597,6 +23630,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 7)
 
 [node name="TR_AnimalControlScene" type="Area3D" parent="Chapter1/06_AnimalControl_Chase" unique_id=1237337522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.2, 1)
+collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_AnimalControlScene"
 
@@ -23605,6 +23639,7 @@ shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="TR_ChaseEnd" type="Area3D" parent="Chapter1/06_AnimalControl_Chase" unique_id=1875827760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.2, 7)
+collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_ChaseEnd"
 
@@ -23612,11 +23647,23 @@ trigger_id = "TR_ChaseEnd"
 shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="NPC_AnimalControl_01" parent="Chapter1/06_AnimalControl_Chase" unique_id=1821912465 instance=ExtResource("17_28pre")]
+authored_dimensions = Vector3(1, 1, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+story_npc = true
+patrol_enabled = false
+id = "village_control_1"
+character_name = "Служба отлова"
+character_type = 0
 metadata/_edit_group_ = true
 
 [node name="NPC_AnimalControl_02" parent="Chapter1/06_AnimalControl_Chase" unique_id=64774769 instance=ExtResource("17_28pre")]
+authored_dimensions = Vector3(1, 1, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1)
+story_npc = true
+patrol_enabled = false
+id = "village_control_2"
+character_name = "Служба отлова"
+character_type = 0
 
 [node name="OBJ_OwnerAuraTrail_04" type="Node3D" parent="Chapter1/06_AnimalControl_Chase" unique_id=862098116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.18, 0)
@@ -23647,18 +23694,25 @@ transform = Transform3D(0.14369029, 0, 0, 0, 1, 0, 0, 0, 0.63039315, -22.87864, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 8)
 
 [node name="TR_NeighborArea" type="Area3D" parent="Chapter1/08_KindNeighbor_Purr" unique_id=372071357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.2, 8)
+transform = Transform3D(6.9594125, 0, 0, 0, 1, 0, 0, 0, 1.58631165, 22, 0.2, 8)
+collision_dimensions = Vector3(0.14369029, 1, 0.63039315)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_NeighborArea"
-activation_type = 2
-context_hint = "R - мурчать"
+activation_type = 1
+context_hint = "E — поговорить"
 one_shot = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Chapter1/08_KindNeighbor_Purr/TR_NeighborArea" unique_id=1630658278]
 shape = SubResource("SphereShape3D_trigger")
 
 [node name="NPC_KindNeighbor" parent="Chapter1/08_KindNeighbor_Purr" unique_id=1116751121 instance=ExtResource("17_28pre")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 8)
+authored_dimensions = Vector3(0.14369029, 1, 0.63039315)
+transform = Transform3D(6.9594125, 0, 0, 0, 1, 0, 0, 0, 1.58631165, 22, 0, 8)
+story_npc = true
+patrol_enabled = false
+id = "village_neighbor"
+character_name = "Соседка"
+character_type = 0
 
 [node name="BLK_NeighborGate" type="StaticBody3D" parent="Chapter1/08_KindNeighbor_Purr" unique_id=49320691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.9, 8)
@@ -23673,7 +23727,8 @@ transform = Transform3D(0.1047042, 0, 0, 0, 1, 0, 0, 0, 1, -4.091591, 0, -65.493
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 
 [node name="TR_OtherCatDialogue" type="Area3D" parent="Chapter1/09_OtherCat_Dialogue" unique_id=948437680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.2, 6)
+transform = Transform3D(9.55071525, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.2, 6)
+collision_dimensions = Vector3(0.1047042, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_OtherCatDialogue"
 activation_type = 1
@@ -23683,7 +23738,13 @@ context_hint = "E - поговорить"
 shape = SubResource("SphereShape3D_trigger")
 
 [node name="NPC_OtherCat" parent="Chapter1/09_OtherCat_Dialogue" unique_id=1631052743 instance=ExtResource("17_28pre")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
+authored_dimensions = Vector3(0.1047042, 1, 1)
+transform = Transform3D(9.55071525, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
+story_npc = true
+patrol_enabled = false
+id = "village_other_cat"
+character_name = "Дворовый кот"
+character_type = 1
 
 [node name="10_OwnerAuraTrail_ToRoad" type="Node3D" parent="Chapter1" unique_id=426070315]
 transform = Transform3D(0.1784885, 0, 0, 0, 1, 0, 0, 0, 0.8663582, 5.7088394, 0, -64.35944)
@@ -23709,7 +23770,7 @@ mesh = SubResource("SphereMesh_aura")
 surface_material_override/0 = SubResource("Material_strange_aura")
 
 [node name="11_RoadCrossing" type="Node3D" parent="Chapter1" unique_id=645668784]
-transform = Transform3D(0.2002325, 0, 0, 0, 1, 0, 0, 0, 1, 20.059105, 0, -63.500076)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.33322, 0, -63.500076)
 
 [node name="M_RoadStart" type="Marker3D" parent="Chapter1/11_RoadCrossing" unique_id=1407950619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 4)
@@ -23721,19 +23782,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, 4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 4)
 
 [node name="M_CarLaneA_Start" type="Marker3D" parent="Chapter1/11_RoadCrossing" unique_id=1441532003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.4, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.4, -10)
 
 [node name="M_CarLaneA_End" type="Marker3D" parent="Chapter1/11_RoadCrossing" unique_id=2145761026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.4, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.4, 18)
 
 [node name="M_CarLaneB_Start" type="Marker3D" parent="Chapter1/11_RoadCrossing" unique_id=1241632205]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.4, 6.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.4, 18)
 
 [node name="M_CarLaneB_End" type="Marker3D" parent="Chapter1/11_RoadCrossing" unique_id=1218900419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.4, 6.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.4, -10)
 
 [node name="TR_RoadStart" type="Area3D" parent="Chapter1/11_RoadCrossing" unique_id=347378314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0.2, 4)
+collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_RoadStart"
 
@@ -23742,6 +23804,7 @@ shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="TR_RoadSafeIsland" type="Area3D" parent="Chapter1/11_RoadCrossing" unique_id=1560727873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0.2, 4)
+collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_RoadSafeIsland"
 one_shot = false
@@ -23751,6 +23814,7 @@ shape = SubResource("BoxShape3D_trigger_small")
 
 [node name="TR_RoadEnd" type="Area3D" parent="Chapter1/11_RoadCrossing" unique_id=1976730989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.2, 4)
+collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_RoadEnd"
 

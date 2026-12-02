@@ -1,11 +1,12 @@
 extends CanvasLayer
 class_name TutorialHintManager
 
+signal hint_shown(kind: String, text: String)
+
 var _hint_label: Label
 var _context_label: Label
 var _transient_label: Label
 var _hint_timer: Timer
-var _seen_hints: Dictionary = {}
 var _transient_tween: Tween
 
 func _ready() -> void:
@@ -13,10 +14,11 @@ func _ready() -> void:
 	_build_ui()
 
 func show_hint(text: String, duration: float = 0.0) -> void:
-	if text == "" or _seen_hints.has(text):
+	if text == "":
 		return
 
-	_seen_hints[text] = true
+	hint_shown.emit("objective", text)
+	print("[HINT] ", text)
 	_hint_label.text = text
 	_hint_label.visible = true
 	if duration > 0.0:
@@ -32,6 +34,7 @@ func show_context_hint(text: String) -> void:
 	if text == "":
 		return
 
+	hint_shown.emit("interaction", text)
 	_context_label.text = text
 	_context_label.visible = true
 
@@ -45,6 +48,7 @@ func show_transient_hint(text: String, duration: float = 3.0) -> void:
 
 	if _transient_tween != null:
 		_transient_tween.kill()
+	hint_shown.emit("tutorial", text)
 	_transient_label.text = text
 	_transient_label.visible = true
 	_transient_label.modulate.a = 0.0
