@@ -10,6 +10,7 @@ const TraumaRadiusVisualScript: Script = preload("res://Scripts/Trauma/trauma_ra
 signal fear_changed(fear: float, calmness: float, state: String, is_critical: bool)
 signal trauma_avoidance_changed(is_active: bool, blocked_zone_name: String, radius_visible: bool)
 signal movement_blocked(details: Dictionary)
+signal jump_started(position: Vector3)
 
 @export var speed: float = 5.0
 @export_range(1.0, 5.0, 0.1) var run_speed_multiplier: float = 1.7
@@ -146,6 +147,7 @@ func _input(event: InputEvent) -> void:
 
 		if key_event.physical_keycode == KEY_SPACE and is_on_floor():
 			velocity.y = jump_velocity
+			jump_started.emit(global_position)
 		elif key_event.physical_keycode == KEY_F6:
 			# Debug/test scare input.
 			apply_fear_damage(fear_per_scare)
@@ -422,6 +424,26 @@ func recover_from_fear(amount: float = -1.0) -> void:
 		restore_fear(max_fear)
 	else:
 		restore_fear(amount)
+
+func return_home_after_capture() -> void:
+	_clear_trauma_avoidance()
+	if fear_recovery_phase == "Hiding":
+		var billboard := get_node_or_null("CatBillboard") as Sprite3D
+		if billboard != null:
+			billboard.scale = _normal_billboard_scale
+	fear_recovery_phase = ""
+	is_critical_fear = false
+	controls_locked = false
+	flee_path.clear()
+	positive_restore_block_time = 0.0
+	global_transform = level_start_transform
+	target_position = global_position
+	velocity = Vector3.ZERO
+	moving = false
+	mouse_down = false
+	if is_instance_valid(cat_vision_manager):
+		cat_vision_manager.call("set_cat_critical", false)
+	restore_fear(max_fear)
 
 func set_recovery_point(recovery_transform: Transform3D, restore_now: bool = false) -> void:
 	last_recovery_transform = recovery_transform

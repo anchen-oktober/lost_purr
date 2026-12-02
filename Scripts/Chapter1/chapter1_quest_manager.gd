@@ -50,6 +50,17 @@ var _cat_vision_manager: Node
 var _player: CharacterBody3D
 var _chapter_root: Node
 var _chase_active: bool = false
+var _animal_control_positions: Dictionary = {}
+const CONTROL_DETECTION_RADIUS := 4.0
+const CONTROL_CAPTURE_RADIUS := 1.15
+const CONTROL_CHASE_SPEED := 2.4
+var _jump_fence: Node3D
+var _jump_hint_allowed := true
+var _jump_hint_shown := false
+var _fence_jump_active := false
+var _fence_jump_airborne := false
+var _fence_crossed := false
+var _fence_previous_position := Vector3.ZERO
 var _triggers: Dictionary = {}
 var _markers: Dictionary = {}
 var _road_checkpoint: Node3D = null
@@ -104,8 +115,12 @@ func _process(delta: float) -> void:
 			var light := _chapter_root.find_child("OBJ_TrafficLight", true, false) as OmniLight3D
 			if light != null: light.light_color = Color.GREEN if green else Color.RED
 			show_hint("Зелёный свет — переходи к островку и дальше." if green else "Красный свет — подожди у края дороги.")
-	if _chase_active:
-		_update_chase(delta)
+
+func _physics_process(delta: float) -> void:
+	if is_quest_active("Quest_04_EscapeAnimalControl"):
+		_update_fence_jump()
+		if is_quest_active("Quest_04_EscapeAnimalControl"):
+			_update_chase(delta)
 
 func _input(event: InputEvent) -> void:
 	if event is not InputEventKey:
@@ -118,11 +133,6 @@ func _input(event: InputEvent) -> void:
 		complete_quest("Tutorial_01_Run")
 		show_transient_hint("Бег помогает быстрее добираться до следа.", 2.5)
 		print("[Chapter1Quest] tutorial=run result=completed")
-	elif is_quest_active("Quest_04_EscapeAnimalControl") and not _jump_tutorial_completed and key_event.physical_keycode == KEY_SPACE and _player != null and _player.is_on_floor():
-		_jump_tutorial_completed = true
-		complete_quest("Tutorial_03_Jump")
-		show_transient_hint("Прыжок помогает преодолевать низкие препятствия.", 2.5)
-		print("[Chapter1Quest] tutorial=jump result=completed")
 
 func start_quest(quest_id: String) -> void:
 	if quest_id == "":
@@ -233,6 +243,11 @@ func _find_nodes() -> void:
 	_player = current_scene.find_child("PlayerCat", true, false) as CharacterBody3D if current_scene != null else null
 	_cat_vision_manager = current_scene.find_child("CatVisionManager", true, false) if current_scene != null else null
 	_collect_chapter_references(_chapter_root)
+	_jump_fence = _chapter_root.find_child("07_JumpTutorial", true, false) as Node3D
+	for npc_name in ["NPC_AnimalControl_01", "NPC_AnimalControl_02"]:
+		var npc := _chapter_root.find_child(npc_name, true, false) as Node3D
+		if npc != null:
+			_animal_control_positions[npc] = npc.global_transform
 
 func _get_chapter_root() -> Node:
 	var node: Node = self
@@ -251,6 +266,8 @@ func _find_child_in_chapter_or_scene(child_name: String) -> Node:
 	return current_scene.find_child(child_name, true, false) if current_scene != null else null
 
 func _connect_helpers() -> void:
+	if _player != null and _player.has_signal("jump_started"):
+		_player.connect("jump_started", _on_player_jump_started)
 	if _dialogue_manager != null and _dialogue_manager.has_signal("dialogue_finished"):
 		if not _dialogue_manager.is_connected("dialogue_finished", _on_dialogue_finished):
 			_dialogue_manager.connect("dialogue_finished", _on_dialogue_finished)
@@ -437,11 +454,7 @@ func _on_chapter_triggered(trigger_id: String, reason: String, _player_node: Nod
 			else:
 				_print_inactive_result(trigger_id, "Quest_03_FollowOwnerAura")
 		"TR_ChaseEnd":
-			if is_quest_active("Quest_04_EscapeAnimalControl"):
-				_complete_chase()
-				print("[Chapter1Trigger] trigger=%s result=chase_completed" % trigger_id)
-			else:
-				_print_inactive_result(trigger_id, "Quest_04_EscapeAnimalControl")
+			print("[Chapter1Trigger] trigger=%s result=requires_fence_jump" % trigger_id)
 		"TR_NeighborArea":
 			if is_quest_active("Quest_045_PurrWithNeighbor"):
 				if reason == "interact" and not _neighbor_spoken:
@@ -590,19 +603,49 @@ func _begin_chase() -> void:
 	_activate_stage("Quest_04_EscapeAnimalControl")
 	_activate_stage("Tutorial_03_Jump")
 	show_hint("Убежать от службы отлова")
-	show_transient_hint("Нажми Space, чтобы прыгнуть", 4.0)
 	_chase_active = true
 	if _cat_vision_manager != null and _cat_vision_manager.has_method("set_danger_active"):
 		_cat_vision_manager.call("set_danger_active", true)
-	_set_trigger_enabled("TR_ChaseEnd", true)
-	var chase_start := _markers.get("M_ChaseStart") as Node3D
-	if chase_start != null and _player != null and _player.has_method("set_recovery_point"):
-		_player.call("set_recovery_point", chase_start.global_transform, false)
+	_set_trigger_enabled("TR_AnimalControlScene", false)
+
+func _on_player_jump_started(position: Vector3) -> void:
+	if not is_quest_active("Quest_04_EscapeAnimalControl") or _jump_fence == null:
+		return
+	_fence_jump_active = _jump_fence.to_local(position).x < 0.0
+	_fence_jump_airborne = false
+	_fence_crossed = false
+	_fence_previous_position = position
+
+func _update_fence_jump() -> void:
+	if _player == null or _jump_fence == null:
+		return
+	var local := _jump_fence.to_local(_player.global_position)
+	if _jump_hint_allowed and not _jump_hint_shown and local.x < 0.0 and local.x > -4.0 and absf(local.z) < 3.5:
+		_jump_hint_shown = true
+		show_transient_hint("Нажми Space, чтобы прыгнуть", 4.0)
+	if not _fence_jump_active:
+		return
+	if not _player.is_on_floor():
+		_fence_jump_airborne = true
+	var previous := _jump_fence.to_local(_fence_previous_position)
+	if _fence_jump_airborne and previous.x < 0.0 and local.x >= 0.0:
+		var t := -previous.x / (local.x - previous.x)
+		var crossing := previous.lerp(local, t)
+		# The cat's collision sphere must clear the top of the fence.
+		if absf(crossing.z) <= 2.0 and crossing.y >= 0.72:
+			_fence_crossed = true
+	_fence_previous_position = _player.global_position
+	if _fence_jump_airborne and _player.is_on_floor():
+		_fence_jump_active = false
+		if _fence_crossed and local.x > 0.35 and local.x < 4.0 and absf(local.z) < 2.5:
+			if not _jump_tutorial_completed:
+				_jump_tutorial_completed = true
+				complete_quest("Tutorial_03_Jump")
+			_complete_chase()
 
 func _complete_chase() -> void:
-	_chase_active = false
-	if _cat_vision_manager != null and _cat_vision_manager.has_method("set_danger_active"):
-		_cat_vision_manager.call("set_danger_active", false)
+	stop_animal_control_chase()
+	_set_trigger_enabled("TR_ChaseEnd", false)
 	complete_quest("Quest_04_EscapeAnimalControl")
 	hide_hint()
 	_activate_stage("Quest_045_PurrWithNeighbor")
@@ -689,17 +732,38 @@ func _finish_chapter_transition() -> void:
 func _update_chase(delta: float) -> void:
 	if _player == null or _chapter_root == null:
 		return
-	_update_chase_for_node(_chapter_root, delta)
+	for npc in _animal_control_positions:
+		if not is_instance_valid(npc):
+			continue
+		var offset: Vector3 = _player.global_position - npc.global_position
+		offset.y = 0.0
+		if not _chase_active and offset.length() <= CONTROL_DETECTION_RADIUS:
+			_chase_active = true
+			if _cat_vision_manager != null:
+				_cat_vision_manager.call("set_danger_active", true)
+		if _chase_active:
+			if offset.length() <= CONTROL_CAPTURE_RADIUS:
+				_animal_control_caught_player()
+				return
+			var movement: Vector3 = offset.normalized() * minf(CONTROL_CHASE_SPEED * delta, offset.length())
+			if npc is CharacterBody3D:
+				npc.move_and_collide(movement)
 
-func _update_chase_for_node(node: Node, delta: float) -> void:
-	if node == null:
-		return
-	if node.name.begins_with("NPC_AnimalControl") and node is Node3D:
-		var npc := node as Node3D
-		var target := _player.global_position
-		npc.global_position = npc.global_position.move_toward(target, 2.4 * delta)
-	for child in node.get_children():
-		_update_chase_for_node(child, delta)
+func _animal_control_caught_player() -> void:
+	stop_animal_control_chase()
+	_jump_hint_allowed = false
+	_fence_jump_active = false
+	for npc in _animal_control_positions:
+		if is_instance_valid(npc):
+			npc.global_transform = _animal_control_positions[npc]
+			if npc is CharacterBody3D:
+				npc.velocity = Vector3.ZERO
+	if _player.has_method("return_home_after_capture"):
+		_player.call("return_home_after_capture")
+	if _hint_manager != null:
+		_hint_manager.call("hide_transient_hint")
+	show_hint("Убежать от службы отлова")
+	print("[Chapter1Quest] animal_control result=caught_returned_home")
 
 func can_activate_story_trigger(trigger_id: String) -> bool:
 	if trigger_id == "TR_RoadEnd" and _road_checkpoint != _markers.get("M_RoadIsland"):

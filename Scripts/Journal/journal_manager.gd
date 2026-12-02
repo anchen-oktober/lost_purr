@@ -29,7 +29,7 @@ const CHAPTER1_QUEST_DEFINITIONS: Dictionary = {
 	"Quest_02_InspectTracksWithCatVision": {"title": "Изучить следы", "objective": "Удерживая Q, нажать E у следов шин."},
 	"Tutorial_02_CatVision": {"title": "Кошачье зрение", "objective": "Удерживать Q, чтобы увидеть скрытые ауры."},
 	"Quest_03_FollowOwnerAura": {"title": "След хозяина", "objective": "Идти по знакомой ауре."},
-	"Quest_04_EscapeAnimalControl": {"title": "Побег", "objective": "Убежать от службы отлова."},
+	"Quest_04_EscapeAnimalControl": {"title": "Убежать от отлова", "objective": "Убежать от службы отлова."},
 	"Tutorial_03_Jump": {"title": "Прыжок", "objective": "Нажать Space, чтобы прыгнуть."},
 	"Quest_045_PurrWithNeighbor": {"title": "Добрая соседка", "objective": "Мурчанием заслужить доверие соседки."},
 	"Quest_05_TalkToOtherCat": {"title": "Другой кот", "objective": "Поговорить с дворовым котом."},

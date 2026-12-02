@@ -3174,6 +3174,9 @@ emission_energy_multiplier = 1.8
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger_small"]
 size = Vector3(3, 2, 3)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jump_fence"]
+size = Vector3(0.2, 0.3, 4)
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_trigger"]
 radius = 2.2
 
@@ -23680,12 +23683,18 @@ mesh = SubResource("BoxMesh_car")
 surface_material_override/0 = SubResource("Material_car")
 
 [node name="07_JumpTutorial" type="Node3D" parent="Chapter1" unique_id=1982335417]
-transform = Transform3D(0.4061892, 0, 0, 0, 1, 0, 0, 0, 1, -40.376976, 0, -66.60041)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.83644, 0, -62.88657)
 
 [node name="OBJ_LowFence_JumpTutorial" type="MeshInstance3D" parent="Chapter1/07_JumpTutorial" unique_id=1421380252]
-transform = Transform3D(1.8, 0, 0, 0, 0.35, 0, 0, 0, 0.18, 14, 0.2, 2.1694107)
+transform = Transform3D(0.0833333, 0, 0, 0, 0.428571, 0, 0, 0, 3.333333, 0, 0.15, 0)
 mesh = SubResource("BoxMesh_car")
 surface_material_override/0 = SubResource("Material_tracks")
+
+[node name="FenceBody" type="StaticBody3D" parent="Chapter1/07_JumpTutorial"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Chapter1/07_JumpTutorial/FenceBody"]
+position = Vector3(0, 0.15, 0)
+shape = SubResource("BoxShape3D_jump_fence")
 
 [node name="08_KindNeighbor_Purr" type="Node3D" parent="Chapter1" unique_id=1620864324]
 transform = Transform3D(0.14369029, 0, 0, 0, 1, 0, 0, 0, 0.63039315, -22.87864, 0, -64.854)
