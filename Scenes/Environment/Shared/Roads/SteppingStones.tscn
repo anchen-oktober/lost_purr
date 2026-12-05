@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Shared/Roads/path-stones-messy.glb" id="Model"]
+
+[node name="SteppingStones" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(4, 4, 4)

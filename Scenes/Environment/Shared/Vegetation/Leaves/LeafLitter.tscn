@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/leaf_litter.gd" id="Scatter"]
+
+[node name="LeafLitter" type="MultiMeshInstance3D"]
+cast_shadow = 0
+script = ExtResource("Scatter")

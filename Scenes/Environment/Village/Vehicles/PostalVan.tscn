@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Village/Vehicles/postal-van.glb" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(2.1, 1.9, 4.55)
+
+[node name="PostalVan" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+[node name="Collider0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("Box0")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Shared/Vegetation/Bushes/Bush_Small.gltf" id="Model"]
+
+[node name="LowBrush" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]

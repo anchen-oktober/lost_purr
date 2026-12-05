@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Park/Furniture/park-pack-bench.glb" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(0.15, 0.5, 0.68)
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(0.15, 0.5, 0.68)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(2.1, 0.12, 0.68)
+
+[node name="CastIronBench" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+[node name="Collider0" type="CollisionShape3D" parent="."]
+position = Vector3(-0.8, 0.25, 0)
+shape = SubResource("Box0")
+
+[node name="Collider1" type="CollisionShape3D" parent="."]
+position = Vector3(0.8, 0.25, 0)
+shape = SubResource("Box1")
+
+[node name="Collider2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.51, 0)
+shape = SubResource("Box2")

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Village/Buildings/building-type-j.glb" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(6.4, 3.7, 4.3)
+
+[node name="GabledHouse" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(5, 5, 5)
+
+[node name="Collider0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.85, 0)
+shape = SubResource("Box0")

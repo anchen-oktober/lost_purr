@@ -1,0 +1,630 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Buildings/GardenCottage.tscn" id="GardenCottage"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Buildings/GabledHouse.tscn" id="GabledHouse"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Fences/GardenFence.tscn" id="GardenFence"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Roads/SteppingStones.tscn" id="SteppingStones"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/Planter.tscn" id="Planter"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/YardDumpster.tscn" id="YardDumpster"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Lighting/CurvedLampModel.tscn" id="CurvedLampModel"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Roads/AsphaltTile.tscn" id="AsphaltTile"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/FirewoodStack.tscn" id="FirewoodStack"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/Pumpkin.tscn" id="Pumpkin"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/Hawthorn.tscn" id="Hawthorn"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/ParkShrub.tscn" id="ParkShrub"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Grass/GrassTuft.tscn" id="GrassTuft"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Rocks/FieldStone.tscn" id="FieldStone"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/ScarletOak.tscn" id="ScarletOak"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/GoldenBirch.tscn" id="GoldenBirch"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/AutumnSweetgum.tscn" id="AutumnSweetgum"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Furniture/SlattedBench.tscn" id="SlattedBench"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Props/ParkBin.tscn" id="ParkBin"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Playground/TimberSeesaw.tscn" id="TimberSeesaw"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Lighting/ParkLantern.tscn" id="ParkLantern"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Leaves/LeafLitter.tscn" id="LeafLitter"]
+[ext_resource type="Material" path="res://Art/3D/Environment/Shared/Materials/forest_floor.tres" id="forest_floor"]
+[ext_resource type="Material" path="res://Art/3D/Environment/Shared/Materials/leaves_forest_ground.tres" id="leaves_forest_ground"]
+[ext_resource type="Material" path="res://Art/3D/Environment/Shared/Materials/stony_dirt_path.tres" id="stony_dirt_path"]
+[ext_resource type="Material" path="res://Art/3D/Environment/Shared/Materials/gravel_floor.tres" id="gravel_floor"]
+[ext_resource type="Material" path="res://Art/3D/Environment/Shared/Materials/cobblestone_01.tres" id="cobblestone_01"]
+[ext_resource type="Material" path="res://Art/3D/Environment/Shared/Materials/worn_asphalt.tres" id="worn_asphalt"]
+[ext_resource type="Texture2D" path="res://Art/3D/Environment/Shared/HDRI/autumn_crossing.hdr" id="Sky"]
+[ext_resource type="Texture2D" path="res://Art/CatBilboard.png" id="CatTexture"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Vehicles/PostalVan.tscn" id="PostalVan"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/WeatheredSnag.tscn" id="WeatheredSnag"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Grass/WoodlandFern.tscn" id="WoodlandFern"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Grass/ShelfFungus.tscn" id="ShelfFungus"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Rocks/WoodlandBoulder.tscn" id="WoodlandBoulder"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Furniture/CastIronBench.tscn" id="CastIronBench"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Props/LiddedBin.tscn" id="LiddedBin"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Park/Lighting/HeritageLantern.tscn" id="HeritageLantern"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/Thicket.tscn" id="Thicket"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/LowBrush.tscn" id="LowBrush"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/WeatheredStump.tscn" id="WeatheredStump"]
+
+[sub_resource type="PanoramaSkyMaterial" id="Panorama"]
+panorama = ExtResource("Sky")
+energy_multiplier = 0.55
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Panorama")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.23, 0.19, 0.16, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.79, 0.76, 0.68, 1)
+ambient_light_energy = 0.68
+reflected_light_source = 2
+
+[sub_resource type="StandardMaterial3D" id="Stage"]
+albedo_color = Color(0.22, 0.19, 0.15, 1)
+roughness = 0.93
+
+[sub_resource type="PlaneMesh" id="Floor"]
+material = SubResource("Stage")
+size = Vector2(111, 58)
+
+[sub_resource type="PlaneMesh" id="Sample"]
+size = Vector2(6, 4)
+
+[node name="EnvironmentAssetGallery" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-53, -30, 0)
+light_color = Color(1, 0.84, 0.69, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="GalleryCamera" type="Camera3D" parent="."]
+position = Vector3(0, 58, 44)
+rotation_degrees = Vector3(-55, 0, 0)
+projection = 1
+keep_aspect = 0
+size = 112
+current = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("Floor")
+
+[node name="Village" type="Node3D" parent="."]
+
+[node name="VillageTitle" type="Label3D" parent="Village"]
+position = Vector3(-48, 1.5, -19)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Village"
+pixel_size = 0.023
+font_size = 66
+outline_size = 8
+
+[node name="GardenCottage" parent="Village" instance=ExtResource("GardenCottage")]
+position = Vector3(-36, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="GardenCottageLabel" type="Label3D" parent="Village"]
+position = Vector3(-36, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Garden Cottage"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="GabledHouse" parent="Village" instance=ExtResource("GabledHouse")]
+position = Vector3(-27.4, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="GabledHouseLabel" type="Label3D" parent="Village"]
+position = Vector3(-27.4, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Gabled House"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="GardenFence" parent="Village" instance=ExtResource("GardenFence")]
+position = Vector3(-18.8, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="GardenFenceLabel" type="Label3D" parent="Village"]
+position = Vector3(-18.8, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Garden Fence"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="FirewoodStack" parent="Village" instance=ExtResource("FirewoodStack")]
+position = Vector3(-10.2, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="FirewoodStackLabel" type="Label3D" parent="Village"]
+position = Vector3(-10.2, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Firewood Stack"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="YardDumpster" parent="Village" instance=ExtResource("YardDumpster")]
+position = Vector3(-1.6, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="YardDumpsterLabel" type="Label3D" parent="Village"]
+position = Vector3(-1.6, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Yard Dumpster"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Planter" parent="Village" instance=ExtResource("Planter")]
+position = Vector3(7, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="PlanterLabel" type="Label3D" parent="Village"]
+position = Vector3(7, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Planter"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Pumpkin" parent="Village" instance=ExtResource("Pumpkin")]
+position = Vector3(15.6, 0, -19)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="PumpkinLabel" type="Label3D" parent="Village"]
+position = Vector3(15.6, 0.9, -15.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Pumpkin"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Park" type="Node3D" parent="."]
+
+[node name="ParkTitle" type="Label3D" parent="Park"]
+position = Vector3(-48, 1.5, -6)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Park"
+pixel_size = 0.023
+font_size = 66
+outline_size = 8
+
+[node name="SlattedBench" parent="Park" instance=ExtResource("SlattedBench")]
+position = Vector3(-36, 0, -6)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="SlattedBenchLabel" type="Label3D" parent="Park"]
+position = Vector3(-36, 0.9, -2.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Slatted Bench"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="ParkLantern" parent="Park" instance=ExtResource("ParkLantern")]
+position = Vector3(-27.4, 0, -6)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="ParkLanternLabel" type="Label3D" parent="Park"]
+position = Vector3(-27.4, 0.9, -2.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Park Lantern"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="CurvedLampModel" parent="Park" instance=ExtResource("CurvedLampModel")]
+position = Vector3(-18.8, 0, -6)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="CurvedLampModelLabel" type="Label3D" parent="Park"]
+position = Vector3(-18.8, 0.9, -2.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Curved Lamp Model"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="ParkBin" parent="Park" instance=ExtResource("ParkBin")]
+position = Vector3(-10.2, 0, -6)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="ParkBinLabel" type="Label3D" parent="Park"]
+position = Vector3(-10.2, 0.9, -2.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Park Bin"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="TimberSeesaw" parent="Park" instance=ExtResource("TimberSeesaw")]
+position = Vector3(-1.6, 0, -6)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="TimberSeesawLabel" type="Label3D" parent="Park"]
+position = Vector3(-1.6, 0.9, -2.2)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Timber Seesaw"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Shared" type="Node3D" parent="."]
+
+[node name="SharedTitle" type="Label3D" parent="Shared"]
+position = Vector3(-48, 1.5, 7)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Shared"
+pixel_size = 0.023
+font_size = 66
+outline_size = 8
+
+[node name="ScarletOak" parent="Shared" instance=ExtResource("ScarletOak")]
+position = Vector3(-36, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="ScarletOakLabel" type="Label3D" parent="Shared"]
+position = Vector3(-36, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Scarlet Oak"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="GoldenBirch" parent="Shared" instance=ExtResource("GoldenBirch")]
+position = Vector3(-27.4, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="GoldenBirchLabel" type="Label3D" parent="Shared"]
+position = Vector3(-27.4, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Golden Birch"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="AutumnSweetgum" parent="Shared" instance=ExtResource("AutumnSweetgum")]
+position = Vector3(-18.8, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="AutumnSweetgumLabel" type="Label3D" parent="Shared"]
+position = Vector3(-18.8, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Autumn Sweetgum"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Hawthorn" parent="Shared" instance=ExtResource("Hawthorn")]
+position = Vector3(-10.2, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="HawthornLabel" type="Label3D" parent="Shared"]
+position = Vector3(-10.2, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Hawthorn"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="ParkShrub" parent="Shared" instance=ExtResource("ParkShrub")]
+position = Vector3(-1.6, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="ParkShrubLabel" type="Label3D" parent="Shared"]
+position = Vector3(-1.6, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Park Shrub"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="GrassTuft" parent="Shared" instance=ExtResource("GrassTuft")]
+position = Vector3(7, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="GrassTuftLabel" type="Label3D" parent="Shared"]
+position = Vector3(7, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Grass Tuft"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="FieldStone" parent="Shared" instance=ExtResource("FieldStone")]
+position = Vector3(15.6, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="FieldStoneLabel" type="Label3D" parent="Shared"]
+position = Vector3(15.6, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Field Stone"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="LeafLitter" parent="Shared" instance=ExtResource("LeafLitter")]
+position = Vector3(24.2, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="LeafLitterLabel" type="Label3D" parent="Shared"]
+position = Vector3(24.2, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Leaf Litter"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="SteppingStones" parent="Shared" instance=ExtResource("SteppingStones")]
+position = Vector3(32.8, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="SteppingStonesLabel" type="Label3D" parent="Shared"]
+position = Vector3(32.8, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Stepping Stones"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="AsphaltTile" parent="Shared" instance=ExtResource("AsphaltTile")]
+position = Vector3(41.4, 0, 7)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="AsphaltTileLabel" type="Label3D" parent="Shared"]
+position = Vector3(41.4, 0.9, 10.8)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Asphalt Tile"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Surfaces" type="Node3D" parent="."]
+
+[node name="SurfacesTitle" type="Label3D" parent="Surfaces"]
+position = Vector3(-48, 1.5, 22)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Surfaces"
+pixel_size = 0.023
+font_size = 66
+outline_size = 8
+
+[node name="Sample0" type="MeshInstance3D" parent="Surfaces"]
+position = Vector3(-36, 0.02, 22)
+mesh = SubResource("Sample")
+material_override = ExtResource("forest_floor")
+
+[node name="SampleLabel0" type="Label3D" parent="Surfaces"]
+position = Vector3(-36, 1, 25)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Forest Floor"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Sample1" type="MeshInstance3D" parent="Surfaces"]
+position = Vector3(-24, 0.02, 22)
+mesh = SubResource("Sample")
+material_override = ExtResource("leaves_forest_ground")
+
+[node name="SampleLabel1" type="Label3D" parent="Surfaces"]
+position = Vector3(-24, 1, 25)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Leaves Forest Ground"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Sample2" type="MeshInstance3D" parent="Surfaces"]
+position = Vector3(-12, 0.02, 22)
+mesh = SubResource("Sample")
+material_override = ExtResource("stony_dirt_path")
+
+[node name="SampleLabel2" type="Label3D" parent="Surfaces"]
+position = Vector3(-12, 1, 25)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Stony Dirt Path"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Sample3" type="MeshInstance3D" parent="Surfaces"]
+position = Vector3(0, 0.02, 22)
+mesh = SubResource("Sample")
+material_override = ExtResource("gravel_floor")
+
+[node name="SampleLabel3" type="Label3D" parent="Surfaces"]
+position = Vector3(0, 1, 25)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Gravel Floor"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Sample4" type="MeshInstance3D" parent="Surfaces"]
+position = Vector3(12, 0.02, 22)
+mesh = SubResource("Sample")
+material_override = ExtResource("cobblestone_01")
+
+[node name="SampleLabel4" type="Label3D" parent="Surfaces"]
+position = Vector3(12, 1, 25)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Cobblestone 01"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Sample5" type="MeshInstance3D" parent="Surfaces"]
+position = Vector3(24, 0.02, 22)
+mesh = SubResource("Sample")
+material_override = ExtResource("worn_asphalt")
+
+[node name="SampleLabel5" type="Label3D" parent="Surfaces"]
+position = Vector3(24, 1, 25)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Worn Asphalt"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="CatScaleReference" type="Sprite3D" parent="."]
+position = Vector3(43, 0.45, -19)
+pixel_size = 0.0018
+texture = ExtResource("CatTexture")
+billboard = 1
+
+[node name="CatScaleLabel" type="Label3D" parent="."]
+position = Vector3(43, 0.8, -15.5)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Cat reference"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="AdditionalModels" type="Node3D" parent="."]
+
+[node name="PostalVan1" parent="AdditionalModels" instance=ExtResource("PostalVan")]
+position = Vector3(34, 0, -19)
+rotation = Vector3(0, 0.35, 0)
+
+[node name="PostalVanLabel" type="Label3D" parent="AdditionalModels"]
+position = Vector3(34, 0.9, -16.9)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Postal Van"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="WeatheredSnag2" parent="AdditionalModels" instance=ExtResource("WeatheredSnag")]
+position = Vector3(14, 0, -6)
+rotation = Vector3(0, 1.2, 0)
+
+[node name="WeatheredSnagLabel" type="Label3D" parent="AdditionalModels"]
+position = Vector3(14, 0.9, -3.9)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Weathered Snag"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="WoodlandFern3" parent="AdditionalModels" instance=ExtResource("WoodlandFern")]
+position = Vector3(24, 0, -6)
+rotation = Vector3(0, 0.4, 0)
+
+[node name="WoodlandFernLabel" type="Label3D" parent="AdditionalModels"]
+position = Vector3(24, 0.9, -3.9)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Woodland Fern"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="ShelfFungus4" parent="AdditionalModels" instance=ExtResource("ShelfFungus")]
+position = Vector3(33, 0, -6)
+rotation = Vector3(0, 0.65, 0)
+
+[node name="ShelfFungusLabel" type="Label3D" parent="AdditionalModels"]
+position = Vector3(33, 0.9, -3.9)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Shelf Fungus"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="WoodlandBoulder5" parent="AdditionalModels" instance=ExtResource("WoodlandBoulder")]
+position = Vector3(42, 0, -6)
+rotation = Vector3(0, 0.82, 0)
+
+[node name="WoodlandBoulderLabel" type="Label3D" parent="AdditionalModels"]
+position = Vector3(42, 0.9, -3.9)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Woodland Boulder"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="ParkPackAndPlantVariants" type="Node3D" parent="."]
+
+[node name="CastIronBench1" parent="ParkPackAndPlantVariants" instance=ExtResource("CastIronBench")]
+position = Vector3(12, 0, 17)
+rotation = Vector3(0, 0.16, 0)
+
+[node name="CastIronBenchLabel" type="Label3D" parent="ParkPackAndPlantVariants"]
+position = Vector3(12, 0.9, 19.1)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Cast Iron Bench"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="LiddedBin2" parent="ParkPackAndPlantVariants" instance=ExtResource("LiddedBin")]
+position = Vector3(20, 0, 17)
+rotation = Vector3(0, 0.27, 0)
+
+[node name="LiddedBinLabel" type="Label3D" parent="ParkPackAndPlantVariants"]
+position = Vector3(20, 0.9, 19.1)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Lidded Bin"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="HeritageLantern3" parent="ParkPackAndPlantVariants" instance=ExtResource("HeritageLantern")]
+position = Vector3(28, 0, 17)
+rotation = Vector3(0, 0.17, 0)
+
+[node name="HeritageLanternLabel" type="Label3D" parent="ParkPackAndPlantVariants"]
+position = Vector3(28, 0.9, 19.1)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Heritage Lantern"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="Thicket4" parent="ParkPackAndPlantVariants" instance=ExtResource("Thicket")]
+position = Vector3(35, 0, 17)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="ThicketLabel" type="Label3D" parent="ParkPackAndPlantVariants"]
+position = Vector3(35, 0.9, 19.1)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Thicket"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="LowBrush5" parent="ParkPackAndPlantVariants" instance=ExtResource("LowBrush")]
+position = Vector3(42, 0, 17)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="LowBrushLabel" type="Label3D" parent="ParkPackAndPlantVariants"]
+position = Vector3(42, 0.9, 19.1)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Low Brush"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8
+
+[node name="WoodlandDetails" type="Node3D" parent="."]
+
+[node name="WeatheredStump1" parent="WoodlandDetails" instance=ExtResource("WeatheredStump")]
+position = Vector3(-27, 0, -6)
+rotation = Vector3(0, 0.85, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="WeatheredStumpLabel" type="Label3D" parent="WoodlandDetails"]
+position = Vector3(-27, 0.9, -3.9)
+rotation_degrees = Vector3(-48, 0, 0)
+text = "Weathered Stump"
+pixel_size = 0.014
+font_size = 48
+outline_size = 8

@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Buildings/GardenCottage.tscn" id="GardenCottage"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Buildings/GabledHouse.tscn" id="GabledHouse"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Fences/GardenFence.tscn" id="GardenFence"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/FirewoodStack.tscn" id="FirewoodStack"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/YardDumpster.tscn" id="YardDumpster"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/Planter.tscn" id="Planter"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Props/Pumpkin.tscn" id="Pumpkin"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Roads/SteppingStones.tscn" id="SteppingStones"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/ScarletOak.tscn" id="ScarletOak"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/GoldenBirch.tscn" id="GoldenBirch"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/AutumnSweetgum.tscn" id="AutumnSweetgum"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/Hawthorn.tscn" id="Hawthorn"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/ParkShrub.tscn" id="ParkShrub"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Grass/GrassTuft.tscn" id="GrassTuft"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Rocks/FieldStone.tscn" id="FieldStone"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Leaves/LeafLitter.tscn" id="LeafLitter"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Grass/WoodlandFern.tscn" id="WoodlandFern"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Grass/ShelfFungus.tscn" id="ShelfFungus"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Rocks/WoodlandBoulder.tscn" id="WoodlandBoulder"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/WeatheredSnag.tscn" id="WeatheredSnag"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Village/Vehicles/PostalVan.tscn" id="PostalVan"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/Thicket.tscn" id="Thicket"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Bushes/LowBrush.tscn" id="LowBrush"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Environment/Shared/Vegetation/Trees/WeatheredStump.tscn" id="WeatheredStump"]
+
+[node name="VillageEnvironment" type="Node3D"]
+
+[node name="GardenLots" type="Node3D" parent="."]
+
+[node name="GardenCottage01" parent="GardenLots" instance=ExtResource("GardenCottage")]
+position = Vector3(-103, 0, 139)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="GabledHouse02" parent="GardenLots" instance=ExtResource("GabledHouse")]
+position = Vector3(-83, 0, 135)
+rotation = Vector3(0, 0.13, 0)
+
+[node name="GardenFence03" parent="GardenLots" instance=ExtResource("GardenFence")]
+position = Vector3(-96, 0, 141)
+rotation = Vector3(0, 0.21, 0)
+
+[node name="GardenFence04" parent="GardenLots" instance=ExtResource("GardenFence")]
+position = Vector3(-96, 0, 147)
+rotation = Vector3(0, -0.03, 0)
+
+[node name="FirewoodStack05" parent="GardenLots" instance=ExtResource("FirewoodStack")]
+position = Vector3(-100, 0, 139)
+rotation = Vector3(0, 0.14, 0)
+
+[node name="YardDumpster06" parent="GardenLots" instance=ExtResource("YardDumpster")]
+position = Vector3(-82, 0, 140)
+rotation = Vector3(0, -0.3, 0)
+
+[node name="Planter07" parent="GardenLots" instance=ExtResource("Planter")]
+position = Vector3(-101, 0, 143)
+rotation = Vector3(0, 0.03, 0)
+
+[node name="Planter08" parent="GardenLots" instance=ExtResource("Planter")]
+position = Vector3(-102, 0, 143)
+rotation = Vector3(0, 0.16, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Pumpkin09" parent="GardenLots" instance=ExtResource("Pumpkin")]
+position = Vector3(-105, 0, 143)
+rotation = Vector3(0, 0.3, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Pumpkin10" parent="GardenLots" instance=ExtResource("Pumpkin")]
+position = Vector3(-105.6, 0, 143.3)
+rotation = Vector3(0, 0.1, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="FirewoodStack11" parent="GardenLots" instance=ExtResource("FirewoodStack")]
+position = Vector3(-62, 0, 177)
+rotation = Vector3(0, -0.6, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="SteppingStones12" parent="GardenLots" instance=ExtResource("SteppingStones")]
+position = Vector3(-104, 0.03, 145)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="SteppingStones13" parent="GardenLots" instance=ExtResource("SteppingStones")]
+position = Vector3(-104, 0.03, 146)
+rotation = Vector3(0, 0.02, 0)
+
+[node name="OrchardAndVerges" type="Node3D" parent="."]
+
+[node name="ScarletOak01" parent="OrchardAndVerges" instance=ExtResource("ScarletOak")]
+position = Vector3(-110, 0, 147)
+rotation = Vector3(0, 0.7, 0)
+
+[node name="GoldenBirch02" parent="OrchardAndVerges" instance=ExtResource("GoldenBirch")]
+position = Vector3(-107, 0, 153)
+rotation = Vector3(0, 3.2, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="AutumnSweetgum03" parent="OrchardAndVerges" instance=ExtResource("AutumnSweetgum")]
+position = Vector3(-91, 0, 137)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="GoldenBirch04" parent="OrchardAndVerges" instance=ExtResource("GoldenBirch")]
+position = Vector3(-77, 0, 142)
+rotation = Vector3(0, 0.4, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="ScarletOak05" parent="OrchardAndVerges" instance=ExtResource("ScarletOak")]
+position = Vector3(-58, 0, 178)
+rotation = Vector3(0, 2.6, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="GoldenBirch06" parent="OrchardAndVerges" instance=ExtResource("GoldenBirch")]
+position = Vector3(-72, 0, 178)
+rotation = Vector3(0, 2.1, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="Hawthorn07" parent="OrchardAndVerges" instance=ExtResource("Hawthorn")]
+position = Vector3(-109, 0, 146)
+rotation = Vector3(0, 0.3, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="ParkShrub08" parent="OrchardAndVerges" instance=ExtResource("ParkShrub")]
+position = Vector3(-108, 0, 148)
+rotation = Vector3(0, 0.8, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Hawthorn09" parent="OrchardAndVerges" instance=ExtResource("Hawthorn")]
+position = Vector3(-106, 0, 151)
+rotation = Vector3(0, 0.6, 0)
+
+[node name="ParkShrub10" parent="OrchardAndVerges" instance=ExtResource("ParkShrub")]
+position = Vector3(-78, 0, 141)
+rotation = Vector3(0, 1.3, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Hawthorn11" parent="OrchardAndVerges" instance=ExtResource("Hawthorn")]
+position = Vector3(-80, 0, 142)
+rotation = Vector3(0, 2.1, 0)
+
+[node name="ParkShrub12" parent="OrchardAndVerges" instance=ExtResource("ParkShrub")]
+position = Vector3(-61, 0, 175)
+rotation = Vector3(0, 1.3, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Hawthorn13" parent="OrchardAndVerges" instance=ExtResource("Hawthorn")]
+position = Vector3(-70, 0, 176)
+rotation = Vector3(0, 2, 0)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="GrassTuft14" parent="OrchardAndVerges" instance=ExtResource("GrassTuft")]
+position = Vector3(-108, 0, 151)
+rotation = Vector3(0, 1.1, 0)
+
+[node name="FieldStone15" parent="OrchardAndVerges" instance=ExtResource("FieldStone")]
+position = Vector3(-106, 0, 152)
+rotation = Vector3(0, 0.7, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="FieldStone16" parent="OrchardAndVerges" instance=ExtResource("FieldStone")]
+position = Vector3(-59, 0, 178)
+rotation = Vector3(0, 0.2, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="FallenLeaves" type="Node3D" parent="."]
+
+[node name="LeafLitter01" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-108, 0.024, 150)
+
+scatter_seed = 154
+patch_radius = 3.1
+leaf_count = 130
+
+[node name="LeafLitter02" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-101, 0.024, 146)
+
+scatter_seed = 207
+patch_radius = 2.5
+leaf_count = 108
+
+[node name="LeafLitter03" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-95, 0.024, 153)
+
+scatter_seed = 260
+patch_radius = 1.2
+leaf_count = 42
+
+[node name="LeafLitter04" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-88, 0.024, 150)
+
+scatter_seed = 313
+patch_radius = 1.45
+leaf_count = 64
+
+[node name="LeafLitter05" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-80, 0.024, 146)
+
+scatter_seed = 366
+patch_radius = 2.5
+leaf_count = 115
+
+[node name="LeafLitter06" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-69, 0.024, 172)
+
+scatter_seed = 419
+patch_radius = 2.3
+leaf_count = 100
+
+[node name="LeafLitter07" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-62, 0.024, 174)
+
+scatter_seed = 472
+patch_radius = 2.6
+leaf_count = 118
+
+[node name="LeafLitter08" parent="FallenLeaves" instance=ExtResource("LeafLitter")]
+position = Vector3(-55, 0.024, 159)
+
+scatter_seed = 525
+patch_radius = 1.7
+leaf_count = 65
+
+[node name="YardDetails" type="Node3D" parent="."]
+
+[node name="WoodlandFern1" parent="YardDetails" instance=ExtResource("WoodlandFern")]
+position = Vector3(-113, 0.04, 148)
+rotation = Vector3(0, 0.9, 0)
+
+[node name="ShelfFungus2" parent="YardDetails" instance=ExtResource("ShelfFungus")]
+position = Vector3(-110, 0.04, 147)
+rotation = Vector3(0, 1.3, 0)
+
+[node name="WoodlandBoulder3" parent="YardDetails" instance=ExtResource("WoodlandBoulder")]
+position = Vector3(-112, 0.04, 149)
+rotation = Vector3(0, 1.7, 0)
+
+[node name="WeatheredSnag4" parent="YardDetails" instance=ExtResource("WeatheredSnag")]
+position = Vector3(-113, 0.04, 143)
+rotation = Vector3(0, 2.1, 0)
+
+[node name="PostalVan5" parent="YardDetails" instance=ExtResource("PostalVan")]
+position = Vector3(-105, 0, 136)
+rotation = Vector3(0, -0.39, 0)
+
+[node name="GardenPlants" type="Node3D" parent="."]
+
+[node name="Thicket1" parent="GardenPlants" instance=ExtResource("Thicket")]
+position = Vector3(-105, 0, 144.3)
+rotation = Vector3(0, 0.9, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="LowBrush2" parent="GardenPlants" instance=ExtResource("LowBrush")]
+position = Vector3(-102.2, 0, 143.5)
+rotation = Vector3(0, 1.3, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="OrchardStump" type="Node3D" parent="."]
+
+[node name="WeatheredStump1" parent="OrchardStump" instance=ExtResource("WeatheredStump")]
+position = Vector3(-116, 0, 146)
+rotation = Vector3(0, 0.7, 0)
+scale = Vector3(0.95, 0.95, 0.95)

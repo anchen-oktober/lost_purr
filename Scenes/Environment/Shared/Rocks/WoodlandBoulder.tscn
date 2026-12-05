@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Shared/Rocks/Rock_Medium_2.gltf" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(1.1, 0.54, 0.8)
+
+[node name="WoodlandBoulder" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Collider0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.27, 0)
+shape = SubResource("Box0")

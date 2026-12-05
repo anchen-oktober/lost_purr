@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Park/Lighting/light-curved.glb" id="Model"]
+
+[ext_resource type="Script" path="res://Scripts/World/healing_lamp.gd" id="HealingLamp"]
+
+[sub_resource type="BoxShape3D" id="PostShape"]
+size = Vector3(0.2, 2.5, 0.2)
+
+[node name="CurvedLampModel" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("HealingLamp")
+restore_per_second = 0.0
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(4, 4, 4)
+
+[node name="PostCollider" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("PostShape")
+
+[node name="WarmGlow" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.49, -0.65)
+light_color = Color(1, 0.69, 0.39, 1)
+light_energy = 1.25
+omni_range = 7.5

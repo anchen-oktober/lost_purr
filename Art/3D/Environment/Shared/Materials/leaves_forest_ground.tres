@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Art/3D/Environment/Shared/Textures/leaves_forest_ground/leaves_forest_ground_diff_1k.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://Art/3D/Environment/Shared/Textures/leaves_forest_ground/leaves_forest_ground_nor_gl_1k.jpg" id="Normal"]
+[ext_resource type="Texture2D" path="res://Art/3D/Environment/Shared/Textures/leaves_forest_ground/leaves_forest_ground_rough_1k.jpg" id="Rough"]
+
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Rough")
+normal_enabled = true
+normal_scale = 0.58
+normal_texture = ExtResource("Normal")
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+uv1_world_triplanar = true

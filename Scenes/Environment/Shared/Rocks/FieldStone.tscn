@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Shared/Rocks/rock_smallA.glb" id="Model"]
+
+[node name="FieldStone" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(2.2, 2.2, 2.2)

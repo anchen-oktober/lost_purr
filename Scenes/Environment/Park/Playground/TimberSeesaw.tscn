@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat0"]
+albedo_color = Color(0.32, 0.2, 0.12, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Mesh0"]
+material = SubResource("Mat0")
+size = Vector3(2.7, 0.12, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Mat1"]
+albedo_color = Color(0.105, 0.12, 0.108, 1)
+roughness = 0.84
+
+[sub_resource type="CylinderMesh" id="Mesh1"]
+material = SubResource("Mat1")
+top_radius = 0.13
+bottom_radius = 0.2
+height = 0.5
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat2"]
+albedo_color = Color(0.32, 0.23, 0.15, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+material = SubResource("Mat2")
+size = Vector3(0.42, 0.07, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+material = SubResource("Mat2")
+size = Vector3(0.42, 0.07, 0.34)
+
+[sub_resource type="BoxShape3D" id="Solid0"]
+size = Vector3(0.4, 0.5, 0.38)
+
+[node name="TimberSeesaw" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Plank" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.57, 0)
+rotation = Vector3(0, 0, 0.24)
+mesh = SubResource("Mesh0")
+
+[node name="Pivot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.25, 0)
+
+mesh = SubResource("Mesh1")
+
+[node name="SeatLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-1.05, 0.37, 0)
+
+mesh = SubResource("Mesh2")
+
+[node name="SeatRight" type="MeshInstance3D" parent="."]
+position = Vector3(1.05, 0.87, 0)
+
+mesh = SubResource("Mesh3")
+
+[node name="Collider0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("Solid0")

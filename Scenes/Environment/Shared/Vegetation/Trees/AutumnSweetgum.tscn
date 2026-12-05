@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Shared/Vegetation/Trees/sweetgum-in-autumn.glb" id="Model"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(0.54, 1.7, 0.54)
+
+[node name="AutumnSweetgum" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(0.57, 0.57, 0.57)
+
+[node name="Collider0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("Box0")

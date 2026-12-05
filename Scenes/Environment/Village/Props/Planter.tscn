@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Village/Props/planter.glb" id="Model"]
+
+[node name="Planter" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(3.2, 3.2, 3.2)

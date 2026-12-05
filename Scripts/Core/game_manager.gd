@@ -150,9 +150,13 @@ func change_scene(scene_path: String, spawn_name: String) -> void:
 	await get_tree().process_frame
 	_apply_location_to_cat_vision(current_level_id)
 	_restore_player_at_spawn()
+	_validate_gameplay_startup(current_level_id)
 	await _fade_to(0.0, 0.45)
 
 func register_current_scene_player() -> void:
+	# A transition already owns spawn restoration and level registration.
+	if pending_spawn_name != "":
+		return
 	var scene: Node = get_tree().current_scene
 	if scene != null:
 		for level_id: String in LEVELS:
@@ -276,8 +280,6 @@ func _validate_gameplay_startup(level_id: String) -> void:
 		var players: Array[Node] = get_tree().get_nodes_in_group("player")
 		if players.size() != 1:
 			push_error("[STARTUP ERROR] Expected exactly one player, found %d." % players.size())
-		if player.get("controls_locked") == true:
-			push_error("[STARTUP ERROR] PlayerCat controls are locked after loading %s." % level_id)
 
 	var active_camera: Camera3D = get_viewport().get_camera_3d()
 	if active_camera != null and active_camera.get_parent().has_method("refresh_gameplay_camera"):

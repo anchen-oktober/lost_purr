@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Art/3D/Environment/Shared/Vegetation/Grass/Fern_1.gltf" id="Model"]
+
+[node name="WoodlandFern" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("Model")]
+
+scale = Vector3(0.24, 0.24, 0.24)
