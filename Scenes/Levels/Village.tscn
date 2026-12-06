@@ -277,18 +277,6 @@ size = Vector3(15, 2, 0.2)
 [sub_resource type="BoxMesh" id="BoxMesh_82r0i"]
 size = Vector3(0.2, 2, 10.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_e4wtq"]
-size = Vector3(0.2, 2, 4.605)
-
-[sub_resource type="BoxMesh" id="BoxMesh_1hhq5"]
-size = Vector3(0.2, 2, 1.525)
-
-[sub_resource type="BoxMesh" id="BoxMesh_bn8y4"]
-size = Vector3(0.2, 2, 2.655)
-
-[sub_resource type="BoxMesh" id="BoxMesh_bu2m6"]
-size = Vector3(0.2, 2, 23.945)
-
 [sub_resource type="BoxMesh" id="BoxMesh_fsdu0"]
 size = Vector3(13, 2, 0.2)
 
@@ -3174,9 +3162,6 @@ emission_energy_multiplier = 1.8
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger_small"]
 size = Vector3(3, 2, 3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jump_fence"]
-size = Vector3(0.2, 0.3, 4)
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_trigger"]
 radius = 2.2
 
@@ -3215,6 +3200,9 @@ emission_enabled = true
 emission = Color(0.45, 0.06, 0.04, 1)
 emission_energy_multiplier = 0.25
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jump_fence"]
+size = Vector3(0.2, 0.3, 4)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_lnk3k"]
 size = Vector3(2.2, 1.8, 0.35)
 
@@ -3252,15 +3240,6 @@ metadata/_edit_lock_ = true
 [node name="CameraRig" type="Node3D" parent="." unique_id=1378474959 node_paths=PackedStringArray("target")]
 script = ExtResource("CameraSwitcher")
 target = NodePath("../Blockout/pers/PlayerCat")
-
-[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=609572443 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.8660254, 0.08682409, 0.49240386, 0, 0.9848077, -0.17364818, -0.5, 0.15038373, 0.8528685, 13.406, 3, 15.35)
-current = true
-fov = 58.0
-near = 0.03
-far = 1000.0
-script = ExtResource("GameplayCamera")
-target = NodePath("../../Blockout/pers/PlayerCat")
 
 [node name="OldCamera" type="Camera3D" parent="CameraRig" unique_id=778004418 node_paths=PackedStringArray("target")]
 transform = Transform3D(0.8642748, -0.4120498, 0.2885204, 0, 0.57357645, 0.81915206, -0.5030199, -0.70797247, 0.4957277, 13.40593, 21.964584, 18)
@@ -3985,35 +3964,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
 material_override = SubResource("StandardMaterial3D_t6tby")
 mesh = SubResource("BoxMesh_c0k43")
 
-[node name="semi_detached_02" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1503120381]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.931137, 2.4584656, -13.145496)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_02" unique_id=1176077721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_02" unique_id=1733243947]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_02" unique_id=1212983584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_02" unique_id=515178407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_02" unique_id=574637721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
 [node name="semi_detached_05" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1411119632]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.677132, 2.4584656, 13.369843)
 metadata/_edit_group_ = true
@@ -4623,151 +4573,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
 material_override = SubResource("StandardMaterial3D_t6tby")
 mesh = SubResource("BoxMesh_c0k43")
 
-[node name="semi_detached_33" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=825776426]
-transform = Transform3D(-0.81633925, 0, 0.57757264, 0, 1, 0, -0.57757264, 0, -0.81633925, 78.643486, 2.4584656, 12.104607)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_33" unique_id=1174861840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_33" unique_id=1201634744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_33" unique_id=1484420426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_33" unique_id=491258219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_33" unique_id=1982614121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="semi_detached_36" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1472747921]
-transform = Transform3D(-0.99958384, 0, 0.028846264, 0, 1, 0, -0.028846264, 0, -0.99958384, 75.26379, 2.4584656, 23.521753)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_36" unique_id=954706314]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_36" unique_id=330508163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_36" unique_id=97954385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_36" unique_id=1755647815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_36" unique_id=1447099417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="semi_detached_34" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=794479464]
-transform = Transform3D(-0.030835014, 0, 0.9995244, 0, 1, 0, -0.9995244, 0, -0.030835014, 89.17057, 2.4584656, 6.337227)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_34" unique_id=1730738104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_34" unique_id=1560451523]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_34" unique_id=940835507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_34" unique_id=1468937515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_34" unique_id=249888770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="semi_detached_35" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1548937960]
-transform = Transform3D(0.7111554, 0, 0.70303476, 0, 1, 0, -0.70303476, 0, 0.7111554, 100.16575, 2.4584656, 10.69964)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_35" unique_id=297449120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_35" unique_id=1756633888]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_35" unique_id=1527511889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_35" unique_id=957494090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_35" unique_id=1900443412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="semi_detached_37" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=295869893]
-transform = Transform3D(0.99726045, 0, 0.073969156, 0, 1, 0, -0.073969156, 0, 0.99726045, 105.70443, 2.4584656, 21.763435)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_37" unique_id=400272484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_37" unique_id=157226073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_37" unique_id=140897586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_37" unique_id=460224491]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_37" unique_id=562060272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
 [node name="semi_detached_16" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1538141182]
 transform = Transform3D(-0.9998785, 0, 0.015585221, 0, 1, 0, -0.015585221, 0, -0.9998785, -68.30239, 2.4584656, 136.15791)
 metadata/_edit_group_ = true
@@ -4967,64 +4772,6 @@ material_override = SubResource("StandardMaterial3D_mb77n")
 mesh = SubResource("BoxMesh_wgqfw")
 
 [node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_07" unique_id=906023972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="semi_detached_03" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1290592971]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.889442, 2.4584656, -13.145496)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_03" unique_id=516732734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_03" unique_id=879337422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_03" unique_id=1798104598]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_03" unique_id=385058426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_03" unique_id=190425224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_t6tby")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="semi_detached_04" type="Node3D" parent="Blockout/Semi_detached/01" unique_id=1196479462]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 36.474316, 2.4584656, -13.145496)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_04" unique_id=541673638]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_04" unique_id=1271214278]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_04" unique_id=937621755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_28rrc")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_04" unique_id=35448373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_mb77n")
-mesh = SubResource("BoxMesh_wgqfw")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/01/semi_detached_04" unique_id=1768583881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
 material_override = SubResource("StandardMaterial3D_t6tby")
 mesh = SubResource("BoxMesh_c0k43")
@@ -5232,84 +4979,6 @@ mesh = SubResource("BoxMesh_gx1sa")
 [node name="garage_02" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_06" unique_id=915630317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.193512, -0.60054016, 7.5503945)
 visible = false
-material_override = SubResource("StandardMaterial3D_3nshn")
-mesh = SubResource("BoxMesh_gx1sa")
-
-[node name="semi_detached_11" type="Node3D" parent="Blockout/Semi_detached/02" unique_id=1152243280]
-transform = Transform3D(-0.99942493, 0, 0.033905342, 0, 1, 0, -0.033905342, 0, -0.99942493, -34.428303, 2.4584656, 56.07988)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=305955023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=930487456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=921314585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_c0k43")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=323301916]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_0mmcn")
-mesh = SubResource("BoxMesh_8vrpf")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=1802285671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_jq57s")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="garage_01" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=1463731315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.193512, -0.60054016, -7.4624434)
-material_override = SubResource("StandardMaterial3D_3nshn")
-mesh = SubResource("BoxMesh_gx1sa")
-
-[node name="garage_02" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_11" unique_id=1939207025]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.193512, -0.60054016, 7.5503945)
-material_override = SubResource("StandardMaterial3D_3nshn")
-mesh = SubResource("BoxMesh_gx1sa")
-
-[node name="semi_detached_12" type="Node3D" parent="Blockout/Semi_detached/02" unique_id=578760841]
-transform = Transform3D(-0.99942493, 0, 0.033905342, 0, 1, 0, -0.033905342, 0, -0.99942493, -35.054337, 2.4584656, 74.53337)
-metadata/_edit_group_ = true
-
-[node name="door_01" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=1408047408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, -3.2541819)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="door_02" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=1901690539]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.717476, -1.1812668, 3.061946)
-material_override = SubResource("StandardMaterial3D_3udns")
-mesh = SubResource("BoxMesh_krbly")
-
-[node name="1st_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=573381256]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0173187, 0)
-material_override = SubResource("StandardMaterial3D_c0k43")
-mesh = SubResource("BoxMesh_s0grr")
-
-[node name="2nd_floor" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=1566349970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8568726, 0)
-material_override = SubResource("StandardMaterial3D_0mmcn")
-mesh = SubResource("BoxMesh_8vrpf")
-
-[node name="roof" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=1812899095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.248596, 0)
-material_override = SubResource("StandardMaterial3D_jq57s")
-mesh = SubResource("BoxMesh_c0k43")
-
-[node name="garage_01" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=1144477123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.193512, -0.60054016, -7.4624434)
-material_override = SubResource("StandardMaterial3D_3nshn")
-mesh = SubResource("BoxMesh_gx1sa")
-
-[node name="garage_02" type="MeshInstance3D" parent="Blockout/Semi_detached/02/semi_detached_12" unique_id=904282909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.193512, -0.60054016, 7.5503945)
 material_override = SubResource("StandardMaterial3D_3nshn")
 mesh = SubResource("BoxMesh_gx1sa")
 
@@ -13539,58 +13208,6 @@ mesh = SubResource("BoxMesh_s6oi3")
 transform = Transform3D(0.719067, 0, 0, 0, 1, 0, 0, 0, 1, -7.1065273, 1.1421814, 2.2535114)
 mesh = SubResource("BoxMesh_s6oi3")
 
-[node name="fence_02" type="Node3D" parent="Blockout/Fence_Semi_detached/01" unique_id=62698609]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.277954, 0, -26.664474)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_02" unique_id=1056862755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_02" unique_id=1155327355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.411915, 0.9836731, -2.139145)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_02" unique_id=2102716942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_02" unique_id=1577465164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_02" unique_id=1359974451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_02" unique_id=580987683]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_25" type="Node3D" parent="Blockout/Fence_Semi_detached/01" unique_id=22599313]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 86.38846, 0, -7.906666)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_25" unique_id=1209176592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_25" unique_id=899263324]
-transform = Transform3D(0.9916419, 0, 0.12902062, 0, 1, 0, -0.12902062, 0, 0.9916419, -12.207457, 0.9836731, -3.848773)
-mesh = SubResource("BoxMesh_e4wtq")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_25" unique_id=1331350981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_25" unique_id=1246183964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_25" unique_id=2081111794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
 [node name="fence_05" type="Node3D" parent="Blockout/Fence_Semi_detached/01" unique_id=1711222862]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 17.628311, 0, 26.90519)
 metadata/_edit_group_ = true
@@ -14151,62 +13768,6 @@ mesh = SubResource("BoxMesh_s6oi3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
 mesh = SubResource("BoxMesh_s6oi3")
 
-[node name="fence_03" type="Node3D" parent="Blockout/Fence_Semi_detached/01" unique_id=1991370089]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.033897, 0.16741943, -26.619005)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_03" unique_id=570870156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_03" unique_id=1566747378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.601982, 0.9836731, -2.0201979)
-mesh = SubResource("BoxMesh_1hhq5")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_03" unique_id=889078888]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_03" unique_id=1828095145]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_03" unique_id=196068790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_03" unique_id=1698319849]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_04" type="Node3D" parent="Blockout/Fence_Semi_detached/01" unique_id=66237525]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.624977, 0.16741943, -26.619005)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_04" unique_id=1247599923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_04" unique_id=1596244372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.601982, 0.9836731, -2.0201979)
-mesh = SubResource("BoxMesh_1hhq5")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_04" unique_id=2061778373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_04" unique_id=1837625432]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_04" unique_id=1276543278]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/01/fence_04" unique_id=901951555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
 [node name="02" type="Node3D" parent="Blockout/Fence_Semi_detached" unique_id=68874147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6692505, 0, -16.622328)
 
@@ -14319,62 +13880,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.55
 mesh = SubResource("BoxMesh_s6oi3")
 
 [node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_07" unique_id=1291727172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_11" type="Node3D" parent="Blockout/Fence_Semi_detached/02" unique_id=1969206538]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -48.960945, 0, 77.6783)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_11" unique_id=427296195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_11" unique_id=127248524]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.411915, 0.9836731, -2.139145)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_11" unique_id=793744945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_11" unique_id=906074393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_11" unique_id=706039169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_11" unique_id=130077935]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_12" type="Node3D" parent="Blockout/Fence_Semi_detached/02" unique_id=614980672]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -48.111397, 0, 58.940304)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_12" unique_id=130271656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_12" unique_id=1114922806]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.411915, 0.9836731, -2.139145)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_12" unique_id=276421270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_12" unique_id=968986547]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_12" unique_id=1428175182]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_12" unique_id=900896000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
 mesh = SubResource("BoxMesh_s6oi3")
 
@@ -14683,114 +14188,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.55
 mesh = SubResource("BoxMesh_s6oi3")
 
 [node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_16" unique_id=1983549060]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_21" type="Node3D" parent="Blockout/Fence_Semi_detached/02" unique_id=1490981552]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 63.77446, -0.00012207031, 42.807396)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_21" unique_id=1426043255]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 2.8088431, -8.013149, 1.0296478, 8.5964775)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_21" unique_id=1963814290]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 2.8088431, -8.013149, 1.0296478, -2.8844223)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_21" unique_id=340146231]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1.7748936, 6.5702477, 1.157671, 4.326706)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_21" unique_id=1517164038]
-transform = Transform3D(0.97243506, 0, -0.23317382, 0, 1, 0, 0.23317382, 0, 0.97243506, -0.80809975, 1.1421814, 11.729345)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_21" unique_id=2136207396]
-transform = Transform3D(0.9992649, 0, 0.03833551, 0, 1, 0, -0.03833551, 0, 0.9992649, -0.6306133, 0.97317505, -4.62302)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_21" unique_id=1198636685]
-transform = Transform3D(0.99657995, 0, -0.08263428, 0, 1, 0, 0.08263428, 0, 0.99657995, -0.7666626, 1.170227, 3.566471)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_22" type="Node3D" parent="Blockout/Fence_Semi_detached/02" unique_id=102289148]
-transform = Transform3D(-0.872334, 0, 0.48891047, 0, 1, 0, -0.48891047, 0, -0.872334, 65.40361, -0.00012207031, 24.554626)
-metadata/_edit_group_ = true
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_22" unique_id=969295050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.616148, 0.9836731, -2.9001427)
-mesh = SubResource("BoxMesh_bn8y4")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_22" unique_id=668710046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.854268, 0.9836731, 8.593958)
-mesh = SubResource("BoxMesh_bn8y4")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_22" unique_id=1261183970]
-transform = Transform3D(0.99727046, 0, -0.07384753, 0, 1, 0, 0.07384753, 0, 0.99727046, 3.9632645, 1.157671, 3.4948044)
-mesh = SubResource("BoxMesh_bu2m6")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_22" unique_id=468967544]
-transform = Transform3D(0.93419826, 0, -0.3567543, 0, 1, 0, 0.3567543, 0, 0.93419826, -3.9945664, 1.1421814, 12.509977)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_22" unique_id=1337706041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.159092, 1.170227, 2.7718544)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_23" type="Node3D" parent="Blockout/Fence_Semi_detached/02" unique_id=243353618]
-transform = Transform3D(0.7158998, 0, 0.698203, 0, 1, 0, -0.698203, 0, 0.7158998, 106.22264, -0.00012207031, 16.202162)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_23" unique_id=232946877]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_23" unique_id=514531214]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.411915, 0.9836731, -2.139145)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_23" unique_id=1181374555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_23" unique_id=1427958030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_23" unique_id=1191426908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_23" unique_id=884875539]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="fence_24" type="Node3D" parent="Blockout/Fence_Semi_detached/02" unique_id=574556729]
-transform = Transform3D(0.9921802, 0, 0.12481389, 0, 1, 0, -0.12481389, 0, 0.9921802, 117.19439, -0.00012207031, 34.104576)
-metadata/_edit_group_ = true
-
-[node name="01" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_24" unique_id=1894033366]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.652481, 1.0296478, 7.494316)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="02" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_24" unique_id=1021146552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.411915, 0.9836731, -2.139145)
-mesh = SubResource("BoxMesh_3nyka")
-
-[node name="03" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_24" unique_id=1659550549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.338875, 1.157671, 2.7493553)
-mesh = SubResource("BoxMesh_82r0i")
-
-[node name="04" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_24" unique_id=24570098]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1110897, 1.1421814, 8.065523)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="05" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_24" unique_id=2016633461]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0272484, 0.97317505, -2.558816)
-mesh = SubResource("BoxMesh_s6oi3")
-
-[node name="06" type="MeshInstance3D" parent="Blockout/Fence_Semi_detached/02/fence_24" unique_id=136774968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0749817, 1.170227, 2.9893923)
 mesh = SubResource("BoxMesh_s6oi3")
 
@@ -15877,7 +15274,7 @@ mesh = SubResource("BoxMesh_s6oi3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39474487, 0)
 
 [node name="01" type="MeshInstance3D" parent="Blockout/Road/roadway" unique_id=1859121591]
-transform = Transform3D(1.6147408, 0, 0, 0, 1, 0, 0, 0, 1, 125.32919, 0.13085938, -60.14734)
+transform = Transform3D(1.6147408, 0, 0, 0, 1, 0, 0, 0, 1, 125.32919, -0.034301758, -60.14734)
 material_override = SubResource("StandardMaterial3D_8ihv3")
 mesh = SubResource("BoxMesh_lnk3k")
 
@@ -16872,7 +16269,7 @@ omni_range = 2.4
 [node name="cat" parent="Blockout/pers/PlayerCat" unique_id=1719393653 instance=ExtResource("18_xytt5")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.3903885, 0)
 
-[node name="Skeleton3D" parent="Blockout/pers/PlayerCat/cat/cat_armature" parent_id_path=PackedInt32Array(1719393653, 220823884) index="0" unique_id=523519453]
+[node name="Skeleton3D" parent="Blockout/pers/PlayerCat/cat/cat_armature" parent_id_path=PackedInt32Array(1719393653, 788296244) index="0" unique_id=1268506162]
 bones/1/position = Vector3(-1.00932527e-19, -0.0005943966, 0.0010547594)
 bones/1/rotation = Quaternion(9.4156974e-08, 0.7071068, 0.7071067, 9.415698e-08)
 bones/2/rotation = Quaternion(-5.5633245e-07, 0.67447054, 0.7383018, -5.7390963e-07)
@@ -23098,8 +22495,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.07014, 0.03, -25.209229)
 visual_dimensions = Vector3(1.1, 0.08, 1.1)
 
 [node name="QuietBenchPlace" parent="Interactables" unique_id=1012042785 instance=ExtResource("16_s4wul")]
-transform = Transform3D(-0.00708791586, 0, 0.99997488, -2.22025942e-16, 1, -2.87881217e-18, -0.99997488, 0, -0.00708791586, -35.85663, 0.05, 12.540039)
-visual_dimensions = Vector3(0.550041891, 0.35, 1.79998712)
+transform = Transform3D(-0.0070879157, 0, 0.9999749, -2.2202594e-16, 1, -2.878812e-18, -0.9999749, 0, -0.0070879157, -35.85663, 0.05, 12.540039)
+visual_dimensions = Vector3(0.5500419, 0.35, 1.7999871)
 
 [node name="ColdWindowAnomaly" parent="Interactables" unique_id=2048162780 instance=ExtResource("16_s4wul")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.316322, 0.08, -37.03351)
@@ -23134,8 +22531,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.651703, 0.025, -3)
 visual_dimensions = Vector3(1.4, 0.06, 0.12)
 
 [node name="DoorScratchSymbol" parent="Interactables" unique_id=1428437510 instance=ExtResource("16_s4wul")]
-transform = Transform3D(0.222041324, 0, -0.975037256, 0, 1, 0, 0.975037256, 2.22044605e-16, 0.222041324, -17.682396, 0.12582123, -12.07523)
-visual_dimensions = Vector3(0.132012105, 1, 0.747979167)
+transform = Transform3D(0.22204132, 0, -0.9750373, 0, 1, 0, 0.9750373, 2.220446e-16, 0.22204132, -17.682396, 0.12582123, -12.07523)
+visual_dimensions = Vector3(0.1320121, 1, 0.74797916)
 
 [node name="CrookedMoonSymbol" parent="Interactables" unique_id=1115911489 instance=ExtResource("16_s4wul")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.40915, 0.95028806, 26.655273)
@@ -23146,8 +22543,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.825882, 0.12, 9.896362)
 visual_dimensions = Vector3(1.25, 1.2, 0.14)
 
 [node name="WarmWindowPlace2" parent="Interactables" unique_id=1855105225 instance=ExtResource("16_s4wul")]
-transform = Transform3D(-0.0691066562, 0, 0.997609277, -2.19976217e-16, 1, -3.02369033e-17, -0.997609277, 0, -0.0691066562, -36.826767, 0.76123536, 16.402252)
-visual_dimensions = Vector3(0.141299653, 1.2, 1.24985346)
+transform = Transform3D(-0.06910665, 0, 0.99760926, -2.1997622e-16, 1, -3.0236902e-17, -0.99760926, 0, -0.06910665, -36.826767, 0.76123536, 16.402252)
+visual_dimensions = Vector3(0.14129965, 1.2, 1.2498535)
 
 [node name="NarrowAlleyPlace" parent="Interactables" unique_id=1003794940 instance=ExtResource("16_s4wul")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.167015, 0.07011108, -14.56567)
@@ -23383,33 +22780,33 @@ visual_dimensions = Vector3(0.7, 0.35, 1.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.70804, 0, 213.37917)
 
 [node name="StrayCat" parent="NPCs" unique_id=267664119 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(0.7, 0.55, 0.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.466492, 0.05, -120.51077)
+authored_dimensions = Vector3(0.7, 0.55, 0.7)
 
 [node name="OldWoman" parent="NPCs" unique_id=1142439175 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(0.85, 1.15, 0.85)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7431946, 0.08, 2.7195764)
 visible = false
+authored_dimensions = Vector3(0.85, 1.15, 0.85)
 
 [node name="YardDog" parent="NPCs" unique_id=1126439114 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(1.1, 0.72, 0.85)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.396065, 0.06, 15)
+authored_dimensions = Vector3(1.1, 0.72, 0.85)
 
 [node name="RoofBird" parent="NPCs" unique_id=1537616708 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(0.45, 0.45, 0.45)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.08, -7)
+authored_dimensions = Vector3(0.45, 0.45, 0.45)
 
 [node name="RoofBird2" parent="NPCs" unique_id=926136242 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(0.45, 0.45, 0.45)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.08, -7)
+authored_dimensions = Vector3(0.45, 0.45, 0.45)
 
 [node name="PipeRat" parent="NPCs" unique_id=583182739 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(0.45, 0.32, 0.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.075325, 0.04, -7.433855)
+authored_dimensions = Vector3(0.45, 0.32, 0.7)
 
 [node name="WrongShadow" parent="NPCs" unique_id=1736152238 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(0.7, 1.6, 0.511029)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.627518, 1.1442989, 33.8968)
+authored_dimensions = Vector3(0.7, 1.6, 0.511029)
 
 [node name="CatVisionManager" type="Node" parent="." unique_id=33666976]
 script = ExtResource("VillageCatVision")
@@ -23486,7 +22883,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -9)
 
 [node name="TR_CarTracks" type="Area3D" parent="Chapter1/02_CarTracks_Investigation" unique_id=808862521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.2, -9)
-collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_CarTracks"
 
@@ -23539,8 +22935,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.839615, 0, -0.48098755)
 transform = Transform3D(0.1010883, 0, 0, 0, 1, 0, 0, 0, 0.21274215, -52.871628, 0, -11.570877)
 
 [node name="TR_CarTracksCatVision" type="Area3D" parent="Chapter1/04_CatVisionTutorial" unique_id=1361428354]
-transform = Transform3D(9.89234165, 0, 0, 0, 1, 0, 0, 0, 4.70052597, -11, 0.2, -9)
-collision_dimensions = Vector3(0.1010883, 1, 0.21274215)
+transform = Transform3D(9.892342, 0, 0, 0, 1, 0, 0, 0, 4.7005258, -11, 0.2, -9)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_CarTracksCatVision"
 activation_type = 1
@@ -23573,8 +22968,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
 
 [node name="TR_AuraTrailProgress" type="Area3D" parent="Chapter1/05_OwnerAuraTrail_ToAnimalControl" unique_id=1863453129]
-transform = Transform3D(55.0693756, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2, -2)
-collision_dimensions = Vector3(0.018158913, 1, 1)
+transform = Transform3D(55.069374, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2, -2)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_AuraTrailProgress"
 one_shot = false
@@ -23633,7 +23027,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 7)
 
 [node name="TR_AnimalControlScene" type="Area3D" parent="Chapter1/06_AnimalControl_Chase" unique_id=1237337522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.2, 1)
-collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_AnimalControlScene"
 
@@ -23642,7 +23035,6 @@ shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="TR_ChaseEnd" type="Area3D" parent="Chapter1/06_AnimalControl_Chase" unique_id=1875827760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.2, 7)
-collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_ChaseEnd"
 
@@ -23650,23 +23042,19 @@ trigger_id = "TR_ChaseEnd"
 shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="NPC_AnimalControl_01" parent="Chapter1/06_AnimalControl_Chase" unique_id=1821912465 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(1, 1, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 story_npc = true
-patrol_enabled = false
 id = "village_control_1"
 character_name = "Служба отлова"
-character_type = 0
+patrol_enabled = false
 metadata/_edit_group_ = true
 
 [node name="NPC_AnimalControl_02" parent="Chapter1/06_AnimalControl_Chase" unique_id=64774769 instance=ExtResource("17_28pre")]
-authored_dimensions = Vector3(1, 1, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1)
 story_npc = true
-patrol_enabled = false
 id = "village_control_2"
 character_name = "Служба отлова"
-character_type = 0
+patrol_enabled = false
 
 [node name="OBJ_OwnerAuraTrail_04" type="Node3D" parent="Chapter1/06_AnimalControl_Chase" unique_id=862098116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.18, 0)
@@ -23690,10 +23078,10 @@ transform = Transform3D(0.0833333, 0, 0, 0, 0.428571, 0, 0, 0, 3.333333, 0, 0.15
 mesh = SubResource("BoxMesh_car")
 surface_material_override/0 = SubResource("Material_tracks")
 
-[node name="FenceBody" type="StaticBody3D" parent="Chapter1/07_JumpTutorial"]
+[node name="FenceBody" type="StaticBody3D" parent="Chapter1/07_JumpTutorial" unique_id=1917302081]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Chapter1/07_JumpTutorial/FenceBody"]
-position = Vector3(0, 0.15, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Chapter1/07_JumpTutorial/FenceBody" unique_id=888427370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 shape = SubResource("BoxShape3D_jump_fence")
 
 [node name="08_KindNeighbor_Purr" type="Node3D" parent="Chapter1" unique_id=1620864324]
@@ -23703,8 +23091,7 @@ transform = Transform3D(0.14369029, 0, 0, 0, 1, 0, 0, 0, 0.63039315, -22.87864, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 8)
 
 [node name="TR_NeighborArea" type="Area3D" parent="Chapter1/08_KindNeighbor_Purr" unique_id=372071357]
-transform = Transform3D(6.9594125, 0, 0, 0, 1, 0, 0, 0, 1.58631165, 22, 0.2, 8)
-collision_dimensions = Vector3(0.14369029, 1, 0.63039315)
+transform = Transform3D(6.9594126, 0, 0, 0, 1, 0, 0, 0, 1.5863117, 22, 0.2, 8)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_NeighborArea"
 activation_type = 1
@@ -23715,13 +23102,12 @@ one_shot = false
 shape = SubResource("SphereShape3D_trigger")
 
 [node name="NPC_KindNeighbor" parent="Chapter1/08_KindNeighbor_Purr" unique_id=1116751121 instance=ExtResource("17_28pre")]
+transform = Transform3D(6.9594126, 0, 0, 0, 1, 0, 0, 0, 1.5863117, 22, 0, 8)
 authored_dimensions = Vector3(0.14369029, 1, 0.63039315)
-transform = Transform3D(6.9594125, 0, 0, 0, 1, 0, 0, 0, 1.58631165, 22, 0, 8)
 story_npc = true
-patrol_enabled = false
 id = "village_neighbor"
 character_name = "Соседка"
-character_type = 0
+patrol_enabled = false
 
 [node name="BLK_NeighborGate" type="StaticBody3D" parent="Chapter1/08_KindNeighbor_Purr" unique_id=49320691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.9, 8)
@@ -23736,8 +23122,7 @@ transform = Transform3D(0.1047042, 0, 0, 0, 1, 0, 0, 0, 1, -4.091591, 0, -65.493
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 
 [node name="TR_OtherCatDialogue" type="Area3D" parent="Chapter1/09_OtherCat_Dialogue" unique_id=948437680]
-transform = Transform3D(9.55071525, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.2, 6)
-collision_dimensions = Vector3(0.1047042, 1, 1)
+transform = Transform3D(9.550715, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.2, 6)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_OtherCatDialogue"
 activation_type = 1
@@ -23747,13 +23132,13 @@ context_hint = "E - поговорить"
 shape = SubResource("SphereShape3D_trigger")
 
 [node name="NPC_OtherCat" parent="Chapter1/09_OtherCat_Dialogue" unique_id=1631052743 instance=ExtResource("17_28pre")]
+transform = Transform3D(9.550715, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 authored_dimensions = Vector3(0.1047042, 1, 1)
-transform = Transform3D(9.55071525, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 story_npc = true
-patrol_enabled = false
 id = "village_other_cat"
 character_name = "Дворовый кот"
 character_type = 1
+patrol_enabled = false
 
 [node name="10_OwnerAuraTrail_ToRoad" type="Node3D" parent="Chapter1" unique_id=426070315]
 transform = Transform3D(0.1784885, 0, 0, 0, 1, 0, 0, 0, 0.8663582, 5.7088394, 0, -64.35944)
@@ -23804,7 +23189,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.4, -10)
 
 [node name="TR_RoadStart" type="Area3D" parent="Chapter1/11_RoadCrossing" unique_id=347378314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0.2, 4)
-collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_RoadStart"
 
@@ -23813,7 +23197,6 @@ shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="TR_RoadSafeIsland" type="Area3D" parent="Chapter1/11_RoadCrossing" unique_id=1560727873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0.2, 4)
-collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_RoadSafeIsland"
 one_shot = false
@@ -23823,7 +23206,6 @@ shape = SubResource("BoxShape3D_trigger_small")
 
 [node name="TR_RoadEnd" type="Area3D" parent="Chapter1/11_RoadCrossing" unique_id=1976730989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.2, 4)
-collision_dimensions = Vector3(1, 1, 1)
 script = ExtResource("26_o8xwm")
 trigger_id = "TR_RoadEnd"
 
