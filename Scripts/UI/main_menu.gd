@@ -7,26 +7,76 @@ extends Control
 @onready var settings_button: Button = $Root/Menu/SettingsButton
 @onready var exit_button: Button = $Root/Menu/ExitButton
 
-func _ready() -> void:
-	_apply_button_style(new_game_button, true)
-	_apply_button_style(load_button, false)
-	_apply_button_style(settings_button, false)
-	_apply_button_style(exit_button, true)
+var _restart_dialog: ConfirmationDialog
+var _error_dialog: AcceptDialog
 
-	new_game_button.pressed.connect(_start_new_game)
+func _ready() -> void:
+	for button in [new_game_button, load_button, settings_button, exit_button]:
+		_apply_button_style(button)
+
+	new_game_button.pressed.connect(_on_new_game_pressed)
+	load_button.pressed.connect(_continue_game)
 	exit_button.pressed.connect(_exit_game)
-	load_button.disabled = true
 	settings_button.disabled = true
+	settings_button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	_refresh_continue()
+
+	_restart_dialog = ConfirmationDialog.new()
+	_restart_dialog.name = "RestartConfirmation"
+	_restart_dialog.title = "Новая игра"
+	_restart_dialog.dialog_text = "Начать новую игру? Текущий прогресс будет потерян."
+	_restart_dialog.ok_button_text = "Начать заново"
+	_restart_dialog.cancel_button_text = "Отмена"
+	_restart_dialog.confirmed.connect(_start_new_game)
+	add_child(_restart_dialog)
+	_apply_button_style(_restart_dialog.get_ok_button())
+	_apply_button_style(_restart_dialog.get_cancel_button())
+
+	_error_dialog = AcceptDialog.new()
+	_error_dialog.title = "Lost Purr"
+	add_child(_error_dialog)
+
+func _refresh_continue() -> void:
+	load_button.disabled = SaveManager.read_save().is_empty()
+	load_button.mouse_default_cursor_shape = Control.CURSOR_ARROW if load_button.disabled else Control.CURSOR_POINTING_HAND
+
+func _on_new_game_pressed() -> void:
+	if SaveManager.read_save().is_empty():
+		_start_new_game()
+	else:
+		_restart_dialog.popup_centered()
+		_restart_dialog.get_cancel_button().grab_focus()
 
 func _start_new_game() -> void:
-	# MainScene owns the initial level load. Going through GameManager here used to
-	# overlap its awaited scene transition with MainScene._ready() starting Village.
-	get_tree().change_scene_to_file(game_scene_path)
+	var game := load(game_scene_path) as PackedScene
+	if game == null or SaveManager.discard_save() != OK:
+		_show_error("Не удалось начать новую игру.")
+		return
+	_open_game(game, {})
+
+func _continue_game() -> void:
+	var data := SaveManager.read_save()
+	var game := load(game_scene_path) as PackedScene
+	if data.is_empty() or game == null:
+		_refresh_continue()
+		_show_error("Не удалось загрузить сохранение.")
+		return
+	_open_game(game, data)
+
+func _open_game(game: PackedScene, data: Dictionary) -> void:
+	if get_tree().change_scene_to_packed(game) != OK:
+		_show_error("Не удалось открыть игру.")
+		return
+	SaveManager.begin_session(data)
+
+func _show_error(message: String) -> void:
+	_error_dialog.dialog_text = message
+	_error_dialog.popup_centered()
 
 func _exit_game() -> void:
 	get_tree().quit()
 
-func _apply_button_style(button: Button, is_enabled: bool) -> void:
+func _apply_button_style(button: Button) -> void:
 	button.add_theme_color_override("font_color", Color(0.96, 0.88, 0.68, 1.0))
 	button.add_theme_color_override("font_hover_color", Color(1.0, 0.94, 0.72, 1.0))
 	button.add_theme_color_override("font_pressed_color", Color(0.78, 0.64, 0.42, 1.0))
@@ -37,7 +87,7 @@ func _apply_button_style(button: Button, is_enabled: bool) -> void:
 	button.add_theme_stylebox_override("pressed", _make_button_style(Color(0.05, 0.04, 0.03, 0.92), Color(0.86, 0.72, 0.42, 1.0)))
 	button.add_theme_stylebox_override("disabled", _make_button_style(Color(0.05, 0.045, 0.035, 0.42), Color(0.18, 0.15, 0.11, 0.50)))
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if is_enabled else Control.CURSOR_ARROW
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func _make_button_style(background_color: Color, border_color: Color) -> StyleBoxFlat:
 	var style: StyleBoxFlat = StyleBoxFlat.new()

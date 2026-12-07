@@ -12,8 +12,16 @@ var cooldown_left: float = 0.0
 
 func _ready() -> void:
 	add_to_group("RecoveryPoint")
+	add_to_group("save_progress")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+func capture_progress() -> Dictionary:
+	return {"restored": has_restored, "cooldown": cooldown_left}
+
+func restore_progress(data: Dictionary) -> void:
+	has_restored = data["restored"]
+	cooldown_left = data["cooldown"]
 
 func _process(delta: float) -> void:
 	if cooldown_left > 0.0:

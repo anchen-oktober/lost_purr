@@ -48,6 +48,8 @@ func _ready() -> void:
 	if not saved_data.is_empty():
 		attitude = _validate_attitude(int(saved_data.get("attitude", attitude)))
 		is_known = bool(saved_data.get("is_known", false))
+		short_phrase = str(saved_data.get("short_phrase", short_phrase))
+		dialogue = str(saved_data.get("dialogue", dialogue))
 	interaction_area.body_entered.connect(player_entered)
 	interaction_area.body_exited.connect(player_exited)
 	if icon != null:

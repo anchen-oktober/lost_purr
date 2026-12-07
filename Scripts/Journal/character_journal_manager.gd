@@ -42,6 +42,11 @@ var journal_ui: Node = null
 func _ready() -> void:
 	load_progress()
 
+func restore_session(characters: Dictionary) -> void:
+	known_characters = characters
+	nearby_npc = null
+	characters_changed.emit()
+
 func _input(event: InputEvent) -> void:
 	if JournalManager.is_scene_input_blocked():
 		return
@@ -116,6 +121,9 @@ func get_attitude_name(attitude: int) -> String:
 	return str(ATTITUDE_NAMES.get(attitude, "Neutral"))
 
 func save_progress() -> void:
+	if SaveManager.session_active:
+		SaveManager.request_save()
+		return
 	if "--village-regression" in OS.get_cmdline_user_args(): return
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -140,7 +148,8 @@ func _try_purr() -> void:
 	if journal_ui != null:
 		journal_ui.show_purr_feedback("Prrrr...")
 
-	var player: Node = get_tree().current_scene.find_child("PlayerCat", true, false)
+	var scene := get_tree().current_scene
+	var player: Node = scene.find_child("PlayerCat", true, false) if scene != null else null
 	if player != null and player.has_method("play_purr_effect"):
 		player.call("play_purr_effect")
 	if player != null and player.has_method("restore_fear_by_purr"):

@@ -17,6 +17,7 @@ func show_hint(text: String, duration: float = 0.0) -> void:
 	if text == "":
 		return
 
+	SaveManager.record_hint(text)
 	hint_shown.emit("objective", text)
 	print("[HINT] ", text)
 	_hint_label.text = text
@@ -26,6 +27,9 @@ func show_hint(text: String, duration: float = 0.0) -> void:
 	else:
 		_hint_timer.stop()
 
+func get_objective_hint() -> String:
+	return _hint_label.text if _hint_label.visible else ""
+
 func hide_hint() -> void:
 	_hint_timer.stop()
 	_hint_label.visible = false
@@ -34,6 +38,7 @@ func show_context_hint(text: String) -> void:
 	if text == "":
 		return
 
+	SaveManager.record_hint(text)
 	hint_shown.emit("interaction", text)
 	_context_label.text = text
 	_context_label.visible = true
@@ -48,6 +53,7 @@ func show_transient_hint(text: String, duration: float = 3.0) -> void:
 
 	if _transient_tween != null:
 		_transient_tween.kill()
+	SaveManager.record_hint(text)
 	hint_shown.emit("tutorial", text)
 	_transient_label.text = text
 	_transient_label.visible = true

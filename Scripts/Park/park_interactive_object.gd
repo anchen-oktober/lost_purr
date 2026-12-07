@@ -33,6 +33,8 @@ func _ready() -> void:
 	if cat_vision_only_visible:
 		add_to_group("cat_vision_revealed")
 		set_cat_vision_amount(0.0)
+	if _used:
+		_restore_linked_nodes.call_deferred()
 
 func _process(_delta: float) -> void:
 	if _player_inside and requires_cat_vision and not _is_cat_vision_active():
@@ -60,6 +62,10 @@ func interact() -> void:
 	_show_reaction()
 	interacted.emit(interaction_id)
 	if one_shot: JournalManager.clear_nearby_object(self)
+
+func _restore_linked_nodes() -> void:
+	_set_linked_nodes(activate_nodes, true)
+	_set_linked_nodes(deactivate_nodes, false)
 
 func set_cat_vision_amount(amount: float) -> void:
 	if not cat_vision_only_visible: return

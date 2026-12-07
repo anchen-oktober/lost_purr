@@ -64,9 +64,17 @@ var was_cat_vision_active: bool = false
 
 func _ready() -> void:
 	add_to_group("LPTrigger")
+	add_to_group("save_progress")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	periodic_time_left = periodic_interval
+
+func capture_progress() -> Dictionary:
+	return {"activated": has_activated, "cooldown": cooldown_left}
+
+func restore_progress(data: Dictionary) -> void:
+	has_activated = data["activated"]
+	cooldown_left = data["cooldown"]
 
 func _process(delta: float) -> void:
 	if cooldown_left > 0.0:
@@ -113,6 +121,8 @@ func activate_trigger(reason: String = "scripted_event") -> bool:
 	_unlock_journal_entry()
 	_apply_safe_point()
 	_apply_feedback(reason)
+	if not is_repeatable:
+		SaveManager.request_save()
 	return true
 
 func _on_body_entered(body: Node3D) -> void:

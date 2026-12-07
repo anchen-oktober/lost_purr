@@ -229,11 +229,11 @@ func _build_ui() -> void:
 
 	quit_button = Button.new()
 	quit_button.name = "QuitButton"
-	quit_button.text = "Quit"
+	quit_button.text = "Главное меню"
 	quit_button.position = Vector2(24, 24)
-	quit_button.custom_minimum_size = Vector2(110, 42)
+	quit_button.custom_minimum_size = Vector2(140, 42)
 	quit_button.z_index = 30
-	quit_button.pressed.connect(_quit_game)
+	quit_button.pressed.connect(_return_to_main_menu)
 	add_child(quit_button)
 
 	popup_panel = _make_panel("MemoryPopup", Vector2(390, 430), POPUP_SIZE)
@@ -570,8 +570,8 @@ func _update_world_text_position() -> void:
 	desired_position.y = clampf(desired_position.y, margin, maxf(margin, viewport_size.y - text_size.y - margin))
 	world_text_label.position = desired_position
 
-func _quit_game() -> void:
-	get_tree().quit()
+func _return_to_main_menu() -> void:
+	GameManager.return_to_main_menu()
 
 func _should_hide_prompt() -> bool:
 	var popup_is_open: bool = popup_panel != null and popup_panel.visible

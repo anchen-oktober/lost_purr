@@ -39,12 +39,14 @@ const QUICK_TRAVEL_LEVELS: Dictionary = {
 	KEY_KP_5: {"level": "other_world", "spawn": "SpawnFromMetro"},
 }
 const CHAPTER1_SCENE_PATH: String = "res://Scenes/Chapter1/Chapter1.tscn"
+const MAIN_MENU_PATH := "res://Scenes/UI/MainMenu.tscn"
 
 var pending_spawn_name: String = ""
 var player_state: Dictionary = {}
 var fade_layer: CanvasLayer
 var fade_rect: ColorRect
 var is_quick_traveling: bool = false
+var is_loading_level := false
 var current_level_id: String = ""
 var current_spawn_name: String = ""
 
@@ -64,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	var destination: Dictionary = QUICK_TRAVEL_LEVELS.get(key_event.physical_keycode, {})
-	if destination.is_empty():
+	if destination.is_empty() or _find_player() == null:
 		return
 
 	get_viewport().set_input_as_handled()
@@ -83,6 +85,8 @@ func reload_current_level() -> void:
 	await change_level(current_level_id, current_spawn_name)
 
 func change_level(level_id: String, spawn_name: String = "") -> void:
+	if is_loading_level:
+		return
 	if not LEVELS.has(level_id):
 		push_error("Unknown level id: %s" % level_id)
 		return
@@ -98,42 +102,49 @@ func change_level(level_id: String, spawn_name: String = "") -> void:
 		push_error("Level scene not found: %s" % path)
 		return
 
+	is_loading_level = true
 	var scene_container: Node = _find_scene_container()
 	if scene_container == null:
+		SaveManager.leave_level()
 		current_level_id = level_id
 		current_spawn_name = resolved_spawn_name
 		await change_scene(path, resolved_spawn_name)
+		is_loading_level = false
 		return
 
-	pending_spawn_name = resolved_spawn_name
 	_store_player_state()
 	await _fade_to(1.0, 0.35)
 	_set_bootstrap_loading_visible(true)
-
-	for child in scene_container.get_children():
-		child.queue_free()
-	await get_tree().process_frame
 
 	var packed_scene: PackedScene = await _load_packed_scene(path)
 	if packed_scene == null:
 		push_error("Failed to load level: %s" % path)
 		_set_bootstrap_loading_visible(false)
 		await _fade_to(0.0, 0.25)
+		is_loading_level = false
 		return
 
+	SaveManager.leave_level()
+	pending_spawn_name = resolved_spawn_name
+	for child in scene_container.get_children():
+		child.queue_free()
+	await get_tree().process_frame
+
 	var level_instance: Node = packed_scene.instantiate()
-	scene_container.add_child(level_instance)
-	_attach_chapter_overlay(level_id, level_instance)
 	current_level_id = level_id
 	current_spawn_name = resolved_spawn_name
+	scene_container.add_child(level_instance)
+	_attach_chapter_overlay(level_id, level_instance)
+	_restore_player_at_spawn()
+	SaveManager.restore_level(level_id, level_instance, _find_player())
 
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_apply_location_to_cat_vision(level_id)
-	_restore_player_at_spawn()
 	_validate_gameplay_startup(level_id)
 	_set_bootstrap_loading_visible(false)
 	await _fade_to(0.0, 0.35)
+	is_loading_level = false
 
 func change_scene(scene_path: String, spawn_name: String) -> void:
 	pending_spawn_name = spawn_name
@@ -143,15 +154,32 @@ func change_scene(scene_path: String, spawn_name: String) -> void:
 	var error: int = get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		push_warning("Could not change scene to %s" % scene_path)
+		pending_spawn_name = ""
 		await _fade_to(0.0, 0.25)
 		return
 
-	await get_tree().process_frame
+	await get_tree().scene_changed
+	_restore_player_at_spawn()
+	SaveManager.restore_level(current_level_id, get_tree().current_scene, _find_player())
 	await get_tree().process_frame
 	_apply_location_to_cat_vision(current_level_id)
-	_restore_player_at_spawn()
 	_validate_gameplay_startup(current_level_id)
 	await _fade_to(0.0, 0.45)
+
+func return_to_main_menu() -> void:
+	if is_loading_level:
+		return
+	SaveManager.save_current()
+	var error := get_tree().change_scene_to_file(MAIN_MENU_PATH)
+	if error != OK:
+		push_error("Could not open the main menu.")
+		return
+	SaveManager.end_session()
+	current_level_id = ""
+	current_spawn_name = ""
+	pending_spawn_name = ""
+	player_state.clear()
+	get_tree().paused = false
 
 func register_current_scene_player() -> void:
 	# A transition already owns spawn restoration and level registration.

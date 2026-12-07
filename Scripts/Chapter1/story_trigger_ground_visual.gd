@@ -67,7 +67,9 @@ func refresh() -> void:
 		radius = maxf(radius, shape_radius)
 		var center := collision.global_position
 		var fallback_y := area.global_position.y
-		var query := PhysicsRayQueryParameters3D.create(center + Vector3.UP * 100.0, center + Vector3.DOWN * 200.0, area.collision_mask)
+		var terrain_body := scene_root.get_node_or_null("Landscape/TerrainCollision") as StaticBody3D
+		var ground_mask := terrain_body.collision_layer if terrain_body != null else area.collision_mask
+		var query := PhysicsRayQueryParameters3D.create(center + Vector3.UP * 100.0, center + Vector3.DOWN * 200.0, ground_mask)
 		var hit := area.get_world_3d().direct_space_state.intersect_ray(query)
 		if not hit.is_empty():
 			fallback_y = hit.position.y

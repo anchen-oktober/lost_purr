@@ -225,7 +225,8 @@ const MEMORY_DEFINITIONS: Dictionary = {
 	},
 }
 var collected_entries: Dictionary = {}
-var park_state: Dictionary = {"owner_trail_discovered": false, "playground_memory_completed": false, "maze_completed": false, "other_world_memory_seen": false, "silent_encounter_seen": false, "crow_conversation_completed": false, "park_exit_opened": false, "found_memory_ids": {}, "triggered_event_ids": {}}
+const INITIAL_PARK_STATE := {"owner_trail_discovered": false, "playground_memory_completed": false, "maze_completed": false, "other_world_memory_seen": false, "silent_encounter_seen": false, "crow_conversation_completed": false, "park_exit_opened": false, "found_memory_ids": {}, "triggered_event_ids": {}}
+var park_state: Dictionary = INITIAL_PARK_STATE.duplicate(true)
 var nearby_object: Node = null
 var journal_ui: Node = null
 var current_popup_requires_cat_vision: bool = false
@@ -233,6 +234,15 @@ var chapter1_story: Dictionary = {}
 
 func _ready() -> void:
 	load_progress()
+
+func restore_session(data: Dictionary) -> void:
+	collected_entries = data.get("journal", {})
+	chapter1_story = data.get("quests", {})
+	park_state = INITIAL_PARK_STATE.duplicate(true)
+	park_state.merge(data.get("park", {}), true)
+	nearby_object = null
+	current_popup_requires_cat_vision = false
+	entries_changed.emit()
 
 func _input(event: InputEvent) -> void:
 	if is_player_control_locked() or is_story_dialogue_open():
@@ -352,6 +362,9 @@ func is_scene_input_blocked() -> bool:
 	return is_story_dialogue_open() or is_player_control_locked() or (journal_ui != null and (journal_ui.is_journal_open() or journal_ui.is_memory_popup_open()))
 
 func save_progress() -> void:
+	if SaveManager.session_active:
+		SaveManager.request_save()
+		return
 	if "--village-regression" in OS.get_cmdline_user_args(): return
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:

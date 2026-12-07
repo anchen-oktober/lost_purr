@@ -3,7 +3,7 @@ extends Node3D
 @export var target: Node3D
 @export_range(0.0, 2.0, 0.05) var transition_duration: float = 0.4
 
-@onready var new_camera: Camera3D = $Camera3D
+@onready var new_camera: Camera3D = get_node_or_null("Camera3D")
 @onready var old_camera: Camera3D = $OldCamera
 @onready var dynamic_camera: Camera3D = $DynamicCamera
 @onready var mode_label: Label = $CameraModeHUD/Label
@@ -29,7 +29,7 @@ func _ready() -> void:
 	blend_camera = Camera3D.new()
 	blend_camera.name = "CameraTransition"
 	add_child(blend_camera)
-	active_camera = new_camera
+	active_camera = _cameras()[0]
 	active_camera.make_current()
 	_update_mode_label()
 
@@ -107,4 +107,6 @@ func _update_mode_label() -> void:
 
 
 func _cameras() -> Array[Camera3D]:
-	return [new_camera, old_camera, dynamic_camera]
+	if new_camera != null:
+		return [new_camera, old_camera, dynamic_camera]
+	return [old_camera, dynamic_camera]

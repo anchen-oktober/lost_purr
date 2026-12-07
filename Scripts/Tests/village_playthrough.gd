@@ -72,9 +72,8 @@ func run():
 	await walk("TR_AnimalControlScene")
 	await read_dialogue("DIALOGUE_AnimalControl")
 	key(KEY_Q, false)
-	await tap(KEY_SPACE)
-	check(player.velocity.y > 0.0, "Jump did not produce upward movement")
-	await walk("TR_ChaseEnd")
+	await jump_fence()
+	check(quest.call("get_quest_state", "Quest_04_EscapeAnimalControl") == 2, "Fence jump did not complete the chase")
 	await walk("TR_NeighborArea")
 	await tap(KEY_R)
 	check(not dialogue.get("is_open"), "Neighbor purr accepted before conversation")
@@ -139,6 +138,43 @@ func read_dialogue(id: String):
 	check(id in finished, "Dialogue did not finish: " + id)
 	check(started.count(id) == 1 and finished.count(id) == 1, "Repeated one-shot dialogue: " + id)
 	await checkpoint()
+
+func click_world(point: Vector3) -> void:
+	var screen := root.get_camera_3d().unproject_position(point)
+	var motion := InputEventMouseMotion.new()
+	motion.position = screen
+	root.push_input(motion, true)
+	var click := InputEventMouseButton.new()
+	click.position = screen
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	root.push_input(click, true)
+	click = click.duplicate()
+	click.pressed = false
+	root.push_input(click, true)
+
+func jump_fence() -> void:
+	if failure != "":
+		return
+	var fence: Node3D = current_scene.find_child("07_JumpTutorial", true, false)
+	var target := fence.global_position + Vector3(3.2, 0.0, 0.0)
+	var jumped := false
+	var deadline := Time.get_ticks_msec() + 15000
+	key(KEY_SHIFT, true)
+	while quest.call("is_quest_active", "Quest_04_EscapeAnimalControl"):
+		var position := player.global_position
+		click_world(target)
+		if not jumped and position.x > fence.global_position.x - 1.75 and position.x < fence.global_position.x - 0.5:
+			await tap(KEY_SPACE)
+			jumped = true
+		if Time.get_ticks_msec() > deadline:
+			key(KEY_SHIFT, false)
+			check(false, "Fence jump stalled at " + str(position))
+			return
+		await physics_frame
+	key(KEY_SHIFT, false)
+	check(jumped, "The chase ended before the fence jump")
+
 func walk(node_name: String):
 	if failure != "": return
 	var target: Vector3 = current_scene.find_child(node_name, true, false).global_position
@@ -154,25 +190,10 @@ func walk(node_name: String):
 		if dialogue.get("is_open"):
 			print("WALK interrupted by dialogue: ", dialogue.get("active_dialogue_id"))
 			return
-		var camera := root.get_camera_3d()
 		while route_index < route.size()-1 and Vector2(player.global_position.x-route[route_index].x, player.global_position.z-route[route_index].z).length() < 0.4:
 			route_index += 1
-		var near := route[route_index]
-		var point := Vector3(near.x, 0, near.z)
-		var screen := camera.unproject_position(point)
-
-		var motion := InputEventMouseMotion.new()
-		motion.position = screen
-		root.push_input(motion, true)
-		var click := InputEventMouseButton.new()
-		click.position = screen
-		click.button_index = MOUSE_BUTTON_LEFT
-		click.pressed = true
-		root.push_input(click, true)
-		click = click.duplicate()
-		click.pressed = false
-		root.push_input(click, true)
-		await create_timer(0.2).timeout
+		click_world(route[route_index])
+		await create_timer(0.12).timeout
 		if Time.get_ticks_msec() > deadline:
 			print("MOUSE target=", player.get("target_position"), " moving=", player.get("moving"))
 			check(false, "Movement blocked at " + node_name)

@@ -11,6 +11,10 @@ var _resolved := false
 func _ready() -> void:
 	body_entered.connect(_entered); body_exited.connect(_exited)
 	CharacterJournalManager.purr_started.connect(_on_purr)
+	if one_shot and JournalManager.is_park_event_triggered(journal_entry_id()):
+		_resolved = true
+		var zone := get_node_or_null(dog_fear_zone)
+		if zone != null: zone.set_deferred("monitoring", false)
 func _entered(body: Node3D) -> void:
 	if body.name != "PlayerCat" or _resolved: return
 	_player_inside = true

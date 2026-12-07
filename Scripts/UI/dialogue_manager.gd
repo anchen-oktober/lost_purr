@@ -69,6 +69,7 @@ func finish_dialogue() -> void:
 	active_index = 0
 	is_open = false
 	hide()
+	SaveManager.record_dialogue(finished_id)
 	print("[DIALOGUE] Finished: ", finished_id)
 	dialogue_finished.emit(finished_id)
 

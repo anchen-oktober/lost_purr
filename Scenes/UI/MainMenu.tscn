@@ -54,22 +54,22 @@ stretch_mode = 5
 [node name="NewGameButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(440, 68)
 layout_mode = 2
-text = "NEW GAME"
+text = "НОВАЯ ИГРА"
 
 [node name="LoadButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(400, 56)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "LOAD SAVE"
+text = "ПРОДОЛЖИТЬ"
 
 [node name="SettingsButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(360, 54)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "SETTINGS"
+text = "НАСТРОЙКИ"
 
 [node name="ExitButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(320, 50)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "EXIT"
+text = "ВЫХОД"

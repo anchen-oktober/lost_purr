@@ -34,6 +34,7 @@ signal jump_started(position: Vector3)
 @export var minimum_hiding_time: float = 1.0
 @export var interaction_fallback_range: float = 4.0
 @export var movement_debug_enabled: bool = false
+@export_flags_3d_physics var click_ground_mask: int = 0
 
 var last_movement_blockage: Dictionary = {}
 var _movement_debug_last_key: String = ""
@@ -369,9 +370,22 @@ func update_target_from_mouse(event_position: Vector2 = Vector2.INF) -> void:
 	var ray_origin: Vector3 = camera.project_ray_origin(mouse_pos)
 	var ray_direction: Vector3 = camera.project_ray_normal(mouse_pos)
 
-	var ground_y: float = 0.0
-	var distance: float = (ground_y - ray_origin.y) / ray_direction.y
-	target_position = ray_origin + ray_direction * distance
+	if click_ground_mask != 0:
+		var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_direction * camera.far,
+			click_ground_mask)
+		var space := get_world_3d().direct_space_state
+		var surface := space.intersect_ray(query)
+		if surface.is_empty():
+			# Jolt can miss a heightfield hit exactly at a shared triangle vertex.
+			var nudge := Vector3(0.012, 0.0, 0.017)
+			query.from += nudge
+			query.to += nudge
+			surface = space.intersect_ray(query)
+		target_position = surface.get("position", global_position)
+	else:
+		if is_zero_approx(ray_direction.y):
+			return
+		target_position = ray_origin - ray_direction * (ray_origin.y / ray_direction.y)
 
 	if _is_position_blocked_by_trauma(target_position):
 		_report_movement_blockage("logic", {"reason": "trauma_target", "zone": blocked_zone_name, "center": last_fear_source_position, "radius": trauma_block_radius})
@@ -453,6 +467,25 @@ func set_recovery_point(recovery_transform: Transform3D, restore_now: bool = fal
 func set_level_start_recovery_point(start_transform: Transform3D) -> void:
 	level_start_transform = start_transform
 	last_recovery_transform = level_start_transform
+
+func capture_progress(save_transform: Transform3D) -> Dictionary:
+	return {
+		"transform": save_transform,
+		"model_rotation": cat_model.rotation,
+		"calm": get_calmness(),
+		"safe_point": last_recovery_transform,
+	}
+
+func restore_progress(data: Dictionary) -> void:
+	global_transform = data["transform"]
+	cat_model.rotation = data["model_rotation"]
+	last_recovery_transform = data["safe_point"]
+	target_position = global_position
+	moving = false
+	mouse_down = false
+	velocity = Vector3.ZERO
+	fear = clampf(max_fear - float(data["calm"]), 0.0, max_fear)
+	_update_fear_state()
 
 func get_calmness() -> float:
 	return maxf(0.0, max_fear - fear)

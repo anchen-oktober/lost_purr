@@ -76,7 +76,10 @@ var _traffic_time := 0.0
 var traffic_green := false
 
 func _ready() -> void:
-	_reset_chapter_state()
+	add_to_group("save_progress")
+	var restoring := SaveManager.has_level_state("village")
+	if not restoring:
+		_reset_chapter_state()
 	for quest_id in QUEST_ORDER:
 		quest_states[quest_id] = QuestState.INACTIVE
 	_find_nodes()
@@ -87,7 +90,90 @@ func _ready() -> void:
 	_connect_helpers()
 	_set_all_triggers_enabled(false)
 	_set_road_cars_enabled(false)
-	call_deferred("_start_intro")
+	if not restoring:
+		call_deferred("_start_intro")
+
+func capture_progress() -> Dictionary:
+	var triggers := {}
+	for trigger_name in _triggers:
+		var trigger := _triggers[trigger_name] as Chapter1Trigger
+		triggers[trigger_name] = [trigger.enabled, trigger.activated, trigger.activation_type, trigger.context_hint]
+	return {
+		"stage": current_stage,
+		"quests": quest_states.duplicate(),
+		"events": completed_or_started_events.duplicate(),
+		"triggers": triggers,
+		"last_trigger": _last_story_trigger,
+		"road_checkpoint": str(_road_checkpoint.name) if is_instance_valid(_road_checkpoint) else "",
+		"traffic_time": _traffic_time,
+		"neighbor_spoken": _neighbor_spoken,
+		"jump_hint_allowed": _jump_hint_allowed,
+		"jump_hint_shown": _jump_hint_shown,
+		"objective": _hint_manager.get_objective_hint() if _hint_manager != null else "",
+	}
+
+func restore_progress(data: Dictionary) -> void:
+	quest_states.merge(data["quests"], true)
+	completed_or_started_events.assign(data["events"])
+	current_stage = data["stage"]
+	_last_story_trigger = data["last_trigger"]
+	_road_checkpoint = _markers.get(data["road_checkpoint"]) as Node3D
+	_neighbor_spoken = data["neighbor_spoken"]
+	_jump_hint_allowed = data["jump_hint_allowed"]
+	_jump_hint_shown = data["jump_hint_shown"]
+	_intro_played = get_quest_state("Cutscene_Intro") == QuestState.COMPLETED
+	_cat_vision_completed = is_event_started("DIALOGUE_CarTracks")
+	_run_tutorial_completed = get_quest_state("Tutorial_01_Run") == QuestState.COMPLETED
+	_jump_tutorial_completed = get_quest_state("Tutorial_03_Jump") == QuestState.COMPLETED
+	_chapter_finished = get_quest_state("Chapter_01_End") == QuestState.COMPLETED
+	var triggers: Dictionary = data["triggers"]
+	for trigger_name in _triggers:
+		if not triggers.has(trigger_name):
+			continue
+		var trigger := _triggers[trigger_name] as Chapter1Trigger
+		var state: Array = triggers[trigger_name]
+		trigger.activated = state[1]
+		trigger.activation_type = state[2]
+		trigger.context_hint = state[3]
+		trigger.set_trigger_enabled(state[0])
+	if _cat_vision_completed:
+		_story_props.trail(_chapter_root, "TR_AnimalControlScene")
+	if get_quest_state("Quest_06_FollowTrailToRoad") != QuestState.INACTIVE:
+		_story_props.trail(_chapter_root, "TR_RoadStart")
+	if get_quest_state("Quest_045_PurrWithNeighbor") == QuestState.COMPLETED:
+		_open_neighbor_gate()
+	if is_quest_active("Quest_07_CrossRoadToPark"):
+		_traffic_time = data.get("traffic_time", 0.0)
+		traffic_green = fmod(_traffic_time, 11.0) >= 6.0
+		_set_road_cars_enabled(not traffic_green)
+		var light := _chapter_root.find_child("OBJ_TrafficLight", true, false) as OmniLight3D
+		if light != null:
+			light.light_color = Color.GREEN if traffic_green else Color.RED
+	show_hint(data["objective"])
+
+func can_save_story() -> bool:
+	return can_capture_story() and not _chapter_finished
+
+func can_capture_story() -> bool:
+	return get_quest_state("Cutscene_Intro") == QuestState.COMPLETED
+
+func get_save_checkpoint() -> Variant:
+	if _chase_active:
+		return _player.level_start_transform
+	if not is_quest_active("Quest_07_CrossRoadToPark") or _road_checkpoint == null:
+		return null
+	var island := _triggers.get("TR_RoadSafeIsland") as Chapter1Trigger
+	if island != null and island.player_inside:
+		return null
+	var start := _markers.get("M_RoadStart") as Node3D
+	var end := _markers.get("M_RoadEnd") as Node3D
+	if start != null and end != null:
+		var across := end.global_position - start.global_position
+		var offset := _player.global_position - start.global_position
+		var distance_across := offset.dot(across.normalized())
+		if distance_across > 1.0 and distance_across < across.length() - 1.0:
+			return _road_checkpoint.global_transform
+	return null
 
 func _reset_chapter_state() -> void:
 	completed_or_started_events.clear()
@@ -426,6 +512,7 @@ func _on_chapter_triggered(trigger_id: String, reason: String, _player_node: Nod
 		push_warning("[Chapter1Trigger] %s activated, but no story event is assigned." % trigger_id)
 		return
 
+	SaveManager.request_save()
 	print("[Chapter1Trigger] trigger=%s event=%s reason=%s" % [trigger_id, event_name, reason])
 	print("[TRIGGER] Event: %s | source=%s" % [event_name, trigger_id])
 	match trigger_id:
@@ -763,6 +850,7 @@ func _animal_control_caught_player() -> void:
 	if _hint_manager != null:
 		_hint_manager.call("hide_transient_hint")
 	show_hint("Убежать от службы отлова")
+	SaveManager.request_save()
 	print("[Chapter1Quest] animal_control result=caught_returned_home")
 
 func can_activate_story_trigger(trigger_id: String) -> bool:
