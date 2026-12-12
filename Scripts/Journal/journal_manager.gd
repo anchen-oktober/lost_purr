@@ -39,6 +39,18 @@ const CHAPTER1_QUEST_DEFINITIONS: Dictionary = {
 	"Chapter_01_End": {"title": "Выход к парку", "objective": "Добраться до парка."},
 }
 
+const PARK_QUEST_DEFINITIONS: Dictionary = {
+	"P01": {"title": "Вход в парк", "objective": "Войти в парк"},
+	"P02": {"title": "Ложные следы", "objective": "Отыскать настоящий след хозяина"},
+	"P03": {"title": "Отголоски прошлого", "objective": "Восстановить воспоминание на площадке"},
+	"P04": {"title": "Служба отлова", "objective": "Незаметно пробраться в глубину парка"},
+	"P05": {"title": "Искажённое пространство", "objective": "Найти выход из лабиринта"},
+	"P06": {"title": "Агрессивная собака", "objective": "Найти способ пройти мимо собаки"},
+	"P07": {"title": "Заброшенный парк", "objective": "Выяснить, что произошло с хозяином"},
+	"P08": {"title": "Мудрая ворона", "objective": "Поговорить с вороной"},
+	"P09": {"title": "Огни города", "objective": "Отправиться в город"},
+}
+
 const MEMORY_DEFINITIONS: Dictionary = {
 	"chapter1_car_tracks": {
 		"title": "Следы шин",
@@ -212,15 +224,15 @@ const MEMORY_DEFINITIONS: Dictionary = {
 		"requires_cat_vision": true,
 	},
 	"park_playground_memory": {
-		"title": "Not Alone",
-		"short_description": "He was here. And he was not alone.",
-		"full_description": "The playground remembers the human looking back. Two long shadows followed the same path.",
+		"title": "Хозяин был здесь",
+		"short_description": "Хозяин был на площадке не один.",
+		"full_description": "Хозяин был здесь. Он заметил кого-то среди деревьев. Кажется, эти странные тени преследовали его.",
 		"category": MemoryType.PLACE,
 	},
 	"park_other_world_memory": {
-		"title": "He Saw Them",
-		"short_description": "He saw them too.",
-		"full_description": "At the hedge maze the human stopped at the edge of another world. He could see what followed him.",
+		"title": "Отражение Иного мира",
+		"short_description": "Хозяин тоже видел этот странный мир.",
+		"full_description": "Хозяин тоже видел этот странный мир. Возможно, он знал о Тихих гораздо больше, чем я думал.",
 		"category": MemoryType.ANOMALY,
 	},
 }
@@ -328,11 +340,11 @@ func record_chapter1_quest(quest_id: String, state: String) -> void:
 func get_chapter1_story() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for quest_id in chapter1_story:
-		var definition: Dictionary = CHAPTER1_QUEST_DEFINITIONS.get(quest_id, {}) as Dictionary
+		var definition: Dictionary = PARK_QUEST_DEFINITIONS.get(quest_id, CHAPTER1_QUEST_DEFINITIONS.get(quest_id, {})) as Dictionary
 		result.append({
 			"id": quest_id,
-			"title": str(definition.get("title", quest_id)),
-			"objective": str(definition.get("objective", "")),
+			"title": tr(str(definition.get("title", quest_id))),
+			"objective": tr(str(definition.get("objective", ""))),
 			"state": str(chapter1_story[quest_id]),
 		})
 	return result
@@ -418,6 +430,9 @@ func _normalize_entry(entry: Dictionary) -> Dictionary:
 		var definition: Dictionary = MEMORY_DEFINITIONS[entry_id] as Dictionary
 		for key in definition.keys():
 			normalized_entry[key] = definition[key]
+	for key in ["title", "short_description", "full_description"]:
+		if normalized_entry.has(key):
+			normalized_entry[key] = tr(str(normalized_entry[key]))
 	return normalized_entry
 
 func _toggle_journal() -> void:

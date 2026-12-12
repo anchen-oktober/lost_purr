@@ -419,7 +419,7 @@ func _refresh_story_entries() -> void:
 func _show_story_entry(story_entry: Dictionary) -> void:
 	var state := "Активно" if str(story_entry.get("state", "")) == "active" else "Выполнено"
 	detail_title.text = str(story_entry.get("title", "Задание"))
-	detail_category.text = "Глава 1 · " + state
+	detail_category.text = ("Глава 2 · " if str(story_entry.get("id", "")).begins_with("P0") else "Глава 1 · ") + state
 	detail_text.text = str(story_entry.get("objective", ""))
 	icon_preview.texture = null
 

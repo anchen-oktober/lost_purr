@@ -26,6 +26,17 @@
 [ext_resource type="Script" uid="uid://4ow038eg65xo" path="res://Scripts/World/village_builder.gd" id="DirectLaunch"]
 [ext_resource type="Script" uid="uid://bl2l8mwcrl7th" path="res://Scripts/World/healing_lamp.gd" id="HealingLamp"]
 
+[ext_resource type="Script" path="res://Scripts/Park/park_story.gd" id="story_director"]
+[ext_resource type="Script" path="res://Scripts/Park/park_story_object.gd" id="story_object"]
+[ext_resource type="Script" path="res://Scripts/UI/dialogue_manager.gd" id="story_dialogue"]
+[ext_resource type="Script" path="res://Scripts/UI/tutorial_hint_manager.gd" id="story_hint"]
+[ext_resource type="PackedScene" path="res://Scenes/NPC/NPC.tscn" id="story_npc"]
+
+[ext_resource type="Mesh" path="res://Art/3D/Characters/Dog_1/base.obj" id="story_dog_model"]
+[ext_resource type="Texture2D" path="res://Art/3D/Characters/Dog_1/texture_diffuse.png" id="story_dog_texture"]
+
+[ext_resource type="AudioStream" path="res://Art/Audio/SFX/ParkDogBark.wav" id="story_bark"]
+
 [sub_resource type="Environment" id="Environment_55ydh"]
 background_mode = 1
 background_color = Color(0.33, 0.24, 0.19, 1)
@@ -246,6 +257,44 @@ size = Vector3(7, 3, 7)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_park_interact"]
 radius = 3.2
+
+[sub_resource type="SphereShape3D" id="story_shape"]
+radius = 3.2
+
+[sub_resource type="CylinderMesh" id="story_marker"]
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.07
+
+[sub_resource type="StandardMaterial3D" id="story_glow"]
+albedo_color = Color(0.65, 0.92, 0.8, 0.75)
+emission_enabled = true
+emission = Color(0.25, 0.8, 0.6, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CapsuleMesh" id="story_human_mesh"]
+radius = 0.28
+height = 1.8
+
+[sub_resource type="SphereMesh" id="story_dog_mesh"]
+radius = 0.45
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="story_dog_mat"]
+albedo_texture = ExtResource("story_dog_texture")
+
+[sub_resource type="StandardMaterial3D" id="story_ghost"]
+transparency = 1
+albedo_color = Color(0.65, 0.92, 0.83, 0.4)
+emission_enabled = true
+emission = Color(0.16, 0.55, 0.42, 1)
+
+[sub_resource type="StandardMaterial3D" id="story_shadow"]
+transparency = 1
+albedo_color = Color(0.05, 0.09, 0.12, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="story_crow"]
+albedo_color = Color(0.025, 0.035, 0.045, 1)
 
 [node name="Park" type="Node3D" unique_id=1965551222]
 script = ExtResource("DirectLaunch")
@@ -1867,3 +1916,514 @@ mesh = SubResource("BoxMesh_feuad")
 [node name="Environment" parent="." unique_id=51790011 instance=ExtResource("22_aj7p5")]
 
 [node name="Planting" parent="." unique_id=510816157 instance=ExtResource("23_24vvy")]
+
+[node name="DialogueManager" type="CanvasLayer" parent="."]
+script = ExtResource("story_dialogue")
+
+[node name="TutorialHintManager" type="CanvasLayer" parent="."]
+script = ExtResource("story_hint")
+
+[node name="Story" type="Node3D" parent="."]
+script = ExtResource("story_director")
+
+[node name="01_FalseTrails" type="Node3D" parent="Story"]
+
+[node name="02_PlaygroundMemories" type="Node3D" parent="Story"]
+
+[node name="03_Dogcatchers" type="Node3D" parent="Story"]
+
+[node name="04_Labyrinth" type="Node3D" parent="Story"]
+
+[node name="05_DogEncounter" type="Node3D" parent="Story"]
+
+[node name="06_AbandonedPark" type="Node3D" parent="Story"]
+
+[node name="07_WiseCrow" type="Node3D" parent="Story"]
+
+[node name="08_CityTransition" type="Node3D" parent="Story"]
+
+[node name="FalseBench" type="Area3D" parent="Story/01_FalseTrails"]
+position = Vector3(-105, 0.825, 102)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 1
+story_id = "false_bench"
+interaction_text = "Осмотреть след"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/01_FalseTrails/FalseBench"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBench"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="FalseBush" type="Area3D" parent="Story/01_FalseTrails"]
+position = Vector3(-112, 0.784, 83)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 1
+story_id = "false_bush"
+interaction_text = "Осмотреть след"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/01_FalseTrails/FalseBush"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBush"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="TrueTrail" type="Area3D" parent="Story/01_FalseTrails"]
+position = Vector3(-96, 0.800, 72)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 1
+story_id = "real_trail"
+interaction_text = "Осмотреть след хозяина"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/01_FalseTrails/TrueTrail"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/01_FalseTrails/TrueTrail"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="MemoryHint" type="Area3D" parent="Story/02_PlaygroundMemories"]
+position = Vector3(-85, 0.800, 64)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 2
+story_id = "hint_memory"
+interaction_text = "Посмотреть воспоминание"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/02_PlaygroundMemories/MemoryHint"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/MemoryHint"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Swing" type="Area3D" parent="Story/02_PlaygroundMemories"]
+position = Vector3(-68, 0.800, 43)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 2
+story_id = "swing"
+interaction_text = "Вспомнить качели"
+requires_cat_vision = false
+cat_vision_only_visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/02_PlaygroundMemories/Swing"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/Swing"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Carousel" type="Area3D" parent="Story/02_PlaygroundMemories"]
+position = Vector3(-96, 0.800, 50)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 2
+story_id = "carousel"
+interaction_text = "Вспомнить карусель"
+requires_cat_vision = false
+cat_vision_only_visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/02_PlaygroundMemories/Carousel"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/Carousel"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Slide" type="Area3D" parent="Story/02_PlaygroundMemories"]
+position = Vector3(-90, 0.800, 72)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 2
+story_id = "slide"
+interaction_text = "Вспомнить горку"
+requires_cat_vision = false
+cat_vision_only_visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/02_PlaygroundMemories/Slide"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/Slide"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="PatrolExit" type="Area3D" parent="Story/03_Dogcatchers"]
+position = Vector3(-30, 1.421, 51)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 3
+story_id = "patrol_exit"
+interaction_text = "Пройти дальше"
+requires_cat_vision = false
+cat_vision_only_visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/03_Dogcatchers/PatrolExit"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/03_Dogcatchers/PatrolExit"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Scratch" type="Area3D" parent="Story/04_Labyrinth"]
+position = Vector3(10, 1.076, 13)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 4
+story_id = "maze_1"
+interaction_text = "Изучить царапины"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/04_Labyrinth/Scratch"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/04_Labyrinth/Scratch"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Pawprints" type="Area3D" parent="Story/04_Labyrinth"]
+position = Vector3(-7, 0.797, -12)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 4
+story_id = "maze_2"
+interaction_text = "Изучить следы лап"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/04_Labyrinth/Pawprints"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/04_Labyrinth/Pawprints"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="OwnerAura" type="Area3D" parent="Story/04_Labyrinth"]
+position = Vector3(-28, 0.760, -32)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 4
+story_id = "maze_3"
+interaction_text = "Следовать за аурой"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/04_Labyrinth/OwnerAura"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/04_Labyrinth/OwnerAura"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Bypass" type="Area3D" parent="Story/05_DogEncounter"]
+position = Vector3(22, 0.800, -60)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 5
+story_id = "bypass"
+interaction_text = "Обойти собаку через кусты"
+requires_cat_vision = false
+cat_vision_only_visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/05_DogEncounter/Bypass"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/05_DogEncounter/Bypass"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Pavilion" type="Area3D" parent="Story/06_AbandonedPark"]
+position = Vector3(38, 0.800, -71)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 6
+story_id = "pavilion"
+interaction_text = "Исследовать павильон"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/06_AbandonedPark/Pavilion"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/06_AbandonedPark/Pavilion"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Pond" type="Area3D" parent="Story/06_AbandonedPark"]
+position = Vector3(50, 2.126, -40)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 6
+story_id = "pond"
+interaction_text = "Изучить отражение"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/06_AbandonedPark/Pond"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/06_AbandonedPark/Pond"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Bridge" type="Area3D" parent="Story/06_AbandonedPark"]
+position = Vector3(94, 1.744, -42)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 6
+story_id = "bridge"
+interaction_text = "Изучить ауру у мостика"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/06_AbandonedPark/Bridge"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/06_AbandonedPark/Bridge"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Thicket" type="Area3D" parent="Story/06_AbandonedPark"]
+position = Vector3(90, 1.244, -25)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 6
+story_id = "thicket"
+interaction_text = "Исследовать тропинку"
+requires_cat_vision = true
+cat_vision_only_visible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/06_AbandonedPark/Thicket"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/06_AbandonedPark/Thicket"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Crow" type="Area3D" parent="Story/07_WiseCrow"]
+position = Vector3(62, 0.800, 42)
+collision_layer = 0
+script = ExtResource("story_object")
+story_stage = 7
+story_id = "crow"
+interaction_text = "Поговорить с вороной"
+requires_cat_vision = false
+cat_vision_only_visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Story/07_WiseCrow/Crow"]
+shape = SubResource("story_shape")
+
+[node name="Marker" type="MeshInstance3D" parent="Story/07_WiseCrow/Crow"]
+position = Vector3(0, -0.7, 0)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Checkpoint" type="Marker3D" parent="Story/03_Dogcatchers"]
+position = Vector3(-49, 0.500, 56)
+
+[node name="PatrolA" type="Marker3D" parent="Story/03_Dogcatchers"]
+position = Vector3(-43, 0.490, 49)
+
+[node name="PatrolB" type="Marker3D" parent="Story/03_Dogcatchers"]
+position = Vector3(-20, 1.297, 45)
+
+[node name="Catcher" parent="Story/03_Dogcatchers" instance=ExtResource("story_npc")]
+position = Vector3(-43, -0.010, 49)
+story_npc = true
+id = "park_animal_control"
+character_name = "Служба отлова"
+patrol_enabled = false
+
+[node name="Human" type="Node3D" parent="Story/05_DogEncounter"]
+position = Vector3(12, -0.000, -55)
+
+[node name="Body" type="MeshInstance3D" parent="Story/05_DogEncounter/Human"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("story_human_mesh")
+
+[node name="Dog" type="Node3D" parent="Story/05_DogEncounter"]
+position = Vector3(16, -0.000, -55)
+
+[node name="Body" type="MeshInstance3D" parent="Story/05_DogEncounter/Dog"]
+mesh = ExtResource("story_dog_model")
+material_override = SubResource("story_dog_mat")
+
+[node name="Visions" type="Node3D" parent="Story/02_PlaygroundMemories"]
+visible = false
+
+[node name="Owner" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/Visions"]
+mesh = SubResource("story_human_mesh")
+material_override = SubResource("story_ghost")
+
+[node name="ChildA" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/Visions"]
+position = Vector3(-69, 0.8, 45)
+scale = Vector3(0.55, 0.55, 0.55)
+mesh = SubResource("story_human_mesh")
+material_override = SubResource("story_ghost")
+
+[node name="ChildB" type="MeshInstance3D" parent="Story/02_PlaygroundMemories/Visions"]
+position = Vector3(-94, 0.8, 53)
+scale = Vector3(0.55, 0.55, 0.55)
+mesh = SubResource("story_human_mesh")
+material_override = SubResource("story_ghost")
+
+[node name="Visions" type="Node3D" parent="Story/06_AbandonedPark"]
+visible = false
+
+[node name="QuietPavilion" type="MeshInstance3D" parent="Story/06_AbandonedPark/Visions"]
+position = Vector3(40, 1, -75)
+scale = Vector3(0.8, 1.4, 0.8)
+mesh = SubResource("story_human_mesh")
+material_override = SubResource("story_shadow")
+
+[node name="QuietPond" type="MeshInstance3D" parent="Story/06_AbandonedPark/Visions"]
+position = Vector3(51, 0.5, -43)
+scale = Vector3(0.8, 1.4, 0.8)
+mesh = SubResource("story_human_mesh")
+material_override = SubResource("story_shadow")
+
+[node name="CrowBody" type="MeshInstance3D" parent="Story/07_WiseCrow/Crow"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(0.35, 0.4, 0.6)
+mesh = SubResource("story_dog_mesh")
+material_override = SubResource("story_crow")
+
+[node name="CrowHead" type="MeshInstance3D" parent="Story/07_WiseCrow/Crow"]
+position = Vector3(0, 2.25, -0.25)
+scale = Vector3(0.23, 0.23, 0.23)
+mesh = SubResource("story_dog_mesh")
+material_override = SubResource("story_crow")
+
+[node name="Footprint1" type="MeshInstance3D" parent="Story/01_FalseTrails/TrueTrail"]
+position = Vector3(-19, -0.7, 18)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint2" type="MeshInstance3D" parent="Story/01_FalseTrails/TrueTrail"]
+position = Vector3(-14, -0.7, 14)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint3" type="MeshInstance3D" parent="Story/01_FalseTrails/TrueTrail"]
+position = Vector3(-10, -0.7, 10)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint4" type="MeshInstance3D" parent="Story/01_FalseTrails/TrueTrail"]
+position = Vector3(-5, -0.7, 5)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint1" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBench"]
+position = Vector3(-12, -0.7, -8)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint2" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBench"]
+position = Vector3(-9, -0.7, -6)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint3" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBench"]
+position = Vector3(-6, -0.7, -4)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint4" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBench"]
+position = Vector3(-3, -0.7, -2)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint1" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBush"]
+position = Vector3(-8, -0.7, 9)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint2" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBush"]
+position = Vector3(-6, -0.7, 7)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint3" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBush"]
+position = Vector3(-4, -0.7, 5)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Footprint4" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBush"]
+position = Vector3(-2, -0.7, 3)
+scale = Vector3(0.42, 1, 0.65)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_glow")
+
+[node name="Reflection" type="MeshInstance3D" parent="Story/06_AbandonedPark/Pond"]
+position = Vector3(8, -2.88, -6)
+scale = Vector3(12, 0.4, 7)
+mesh = SubResource("story_marker")
+material_override = SubResource("story_ghost")
+
+[node name="Quiet" type="MeshInstance3D" parent="Story/01_FalseTrails/FalseBush"]
+position = Vector3(1.5, 0.3, -1)
+scale = Vector3(0.8, 1.3, 0.8)
+mesh = SubResource("story_human_mesh")
+material_override = SubResource("story_shadow")
+
+[node name="Bark" type="AudioStreamPlayer3D" parent="Story/05_DogEncounter/Dog"]
+stream = ExtResource("story_bark")
+max_distance = 18.0
+
+[node name="BrokenBridge" type="Node3D" parent="Story/06_AbandonedPark"]
+position = Vector3(72, -0.65, -55)
+
+[node name="PlankA" type="MeshInstance3D" parent="Story/06_AbandonedPark/BrokenBridge"]
+position = Vector3(-4, 0, 0)
+scale = Vector3(3, 0.18, 1.2)
+mesh = SubResource("BoxMesh_feuad")
+material_override = SubResource("StandardMaterial3D_jfcn6")
+
+[node name="PlankB" type="MeshInstance3D" parent="Story/06_AbandonedPark/BrokenBridge"]
+position = Vector3(4, -0.12, 0)
+rotation = Vector3(0, 0.2, 0.12)
+scale = Vector3(3, 0.18, 1.2)
+mesh = SubResource("BoxMesh_feuad")
+material_override = SubResource("StandardMaterial3D_jfcn6")

@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Войти в парк"
+msgstr "Enter the park"
+
+msgid "Отыскать настоящий след хозяина"
+msgstr "Find your human’s true trail"
+
+msgid "Восстановить воспоминание на площадке"
+msgstr "Reconstruct the playground memory"
+
+msgid "Незаметно пробраться в глубину парка"
+msgstr "Slip unnoticed into the park"
+
+msgid "Найти выход из лабиринта"
+msgstr "Find a way out of the maze"
+
+msgid "Найти способ пройти мимо собаки"
+msgstr "Find a way past the dog"
+
+msgid "Выяснить, что произошло с хозяином"
+msgstr "Find out what happened to your human"
+
+msgid "Поговорить с вороной"
+msgstr "Talk to the crow"
+
+msgid "Отправиться в город"
+msgstr "Go to the city"
+
+msgid "Вход в парк"
+msgstr "Park entrance"
+
+msgid "Ложные следы"
+msgstr "False trails"
+
+msgid "Отголоски прошлого"
+msgstr "Echoes of the past"
+
+msgid "Служба отлова"
+msgstr "Animal control"
+
+msgid "Искажённое пространство"
+msgstr "Distorted space"
+
+msgid "Агрессивная собака"
+msgstr "Aggressive dog"
+
+msgid "Заброшенный парк"
+msgstr "Abandoned park"
+
+msgid "Мудрая ворона"
+msgstr "Wise crow"
+
+msgid "Огни города"
+msgstr "City lights"
+
+msgid "Здесь пахнет хозяином…"
+msgstr "My human’s scent is here…"
+
+msgid "Но почему его запах идёт сразу в несколько сторон?"
+msgstr "But why does the scent lead in so many directions?"
+
+msgid "Нет… Это не он. Кто-то пытается меня запутать."
+msgstr "No… That is not him. Someone is trying to confuse me."
+
+msgid "Вот он! Я помню этот запах."
+msgstr "There it is! I remember that scent."
+
+msgid "Силуэт хозяина проходит мимо качелей, карусели и горки."
+msgstr "My human’s silhouette passes the swings, the carousel, then the slide."
+
+msgid "Я уже проходил здесь… Или мне показалось?"
+msgstr "I have been here before… Or have I?"
+
+msgid "Через кусты можно обойти собаку."
+msgstr "I can get around the dog through the bushes."
+
+msgid "Воспоминание рассеялось. Попробуй ещё раз."
+msgstr "The memory faded. Try again."
+
+msgid "Смех хозяина и голоса детей…"
+msgstr "My human’s laughter and the voices of children…"
+
+msgid "Хозяин говорил по телефону. Слова почти не слышны."
+msgstr "My human was on the phone. I can barely hear the words."
+
+msgid "Он смотрел на что-то среди деревьев."
+msgstr "He was watching something among the trees."
+
+msgid "След снова приводит к знакомому месту. Ищи царапины и лапы."
+msgstr "The trail leads back to a familiar place. Look for scratches and pawprints."
+
+msgid "Знакомая аура ведёт дальше."
+msgstr "The familiar aura leads onward."
+
+msgid "Здесь что-то не так. Этот парк больше, чем кажется."
+msgstr "Something is wrong. This park is larger than it seems."
+
+msgid "Хозяин был у старого павильона."
+msgstr "My human was at the old pavilion."
+
+msgid "Это не небо… И не деревья… Что это за место?"
+msgstr "That is not the sky… or the trees… What is this place?"
+
+msgid "На противоположном берегу ещё видна аура хозяина."
+msgstr "My human’s aura is still visible across the water."
+
+msgid "Тихие окружали хозяина среди деревьев."
+msgstr "The Quiet surrounded my human among the trees."
+
+msgid "Ворона"
+msgstr "Crow"
+
+msgid "Кот"
+msgstr "Cat"
+
+msgid "Человек"
+msgstr "Human"
+
+msgid "Ты идёшь за человеком. Кар. Я видела его."
+msgstr "You are following a human. Caw. I saw him."
+
+msgid "Где? Где он?"
+msgstr "Where? Where is he?"
+
+msgid "На краю парка. Он долго сидел один. Он пахнул пустотой. Вокруг него ходили Тихие."
+msgstr "At the edge of the park. He sat alone for a long time. He smelled of emptiness. The Quiet walked around him."
+
+msgid "Они забрали его?"
+msgstr "Did they take him?"
+
+msgid "Нет. Он поднялся и ушёл туда, где много света и шума. Но он ещё слышал. Значит, ещё не поздно."
+msgstr "No. He got up and went where there is much light and noise. But he could still hear. So it is not too late."
+
+msgid "Тогда я найду его."
+msgstr "Then I will find him."
+
+msgid "Тихо, тихо! Смотри, он же совсем тебя не боится."
+msgstr "Easy, easy! Look, he is not afraid of you at all."
+
+msgid "Здесь столько голосов… Но вокруг никого нет."
+msgstr "So many voices… But there is nobody here."
+
+msgid "Опять эти люди! Нужно пройти так, чтобы они меня не заметили."
+msgstr "Those people again! I must get past without being seen."
+
+msgid "Собака заметила меня. Нужно найти другой путь или успокоить её."
+msgstr "The dog has noticed me. I need another way around, or a way to calm it."
+
+msgid "Собака лает! Обойди её или мурчи рядом с человеком."
+msgstr "The dog is barking! Go around or purr near its human."
+
+msgid "Отловщики заметили тебя. Попробуй ещё раз."
+msgstr "Animal control spotted you. Try again."
+
+msgid "Осмотреть след"
+msgstr "Inspect the trail"
+
+msgid "Осмотреть след хозяина"
+msgstr "Inspect the human’s trail"
+
+msgid "Посмотреть воспоминание"
+msgstr "Watch the memory"
+
+msgid "Вспомнить качели"
+msgstr "Remember the swings"
+
+msgid "Вспомнить карусель"
+msgstr "Remember the carousel"
+
+msgid "Вспомнить горку"
+msgstr "Remember the slide"
+
+msgid "Пройти дальше"
+msgstr "Continue"
+
+msgid "Изучить царапины"
+msgstr "Inspect the scratches"
+
+msgid "Изучить следы лап"
+msgstr "Inspect the pawprints"
+
+msgid "Следовать за аурой"
+msgstr "Follow the aura"
+
+msgid "Обойти собаку через кусты"
+msgstr "Go around the dog through the bushes"
+
+msgid "Исследовать павильон"
+msgstr "Investigate the pavilion"
+
+msgid "Изучить отражение"
+msgstr "Examine the reflection"
+
+msgid "Изучить ауру у мостика"
+msgstr "Examine the aura by the bridge"
+
+msgid "Исследовать тропинку"
+msgstr "Investigate the path"
+
+msgid "Хозяин был здесь"
+msgstr "My human was here"
+
+msgid "Хозяин был на площадке не один."
+msgstr "My human was not alone at the playground."
+
+msgid "Хозяин был здесь. Он заметил кого-то среди деревьев. Кажется, эти странные тени преследовали его."
+msgstr "My human was here. He noticed someone among the trees. Those strange shadows seem to have been following him."
+
+msgid "Отражение Иного мира"
+msgstr "Reflection of the Other World"
+
+msgid "Хозяин тоже видел этот странный мир."
+msgstr "My human saw this strange world too."
+
+msgid "Хозяин тоже видел этот странный мир. Возможно, он знал о Тихих гораздо больше, чем я думал."
+msgstr "My human saw this strange world too. Perhaps he knew much more about the Quiet than I thought."
+
+msgid "Парк больше, чем кажется."
+msgstr "The park is larger than it seems."
+
+msgid "Тихие могут искажать пространство. Возможно, хозяин тоже потерял здесь дорогу."
+msgstr "The Quiet can distort space. Perhaps my human lost his way here too."

@@ -21,8 +21,8 @@ func try_fragment(stage_id: String) -> bool:
 	if index >= sequence.size(): return true
 	if stage_id == sequence[index]:
 		index += 1; fragment_accepted.emit(stage_id)
-		SaveManager.request_save()
 		if index == sequence.size(): JournalManager.set_park_flag(completion_flag); JournalManager.collect_entry({"id": journal_entry_id}); sequence_completed.emit()
+		SaveManager.request_save()
 		return true
 	index = 0; sequence_reset.emit()
 	SaveManager.request_save()

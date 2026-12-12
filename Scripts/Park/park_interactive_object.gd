@@ -24,6 +24,7 @@ signal interacted(interaction_id: String)
 
 var _player_inside := false
 var _used := false
+var _was_available := false
 
 func _ready() -> void:
 	add_to_group("park_gameplay")
@@ -37,17 +38,26 @@ func _ready() -> void:
 		_restore_linked_nodes.call_deferred()
 
 func _process(_delta: float) -> void:
-	if _player_inside and requires_cat_vision and not _is_cat_vision_active():
-		JournalManager.clear_nearby_object(self)
+	if not _player_inside:
+		return
+	var available := _can_interact()
+	if available != _was_available:
+		_was_available = available
+		if available:
+			JournalManager.set_nearby_object(self)
+		else:
+			JournalManager.clear_nearby_object(self)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.name != "PlayerCat": return
 	_player_inside = true
-	if _can_interact(): JournalManager.set_nearby_object(self)
+	_was_available = _can_interact()
+	if _was_available: JournalManager.set_nearby_object(self)
 
 func _on_body_exited(body: Node3D) -> void:
 	if body.name != "PlayerCat": return
 	_player_inside = false
+	_was_available = false
 	JournalManager.clear_nearby_object(self)
 
 func interact() -> void:
@@ -74,12 +84,16 @@ func set_cat_vision_amount(amount: float) -> void:
 	monitorable = visible
 
 func _can_interact() -> bool:
+	if not can_process(): return false
 	if one_shot and _used: return false
 	if not required_park_flag.is_empty() and not JournalManager.get_park_flag(required_park_flag): return false
 	return not requires_cat_vision or _is_cat_vision_active()
 
 func is_interaction_available() -> bool:
 	return _can_interact()
+
+func get_interaction_prompt() -> String:
+	return "[E] " + tr(interaction_text)
 
 func _is_cat_vision_active() -> bool:
 	var manager := get_tree().current_scene.find_child("CatVisionManager", true, false)

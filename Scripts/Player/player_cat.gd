@@ -327,7 +327,7 @@ func _update_interaction_trigger_fallback() -> void:
 	var closest_trigger: Area3D = null
 	var closest_distance: float = interaction_fallback_range
 	for trigger in interaction_trigger_candidates:
-		if not is_instance_valid(trigger):
+		if not is_instance_valid(trigger) or not trigger.can_process():
 			continue
 		var distance := global_position.distance_to(trigger.global_position)
 		if distance <= closest_distance:
