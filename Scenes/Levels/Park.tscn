@@ -290,7 +290,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 18
-text = "New Camera  [C]"
+text = "Новая камера  [C]"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1943597082]
 transform = Transform3D(0.81915206, 0.3984397, -0.41259637, 0, 0.7193398, 0.6946584, 0.57357645, -0.5690309, 0.58924866, 0, 0, 0)
@@ -1326,7 +1326,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 0, 102)
 script = ExtResource("25_exit")
 required_flag = "park_exit_opened"
 target_level_id = "city"
-prompt_text = "[E] Go to the city"
+prompt_text = "[E] Отправиться в город"
 
 [node name="ParkGameplay" type="Node3D" parent="." unique_id=1100676025]
 
@@ -1376,7 +1376,7 @@ shape = SubResource("BoxShape3D_park_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108, 1, 76)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_owner_scent_01"
-interaction_text = "Smell the edge of the path"
+interaction_text = "Обнюхать край тропинки"
 cat_reaction = "Он был здесь."
 set_park_flag = "owner_trail_discovered"
 
@@ -1392,7 +1392,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87, 1, 50)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_false_scent_01"
-interaction_text = "Examine the split trail"
+interaction_text = "Изучить раздвоившийся след"
 cat_reaction = "Запах ломается. Не он."
 requires_cat_vision = true
 
@@ -1408,7 +1408,7 @@ mesh = SubResource("CylinderMesh_vydf8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65, 1, 34)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_false_scent_02"
-interaction_text = "Examine the cold trail"
+interaction_text = "Изучить холодный след"
 cat_reaction = "Холодный след. Здесь был Тихий."
 requires_cat_vision = true
 
@@ -1424,7 +1424,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 1, 20)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_quiet_trace_01"
-interaction_text = "Study the crushed grass"
+interaction_text = "Изучить примятую траву"
 cat_reaction = "Не он."
 requires_cat_vision = true
 cat_vision_only_visible = true
@@ -1477,7 +1477,7 @@ shape = SubResource("SphereShape3D_park_interact")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 1, 35)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_scent_puzzle_a"
-interaction_text = "Smell the swing"
+interaction_text = "Обнюхать качели"
 cat_reaction = "Едва заметно..."
 requires_cat_vision = true
 set_park_flag = "park_scent_puzzle_a"
@@ -1494,7 +1494,7 @@ mesh = SubResource("CylinderMesh_vydf8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 1, 28)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_scent_puzzle_b"
-interaction_text = "Smell the carousel"
+interaction_text = "Обнюхать карусель"
 cat_reaction = "След продолжается."
 requires_cat_vision = true
 set_park_flag = "park_scent_puzzle_b"
@@ -1512,7 +1512,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 1, 40)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_scent_puzzle_c"
-interaction_text = "Smell the slide"
+interaction_text = "Обнюхать горку"
 cat_reaction = "Туда."
 requires_cat_vision = true
 set_park_flag = "maze_completed"
@@ -1530,7 +1530,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 1, 48)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_ambient_newspaper"
-interaction_text = "Inspect the newspaper"
+interaction_text = "Осмотреть газету"
 cat_reaction = "Старый запах."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkGameplay/Zone04_CatVisionPuzzle/OldNewspaper" unique_id=1947205181]
@@ -1545,7 +1545,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 1, 20)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_ambient_dog_scent"
-interaction_text = "Smell the paw prints"
+interaction_text = "Обнюхать следы лап"
 cat_reaction = "Чужой."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkGameplay/Zone04_CatVisionPuzzle/DogScent" unique_id=1924862034]
@@ -1604,8 +1604,8 @@ script = ExtResource("19_memory")
 event_id = "park_other_world"
 require_cat_vision = true
 journal_entry_id = "park_other_world_memory"
-journal_title = "He Saw Them"
-journal_description = "He saw them too."
+journal_title = "Он видел их"
+journal_description = "Он тоже их видел."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkGameplay/Zone02_Investigation/OtherWorldTree_AutoMemory" unique_id=1160911358]
 shape = SubResource("BoxShape3D_park_trigger")
@@ -1614,7 +1614,7 @@ shape = SubResource("BoxShape3D_park_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1, 14)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_owner_bench"
-interaction_text = "Smell the bench"
+interaction_text = "Обнюхать скамейку"
 cat_reaction = "Он остановился здесь."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkGameplay/Zone02_Investigation/OwnerBench" unique_id=1173831208]
@@ -1629,7 +1629,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1, -46)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_other_world_tree"
-interaction_text = "Look behind the tree"
+interaction_text = "Заглянуть за дерево"
 cat_reaction = "Он тоже это видел."
 requires_cat_vision = true
 set_park_flag = "other_world_memory_seen"
@@ -1646,7 +1646,7 @@ mesh = SubResource("CylinderMesh_vydf8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 1, -48)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_crow_clue"
-interaction_text = "Inspect the feathers"
+interaction_text = "Осмотреть перья"
 cat_reaction = "Вороны были здесь."
 optional_dialogue = Array[String](["Сверху отвечает короткое карканье."])
 
@@ -1678,7 +1678,7 @@ shape = SubResource("BoxShape3D_park_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 1, -66)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_owner_panic_trace"
-interaction_text = "Read the scattered footprints"
+interaction_text = "Изучить разбросанные следы"
 cat_reaction = "Он бежал."
 requires_cat_vision = true
 set_park_flag = "silent_encounter_seen"
@@ -1695,7 +1695,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, -47)
 script = ExtResource("29_lp_trigger")
 trigger_id = "park_quiet_presence"
-trigger_name = "A Quiet watches from cover"
+trigger_name = "Тихий наблюдает из укрытия"
 trigger_category = 1
 calm_delta = -18.0
 is_repeatable = true
@@ -1712,7 +1712,7 @@ shape = SubResource("BoxShape3D_park_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 48)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_crow_conversation"
-interaction_text = "Listen to the crow"
+interaction_text = "Послушать ворону"
 cat_reaction = "Она всё видела."
 set_park_flag = "crow_conversation_completed"
 optional_dialogue = Array[String](["Твой двуногий? Видела.", "Сидел там долго.", "Тени ходили вокруг.", "Он тоже их видел.", "Потом встал. Пошёл к городу."])
@@ -1729,7 +1729,7 @@ mesh = SubResource("CylinderMesh_vydf8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1, 42)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_owner_memory_spot"
-interaction_text = "Smell where he sat"
+interaction_text = "Обнюхать место, где он сидел"
 cat_reaction = "Он сидел здесь. Потом ушёл."
 requires_cat_vision = true
 optional_dialogue = Array[String](["Остаточный силуэт человека поднимается; вокруг него — следы Тихих."])
@@ -1758,9 +1758,9 @@ shape = SubResource("BoxShape3D_park_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1, 24)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_broken_lamp"
-interaction_text = "Inspect the broken lamp"
+interaction_text = "Осмотреть сломанный фонарь"
 cat_reaction = "Здесь нет света."
-optional_dialogue = Array[String](["В Cat Vision в темноте заметны следы Тихих."])
+optional_dialogue = Array[String](["Кошачьим зрением в темноте видны следы Тихих."])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkGameplay/Zone03_Danger/BrokenLamp" unique_id=323675996]
 shape = SubResource("SphereShape3D_park_interact")
@@ -1779,7 +1779,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 1, -55)
 script = ExtResource("29_lp_trigger")
 trigger_id = "park_dark_alley"
-trigger_name = "Cold darkness"
+trigger_name = "Холодная тьма"
 trigger_category = 1
 calm_delta = -12.0
 is_repeatable = true
@@ -1818,7 +1818,7 @@ shape = SubResource("BoxShape3D_park_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, -59)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_owner_scent_danger"
-interaction_text = "Smell the safe patch of ground"
+interaction_text = "Обнюхать безопасный участок"
 cat_reaction = "Он прошёл и здесь. Тихие шли рядом."
 requires_cat_vision = true
 
@@ -1836,7 +1836,7 @@ mesh = SubResource("CylinderMesh_vydf8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 89)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_final_owner_scent"
-interaction_text = "Smell the clear trail"
+interaction_text = "Обнюхать отчётливый след"
 cat_reaction = "Он пошёл туда."
 set_park_flag = "park_exit_opened"
 required_park_flag = "crow_conversation_completed"
@@ -1853,7 +1853,7 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 83)
 script = ExtResource("28_park_interactive")
 interaction_id = "park_ambient_scarf"
-interaction_text = "Inspect the forgotten cloth"
+interaction_text = "Осмотреть забытую ткань"
 cat_reaction = "Не его."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkGameplay/Zone07_Exit/ForgottenScarf" unique_id=1249064477]

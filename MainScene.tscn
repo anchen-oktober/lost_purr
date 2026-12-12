@@ -35,6 +35,6 @@ offset_right = 80.0
 offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Loading..."
+text = "Загрузка..."
 horizontal_alignment = 1
 vertical_alignment = 1

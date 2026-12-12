@@ -258,7 +258,7 @@ func _update_prompt() -> void:
 
 	var journal_ui: Node = journal_manager.get("journal_ui") as Node
 	if journal_ui != null:
-		var prompt: String = "[E] " + (trigger_name if trigger_name != "" else "Interact")
+		var prompt: String = "[E] " + (trigger_name if trigger_name != "" else "Взаимодействовать")
 		if journal_ui.has_method("show_prompt_for_node"):
 			journal_ui.call("show_prompt_for_node", prompt, self)
 		elif journal_ui.has_method("show_prompt"):

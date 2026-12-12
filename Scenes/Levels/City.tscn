@@ -380,7 +380,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.5, 25)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 24)
 target_level_id = "metro"
 target_spawn_name = "SpawnFromCity"
-prompt_text = "[E] Enter metro"
+prompt_text = "[E] Войти в метро"
 
 [node name="CatVisionManager" type="Node" parent="."]
 script = ExtResource("3_cat_vision")

@@ -88,7 +88,7 @@ func run():
 	var ui: Node = current_scene.find_child("JournalUI",true,false)
 	var story_button: Button
 	for button in ui.get("tabs_box").get_children():
-		if button is Button and button.text == "Chapter 1": story_button = button
+		if button is Button and button.text == "Сюжет": story_button = button
 	check(story_button != null, "Journal story tab missing")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT

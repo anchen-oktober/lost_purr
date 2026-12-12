@@ -48,5 +48,5 @@ stretch_mode = 5
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.42, 0.32, 1)
 theme_override_font_sizes/font_size = 17
-text = "loading..."
+text = "загрузка..."
 horizontal_alignment = 1

@@ -40,7 +40,7 @@ offset_bottom = 150.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Fear: 0 / 100
-Calmness: 100%
-State: Calm"
+text = "Страх: 0 / 100
+Спокойствие: 100%
+Состояние: Спокоен"
 horizontal_alignment = 2

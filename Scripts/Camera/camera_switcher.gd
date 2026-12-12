@@ -99,11 +99,11 @@ func _process(delta: float) -> void:
 
 func _update_mode_label() -> void:
 	if active_camera == new_camera:
-		mode_label.text = "New Camera  [C]"
+		mode_label.text = "Новая камера  [C]"
 	elif active_camera == old_camera:
-		mode_label.text = "Old Camera  [C]"
+		mode_label.text = "Старая камера  [C]"
 	else:
-		mode_label.text = "Dynamic Camera  [C]"
+		mode_label.text = "Динамическая камера  [C]"
 
 
 func _cameras() -> Array[Camera3D]:

@@ -151,11 +151,12 @@ func _update_fear_debug_text() -> void:
 		return
 
 	fear_debug_label.visible = debug_text_visible
-	fear_debug_label.text = "Fear: %d / 100\nCalmness: %d%%\nState: %s\nTrauma Avoidance: %s\nBlocked Zone: %s\nBlocked Zone Radius Visible: %s" % [
+	var state_names := {"Calm": "Спокоен", "Uneasy": "Встревожен", "Scared": "Напуган", "Critical": "Критическое", "Hiding": "Прячется"}
+	fear_debug_label.text = "Страх: %d / 100\nСпокойствие: %d%%\nСостояние: %s\nИзбегание травмы: %s\nЗаблокированная зона: %s\nРадиус зоны виден: %s" % [
 		roundi(current_fear),
 		roundi(current_calmness),
-		current_fear_state,
-		"ON" if is_trauma_avoidance_active else "OFF",
-		blocked_zone_name,
-		str(is_blocked_zone_radius_visible),
+		state_names.get(current_fear_state, current_fear_state),
+		"ВКЛ" if is_trauma_avoidance_active else "ВЫКЛ",
+		{"none": "нет", "last_fright": "место испуга"}.get(blocked_zone_name, blocked_zone_name),
+		"Да" if is_blocked_zone_radius_visible else "Нет",
 	]

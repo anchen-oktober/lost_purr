@@ -2,9 +2,9 @@ extends Area3D
 
 @export var visual_dimensions: Vector3 = Vector3.ONE
 @export var id: String = "memory_object"
-@export var title: String = "Unknown Memory"
-@export_multiline var short_description: String = "A quiet oddity at the edge of attention."
-@export_multiline var full_description: String = "The cat stops and listens. Something important was left here."
+@export var title: String = "Неизвестное воспоминание"
+@export_multiline var short_description: String = "Незаметная странность на краю восприятия."
+@export_multiline var full_description: String = "Кот останавливается и прислушивается. Здесь осталось что-то важное."
 @export_enum("Smell", "Trace", "Object", "Symbol", "Place", "Anomaly") var category: int = 2
 @export var icon: Texture2D
 @export var highlight_color: Color = Color(1.0, 0.78, 0.42, 1.0)

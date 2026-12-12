@@ -1,0 +1,526 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "   Attitude: "
+msgstr "   Отношение: "
+
+msgid "A Fading Memory"
+msgstr "Угасающее воспоминание"
+
+msgid "A brief trace of the human remains here."
+msgstr "Здесь остался едва заметный след человека."
+
+msgid "A quiet oddity at the edge of attention."
+msgstr "Незаметная странность на краю восприятия."
+
+msgid "A quiet resident of this street."
+msgstr "Молчаливый житель этой улицы."
+
+msgid "Anomalies"
+msgstr "Аномалии"
+
+msgid "Are you looking for him too?"
+msgstr "Ты тоже его ищешь?"
+
+msgid "Back off."
+msgstr "Отойди."
+
+msgid "Be careful."
+msgstr "Будь осторожен."
+
+msgid "Bird"
+msgstr "Птица"
+
+msgid "Cat"
+msgstr "Кот"
+
+msgid "Caw-caw-caw!"
+msgstr "Кар-кар-кар!"
+
+msgid "Chapter 1"
+msgstr "Сюжет"
+
+msgid "Character"
+msgstr "Персонаж"
+
+msgid "Characters"
+msgstr "Персонажи"
+
+msgid "Do not ask me. Not here."
+msgstr "Не спрашивай меня. Не здесь."
+
+msgid "Do not come closer!"
+msgstr "Не подходи ближе!"
+
+msgid "Do not come closer."
+msgstr "Не подходи ближе."
+
+msgid "Dog"
+msgstr "Собака"
+
+msgid "Dynamic Camera  [C]"
+msgstr "Динамическая камера  [C]"
+
+msgid "Entry"
+msgstr "Запись"
+
+msgid "Eyes below, eyes below!"
+msgstr "Смотрите вниз, смотрите вниз!"
+
+msgid "Friendly"
+msgstr "Дружелюбное"
+
+msgid "Go away."
+msgstr "Уходи."
+
+msgid "Hostile"
+msgstr "Враждебное"
+
+msgid "Human"
+msgstr "Человек"
+
+msgid "I do not have time."
+msgstr "У меня нет времени."
+
+msgid "I know the roofs. I know the doors."
+msgstr "Я знаю все крыши и двери."
+
+msgid "I know the way under the street."
+msgstr "Я знаю путь под улицей."
+
+msgid "I remember that scent."
+msgstr "Я помню этот запах."
+
+msgid "I said go away."
+msgstr "Я сказал, уходи."
+
+msgid "I saw a strange light near the metro."
+msgstr "Я видел странный свет возле метро."
+
+msgid "I saw movement where there should be none."
+msgstr "Я видела движение там, где его не должно быть."
+
+msgid "I smell rain and fear."
+msgstr "Я чую дождь и страх."
+
+msgid "Inspect"
+msgstr "Осмотреть"
+
+msgid "Interact"
+msgstr "Взаимодействовать"
+
+msgid "J - close"
+msgstr "J — закрыть"
+
+msgid "J - open journal"
+msgstr "J — открыть журнал"
+
+msgid "Leave me alone."
+msgstr "Оставь меня в покое."
+
+msgid "Mine. This gate is mine."
+msgstr "Моё. Эти ворота мои."
+
+msgid "Neutral"
+msgstr "Нейтральное"
+
+msgid "New Camera  [C]"
+msgstr "Новая камера  [C]"
+
+msgid "No cats in the pipes."
+msgstr "Котам в трубах не место."
+
+msgid "No entries yet."
+msgstr "Записей пока нет."
+
+msgid "Nothing Yet"
+msgstr "Пока пусто"
+
+msgid "Objects"
+msgstr "Предметы"
+
+msgid "Old Camera  [C]"
+msgstr "Старая камера  [C]"
+
+msgid "Places"
+msgstr "Места"
+
+msgid "Prrrr..."
+msgstr "Муррр..."
+
+msgid "Rat"
+msgstr "Крыса"
+
+msgid "Shadow"
+msgstr "Тень"
+
+msgid "Smells"
+msgstr "Запахи"
+
+msgid "Something passed here."
+msgstr "Здесь кто-то прошёл."
+
+msgid "Stay behind me."
+msgstr "Держись за мной."
+
+msgid "Stay close to the warm lights."
+msgstr "Держись ближе к тёплому свету."
+
+msgid "Stranger"
+msgstr "Незнакомец"
+
+msgid "Symbols"
+msgstr "Символы"
+
+msgid "The cat has not remembered anyone yet."
+msgstr "Кот пока никого не запомнил."
+
+msgid "The cat stops and listens. Something important was left here."
+msgstr "Кот останавливается и прислушивается. Здесь осталось что-то важное."
+
+msgid "The light is mistaken."
+msgstr "Свет ошибается."
+
+msgid "The purr softens the silence. It feels like this resident trusts the cat a little more now."
+msgstr "Мурчание смягчает тишину. Кажется, теперь этот житель немного больше доверяет коту."
+
+msgid "The rooftops know."
+msgstr "Крыши знают."
+
+msgid "The street smells wrong tonight."
+msgstr "Сегодня ночью улица пахнет странно."
+
+msgid "They look at the cat and say nothing."
+msgstr "Незнакомец смотрит на кота и молчит."
+
+msgid "This street is not safe."
+msgstr "На этой улице опасно."
+
+msgid "Too close!"
+msgstr "Слишком близко!"
+
+msgid "Traces"
+msgstr "Следы"
+
+msgid "Type: "
+msgstr "Вид: "
+
+msgid "Unknown Memory"
+msgstr "Неизвестное воспоминание"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "You heard that in another place."
+msgstr "Ты слышал это в другом месте."
+
+msgid "[E] Inspect"
+msgstr "[E] Осмотреть"
+
+msgid "[E] Interact"
+msgstr "[E] Взаимодействовать"
+
+msgid "A Quiet watches from cover"
+msgstr "Тихий наблюдает из укрытия"
+
+msgid "A chain of small prints slips between the houses."
+msgstr "Цепочка маленьких следов уходит между домами."
+
+msgid "A dry evening smell by an empty porch."
+msgstr "Сухой вечерний запах у пустого крыльца."
+
+msgid "A heavy rain smell remains on the stone."
+msgstr "На камне остался тяжёлый запах дождя."
+
+msgid "A mark on the ground feels familiar only in the dark."
+msgstr "Метка на земле кажется знакомой только в темноте."
+
+msgid "A place where the city grows too quiet."
+msgstr "Место, где город становится слишком тихим."
+
+msgid "A print on the ground looks like the shadow of a paw."
+msgstr "След на земле похож на тень лапы."
+
+msgid "A small bell hangs in the air with no string. It does not ring, but cold circles of silence spread from it."
+msgstr "Маленький колокольчик висит в воздухе без верёвки. Он не звенит, но от него расходятся холодные круги тишины."
+
+msgid "A small cup sits by the wall."
+msgstr "У стены стоит маленькая чашка."
+
+msgid "A small key smells of rain and iron."
+msgstr "От маленького ключа пахнет дождём и железом."
+
+msgid "A sour milk scent hides near the steps. The bowl has been empty for a long time, but the cat remembers when it was filled every evening."
+msgstr "У ступенек притаился запах кислого молока. Миска давно пуста, но кот помнит, как её наполняли каждый вечер."
+
+msgid "A thin arc is drawn on the stone."
+msgstr "На камне нарисована тонкая дуга."
+
+msgid "A thin mark emerges on the road."
+msgstr "На дороге проступает тонкая метка."
+
+msgid "A thin thread is caught on a board."
+msgstr "Тонкая нить зацепилась за доску."
+
+msgid "A trace visible only through a special gaze."
+msgstr "След виден только особым взглядом."
+
+msgid "An almost invisible smell of old care."
+msgstr "Почти незаметный запах давней заботы."
+
+msgid "An uneven sign is scratched into the door."
+msgstr "На двери выцарапан неровный знак."
+
+msgid "Ashen Pawprint"
+msgstr "Пепельный след лапы"
+
+msgid "Bent Lantern"
+msgstr "Погнутый фонарь"
+
+msgid "Blue Thread"
+msgstr "Синяя нить"
+
+msgid "Chalk Mark"
+msgstr "Меловая метка"
+
+msgid "Cold Window"
+msgstr "Холодное окно"
+
+msgid "Cold darkness"
+msgstr "Холодная тьма"
+
+msgid "Cracked Cup"
+msgstr "Треснувшая чашка"
+
+msgid "Crooked Moon"
+msgstr "Кривая луна"
+
+msgid "Empty Bench"
+msgstr "Пустая скамейка"
+
+msgid "Empty Bowl Scent"
+msgstr "Запах пустой миски"
+
+msgid "Examine the cold trail"
+msgstr "Изучить холодный след"
+
+msgid "Examine the split trail"
+msgstr "Изучить раздвоившийся след"
+
+msgid "Fishbone Sign"
+msgstr "Знак рыбьей кости"
+
+msgid "Fresh scratches remain on the old boards. They are too low for a human and too even to be accidental."
+msgstr "На старых досках остались свежие царапины. Они слишком низко для человека и слишком ровные, чтобы быть случайными."
+
+msgid "He Saw Them"
+msgstr "Он видел их"
+
+msgid "He saw them too."
+msgstr "Он тоже их видел."
+
+msgid "In ordinary light, it almost does not exist."
+msgstr "При обычном свете его почти не видно."
+
+msgid "Inspect the broken lamp"
+msgstr "Осмотреть сломанный фонарь"
+
+msgid "Inspect the feathers"
+msgstr "Осмотреть перья"
+
+msgid "Inspect the forgotten cloth"
+msgstr "Осмотреть забытую ткань"
+
+msgid "Inspect the newspaper"
+msgstr "Осмотреть газету"
+
+msgid "It appears only through Cat Vision."
+msgstr "Он виден только кошачьим зрением."
+
+msgid "Listen to the crow"
+msgstr "Послушать ворону"
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Look behind the tree"
+msgstr "Заглянуть за дерево"
+
+msgid "Mark on the Door"
+msgstr "Метка на двери"
+
+msgid "Mirror Shard"
+msgstr "Осколок зеркала"
+
+msgid "Narrow Passage"
+msgstr "Узкий проход"
+
+msgid "Old Tobacco Scent"
+msgstr "Запах старого табака"
+
+msgid "Old tobacco lingers near the porch. The human often sat here in the evenings. The scent has almost faded, but the cat still knows this place."
+msgstr "У крыльца ещё пахнет старым табаком. Хозяин часто сидел здесь по вечерам. Запах почти выветрился, но кот всё ещё помнит это место."
+
+msgid "Read the scattered footprints"
+msgstr "Изучить разбросанные следы"
+
+msgid "Red Thread"
+msgstr "Красная нить"
+
+msgid "Rusty Key"
+msgstr "Ржавый ключ"
+
+msgid "Scratches on the Boards"
+msgstr "Царапины на досках"
+
+msgid "Silent Bell"
+msgstr "Безмолвный колокольчик"
+
+msgid "Smell the bench"
+msgstr "Обнюхать скамейку"
+
+msgid "Smell the carousel"
+msgstr "Обнюхать карусель"
+
+msgid "Smell the clear trail"
+msgstr "Обнюхать отчётливый след"
+
+msgid "Smell the edge of the path"
+msgstr "Обнюхать край тропинки"
+
+msgid "Smell the paw prints"
+msgstr "Обнюхать следы лап"
+
+msgid "Smell the safe patch of ground"
+msgstr "Обнюхать безопасный участок"
+
+msgid "Smell the slide"
+msgstr "Обнюхать горку"
+
+msgid "Smell the swing"
+msgstr "Обнюхать качели"
+
+msgid "Smell where he sat"
+msgstr "Обнюхать место, где он сидел"
+
+msgid "Someone waited here for a long time."
+msgstr "Кто-то долго ждал здесь."
+
+msgid "Sour Milk Scent"
+msgstr "Запах кислого молока"
+
+msgid "Study the crushed grass"
+msgstr "Изучить примятую траву"
+
+msgid "The ashen pawprint does not fade in the wind. It is colder than the ground around it and almost visible only from the corner of the eye."
+msgstr "Пепельный след не исчезает на ветру. Он холоднее земли вокруг и заметен почти только краем глаза."
+
+msgid "The bench stands a little apart from the streetlamp. The wood still holds the warmth of unfamiliar hands, though the night has long gone cold."
+msgstr "Скамейка стоит чуть в стороне от фонаря. Дерево всё ещё хранит тепло незнакомых рук, хотя ночь давно остыла."
+
+msgid "The bent lantern leans toward the road. Its light is warm, but tired, as if it has been trying to point at something for a long time."
+msgstr "Погнутый фонарь наклонился к дороге. Его свет тёплый, но усталый, словно он давно пытается на что-то указать."
+
+msgid "The blue thread stretches above the ground without touching the dust. It trembles when the cat looks at it for too long."
+msgstr "Синяя нить тянется над землёй, не касаясь пыли. Она дрожит, когда кот смотрит на неё слишком долго."
+
+msgid "The chalk mark has nearly worn away. Its lines resemble a map of the district, but one alley is drawn where no alley ever was."
+msgstr "Меловая метка почти стёрлась. Её линии напоминают карту района, но один переулок нарисован там, где его никогда не было."
+
+msgid "The cracked cup has been placed carefully by the wall. There is no water inside, but a thin dark ring stains the bottom like old tea."
+msgstr "Треснувшую чашку аккуратно поставили у стены. Воды в ней нет, но на дне осталось тонкое тёмное кольцо, похожее на след старого чая."
+
+msgid "The crooked moon is barely visible. If the cat looks too long, the arc seems to change shape."
+msgstr "Кривую луну едва видно. Если кот смотрит слишком долго, дуга словно меняет форму."
+
+msgid "The fishbone is drawn in lines of cold light. It is not food and not a trail, more like a warning left for the cat."
+msgstr "Рыбья кость нарисована линиями холодного света. Это не еда и не след, а скорее предупреждение для кота."
+
+msgid "The glass is colder than the air. In the reflection, another courtyard appears: dark, empty, and far too quiet."
+msgstr "Стекло холоднее воздуха. В отражении виднеется другой двор: тёмный, пустой и слишком тихий."
+
+msgid "The lantern shines lower than it should."
+msgstr "Фонарь светит ниже, чем должен."
+
+msgid "The mark on the door looks like a letter someone forgot to finish. The wood around the scratches has darkened as if after rain."
+msgstr "Метка на двери похожа на букву, которую кто-то забыл дописать. Дерево вокруг царапин потемнело, словно после дождя."
+
+msgid "The mirror shard reflects not the houses, but an empty street after rain. For one moment, a hand appears in the reflection."
+msgstr "Осколок зеркала отражает не дома, а пустую улицу после дождя. На миг в отражении появляется рука."
+
+msgid "The narrow passage between houses swallows footsteps. Even the streetlamp shines more carefully here than on the road."
+msgstr "Узкий проход между домами поглощает шаги. Даже фонарь светит здесь осторожнее, чем на дороге."
+
+msgid "The only window still holding light."
+msgstr "Единственное окно, в котором ещё горит свет."
+
+msgid "The porch smells of spilled milk."
+msgstr "У крыльца пахнет пролитым молоком."
+
+msgid "The prints lead toward a quiet part of the street."
+msgstr "Следы ведут к тихой части улицы."
+
+msgid "The red thread is caught on an old board. It is too clean for this street and trails toward an empty yard."
+msgstr "Красная нить зацепилась за старую доску. Она слишком чистая для этой улицы и тянется к пустому двору."
+
+msgid "The rusty key lies in the dust, as if someone dropped it in a hurry. It opens nothing here, but the memory of a door becomes clearer."
+msgstr "Ржавый ключ лежит в пыли, словно кто-то уронил его впопыхах. Здесь он ничего не открывает, но воспоминание о двери становится яснее."
+
+msgid "The smell of a wet coat clings to the edge of the path. Someone stood here for a long time, afraid to step into the lamplight."
+msgstr "У края дорожки держится запах мокрого пальто. Кто-то долго стоял здесь, боясь выйти на свет фонаря."
+
+msgid "The smell of an empty bowl appears only through Cat Vision. It is warm and sad, like a place where someone waited for a long time."
+msgstr "Запах пустой миски различим только кошачьим зрением. Он тёплый и грустный, как место, где кто-то долго ждал."
+
+msgid "The stone vibrates softly near the ground."
+msgstr "Камень едва заметно дрожит у самой земли."
+
+msgid "The trail appears only through Cat Vision. The prints move along the road with strange certainty, as if left by someone who knew exactly where to go."
+msgstr "След виден только кошачьим зрением. Отпечатки тянутся вдоль дороги с удивительной уверенностью, словно их оставил тот, кто точно знал, куда идти."
+
+msgid "The warm window watches the empty street. Nothing moves behind it, but the cat feels a familiar calm."
+msgstr "Тёплое окно смотрит на пустую улицу. За ним ничего не движется, но кот ощущает знакомое спокойствие."
+
+msgid "The whispering stone seems ordinary until the cat comes close. Something inside it sounds like a very distant staircase."
+msgstr "Шепчущий камень кажется обычным, пока кот не подойдёт ближе. Что-то внутри него звучит как очень далёкая лестница."
+
+msgid "The window reflects a street that is not here."
+msgstr "В окне отражается улица, которой здесь нет."
+
+msgid "Thin scratches run along the fence."
+msgstr "Тонкие царапины тянутся вдоль забора."
+
+msgid "Tiny Pawprints"
+msgstr "Маленькие следы лап"
+
+msgid "Tiny prints cross the road and stop suddenly, as if whoever left them paused and looked up."
+msgstr "Маленькие следы пересекают дорогу и внезапно обрываются, словно тот, кто их оставил, остановился и поднял взгляд."
+
+msgid "Trail of Pawprints"
+msgstr "Цепочка следов лап"
+
+msgid "Warm Window"
+msgstr "Тёплое окно"
+
+msgid "Wet Coat Scent"
+msgstr "Запах мокрого пальто"
+
+msgid "Whispering Stone"
+msgstr "Шепчущий камень"
+
+msgid "[E] Enter metro"
+msgstr "[E] Войти в метро"
+
+msgid "[E] Go to the city"
+msgstr "[E] Отправиться в город"
+
+msgid "[E] Touch the distortion"
+msgstr "[E] Коснуться искажения"
+
+msgid "loading..."
+msgstr "загрузка..."
+
+msgid "В Cat Vision в темноте заметны следы Тихих."
+msgstr "Кошачьим зрением в темноте видны следы Тихих."

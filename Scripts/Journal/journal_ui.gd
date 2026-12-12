@@ -93,7 +93,7 @@ func hide_prompt() -> void:
 	prompt_text = ""
 
 func show_memory_popup(entry: Dictionary) -> void:
-	popup_title.text = str(entry.get("title", "Entry"))
+	popup_title.text = str(entry.get("title", "Запись"))
 	popup_text.text = str(entry.get("full_description", ""))
 	_set_popup_world_position(entry)
 	popup_panel.visible = true
@@ -103,7 +103,7 @@ func show_memory_popup(entry: Dictionary) -> void:
 	refresh_entries()
 
 func show_character_popup(character_data: Dictionary) -> void:
-	popup_title.text = str(character_data.get("character_name", "Character"))
+	popup_title.text = str(character_data.get("character_name", "Персонаж"))
 	popup_text.text = str(character_data.get("short_phrase", "")) + "\n\n" + str(character_data.get("dialogue", ""))
 	_set_popup_world_position(character_data)
 	popup_panel.visible = true
@@ -177,13 +177,13 @@ func refresh_entries() -> void:
 
 	var entries: Array[Dictionary] = JournalManager.get_entries_for_category(current_category)
 	for entry in entries:
-		entries_list.add_item(str(entry.get("title", "Entry")))
+		entries_list.add_item(str(entry.get("title", "Запись")))
 
 	if entries.is_empty():
-		detail_title.text = "Nothing Yet"
+		detail_title.text = "Пока пусто"
 		detail_category.text = JournalManager.get_category_name(current_category)
 		icon_preview.texture = null
-		detail_text.text = "No entries yet."
+		detail_text.text = "Записей пока нет."
 	else:
 		entries_list.select(0)
 		_show_entry(entries[0])
@@ -199,7 +199,7 @@ func _build_ui() -> void:
 
 	prompt_label = Label.new()
 	prompt_label.name = "PromptLabel"
-	prompt_label.text = "[E] Inspect"
+	prompt_label.text = "[E] Осмотреть"
 	prompt_label.position = Vector2(32, 620)
 	prompt_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prompt_label.z_index = 20
@@ -209,7 +209,7 @@ func _build_ui() -> void:
 
 	purr_label = Label.new()
 	purr_label.name = "PurrLabel"
-	purr_label.text = "Prrrr..."
+	purr_label.text = "Муррр..."
 	purr_label.position = Vector2(548, 360)
 	purr_label.visible = false
 	purr_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -256,7 +256,7 @@ func _build_ui() -> void:
 	popup_box.add_child(popup_text)
 
 	var popup_hint: Label = Label.new()
-	popup_hint.text = "J - open journal"
+	popup_hint.text = "J — открыть журнал"
 	popup_hint.add_theme_color_override("font_color", MUTED_TEXT_COLOR)
 	popup_box.add_child(popup_hint)
 
@@ -316,7 +316,7 @@ func _build_ui() -> void:
 	detail_box.add_child(detail_text)
 
 	var close_hint: Label = Label.new()
-	close_hint.text = "J - close"
+	close_hint.text = "J — закрыть"
 	close_hint.add_theme_color_override("font_color", MUTED_TEXT_COLOR)
 	detail_box.add_child(close_hint)
 
@@ -331,14 +331,14 @@ func _build_tabs() -> void:
 		tabs_box.add_child(button)
 
 	var characters_button: Button = Button.new()
-	characters_button.text = "Characters"
+	characters_button.text = "Персонажи"
 	characters_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_apply_journal_button_style(characters_button)
 	characters_button.pressed.connect(_select_characters)
 	tabs_box.add_child(characters_button)
 
 	var story_button: Button = Button.new()
-	story_button.text = "Chapter 1"
+	story_button.text = "Сюжет"
 	story_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_apply_journal_button_style(story_button)
 	story_button.pressed.connect(_select_story)
@@ -377,7 +377,7 @@ func _on_entry_selected(index: int) -> void:
 		_show_entry(entries[index])
 
 func _show_entry(entry: Dictionary) -> void:
-	detail_title.text = str(entry.get("title", "Entry"))
+	detail_title.text = str(entry.get("title", "Запись"))
 	detail_category.text = JournalManager.get_category_name(int(entry.get("category", current_category)))
 	detail_text.text = str(entry.get("full_description", ""))
 
@@ -390,13 +390,13 @@ func _show_entry(entry: Dictionary) -> void:
 func _refresh_character_entries() -> void:
 	var characters: Array[Dictionary] = CharacterJournalManager.get_known_characters()
 	for character_data in characters:
-		entries_list.add_item(str(character_data.get("character_name", "Character")))
+		entries_list.add_item(str(character_data.get("character_name", "Персонаж")))
 
 	if characters.is_empty():
-		detail_title.text = "Nothing Yet"
-		detail_category.text = "Characters"
+		detail_title.text = "Пока пусто"
+		detail_category.text = "Персонажи"
 		icon_preview.texture = null
-		detail_text.text = "The cat has not remembered anyone yet."
+		detail_text.text = "Кот пока никого не запомнил."
 	else:
 		entries_list.select(0)
 		_show_character(characters[0])
@@ -408,7 +408,7 @@ func _refresh_story_entries() -> void:
 		entries_list.add_item("%s — %s" % [str(story_entry.get("title", "Задание")), state])
 
 	if story_entries.is_empty():
-		detail_title.text = "Chapter 1"
+		detail_title.text = "Сюжет"
 		detail_category.text = "Задания"
 		icon_preview.texture = null
 		detail_text.text = "Сюжет ещё не начался."
@@ -426,8 +426,8 @@ func _show_story_entry(story_entry: Dictionary) -> void:
 func _show_character(character_data: Dictionary) -> void:
 	var character_type: int = int(character_data.get("character_type", CharacterJournalManager.CharacterType.HUMAN))
 	var attitude: int = int(character_data.get("attitude", CharacterJournalManager.CharacterAttitude.NEUTRAL))
-	detail_title.text = str(character_data.get("character_name", "Character"))
-	detail_category.text = "Type: " + CharacterJournalManager.get_type_name(character_type) + "   Attitude: " + CharacterJournalManager.get_attitude_name(attitude)
+	detail_title.text = str(character_data.get("character_name", "Персонаж"))
+	detail_category.text = "Вид: " + CharacterJournalManager.get_type_name(character_type) + "   Отношение: " + CharacterJournalManager.get_attitude_name(attitude)
 	detail_text.text = str(character_data.get("description", "")) + "\n\n" + str(character_data.get("dialogue", ""))
 
 	var portrait_path: String = str(character_data.get("portrait", ""))

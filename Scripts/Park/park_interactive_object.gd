@@ -7,7 +7,7 @@ signal interacted(interaction_id: String)
 
 @export_category("Identity")
 @export var interaction_id := ""
-@export var interaction_text := "Inspect"
+@export var interaction_text := "Осмотреть"
 @export_multiline var cat_reaction := ""
 @export var one_shot := true
 @export var requires_cat_vision := false

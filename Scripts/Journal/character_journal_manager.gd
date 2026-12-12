@@ -21,18 +21,18 @@ enum CharacterType {
 }
 
 const TYPE_NAMES: Dictionary = {
-	CharacterType.HUMAN: "Human",
-	CharacterType.CAT: "Cat",
-	CharacterType.DOG: "Dog",
-	CharacterType.BIRD: "Bird",
-	CharacterType.RAT: "Rat",
-	CharacterType.DEMON: "Shadow",
+	CharacterType.HUMAN: "Человек",
+	CharacterType.CAT: "Кот",
+	CharacterType.DOG: "Собака",
+	CharacterType.BIRD: "Птица",
+	CharacterType.RAT: "Крыса",
+	CharacterType.DEMON: "Тень",
 }
 
 const ATTITUDE_NAMES: Dictionary = {
-	CharacterAttitude.FRIENDLY: "Friendly",
-	CharacterAttitude.NEUTRAL: "Neutral",
-	CharacterAttitude.HOSTILE: "Hostile",
+	CharacterAttitude.FRIENDLY: "Дружелюбное",
+	CharacterAttitude.NEUTRAL: "Нейтральное",
+	CharacterAttitude.HOSTILE: "Враждебное",
 }
 
 var known_characters: Dictionary = {}
@@ -68,9 +68,9 @@ func set_nearby_npc(npc: Node) -> void:
 	register_character(npc.get_character_data())
 	if journal_ui != null:
 		if npc is Node3D and journal_ui.has_method("show_prompt_for_node"):
-			journal_ui.show_prompt_for_node("[E] Interact", npc)
+			journal_ui.show_prompt_for_node("[E] Взаимодействовать", npc)
 		else:
-			journal_ui.show_prompt("[E] Interact")
+			journal_ui.show_prompt("[E] Взаимодействовать")
 
 func clear_nearby_npc(npc: Node) -> void:
 	if nearby_npc != npc:
@@ -106,19 +106,26 @@ func get_known_characters() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for character in known_characters.values():
 		if character is Dictionary:
-			result.append(character as Dictionary)
+			result.append(_translate_character(character as Dictionary))
 	return result
 
 func get_character(character_id: String) -> Dictionary:
 	if known_characters.has(character_id) and known_characters[character_id] is Dictionary:
-		return known_characters[character_id] as Dictionary
+		return _translate_character(known_characters[character_id] as Dictionary)
 	return {}
 
+func _translate_character(data: Dictionary) -> Dictionary:
+	var translated := data.duplicate(true)
+	for key in ["character_name", "short_phrase", "dialogue", "description"]:
+		if translated.has(key):
+			translated[key] = tr(str(translated[key]))
+	return translated
+
 func get_type_name(character_type: int) -> String:
-	return str(TYPE_NAMES.get(character_type, "Unknown"))
+	return str(TYPE_NAMES.get(character_type, "Неизвестно"))
 
 func get_attitude_name(attitude: int) -> String:
-	return str(ATTITUDE_NAMES.get(attitude, "Neutral"))
+	return str(ATTITUDE_NAMES.get(attitude, "Нейтральное"))
 
 func save_progress() -> void:
 	if SaveManager.session_active:
@@ -146,7 +153,7 @@ func load_progress() -> void:
 
 func _try_purr() -> void:
 	if journal_ui != null:
-		journal_ui.show_purr_feedback("Prrrr...")
+		journal_ui.show_purr_feedback("Муррр...")
 
 	var scene := get_tree().current_scene
 	var player: Node = scene.find_child("PlayerCat", true, false) if scene != null else null

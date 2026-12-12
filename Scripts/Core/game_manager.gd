@@ -50,6 +50,9 @@ var is_loading_level := false
 var current_level_id: String = ""
 var current_spawn_name: String = ""
 
+func _enter_tree() -> void:
+	TranslationServer.set_locale("ru")
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_create_fade_overlay()

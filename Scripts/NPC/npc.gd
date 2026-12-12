@@ -3,12 +3,12 @@ extends CharacterBody3D
 @export var authored_dimensions: Vector3 = Vector3.ONE
 @export var story_npc: bool = false
 @export var id: String = "npc"
-@export var character_name: String = "Stranger"
+@export var character_name: String = "Незнакомец"
 @export_enum("Human", "Cat", "Dog", "Bird", "Rat", "Shadow") var character_type: int = CharacterJournalManager.CharacterType.HUMAN
 @export_enum("Friendly", "Neutral", "Hostile") var attitude: int = CharacterJournalManager.CharacterAttitude.NEUTRAL
 @export var short_phrase: String = "Mrr?"
-@export_multiline var dialogue: String = "They look at the cat and say nothing."
-@export_multiline var description: String = "A quiet resident of this street."
+@export_multiline var dialogue: String = "Незнакомец смотрит на кота и молчит."
+@export_multiline var description: String = "Молчаливый житель этой улицы."
 @export var icon: Texture2D
 @export var voice_sound: AudioStream
 @export var can_be_purred: bool = true
@@ -140,8 +140,8 @@ func receive_purr() -> void:
 		return
 
 	change_attitude(CharacterJournalManager.CharacterAttitude.FRIENDLY)
-	short_phrase = "Are you looking for him too?"
-	dialogue = "The purr softens the silence. It feels like this resident trusts the cat a little more now."
+	short_phrase = "Ты тоже его ищешь?"
+	dialogue = "Мурчание смягчает тишину. Кажется, теперь этот житель немного больше доверяет коту."
 	CharacterJournalManager.register_character(get_character_data())
 	show_phrase()
 
@@ -209,34 +209,34 @@ func _get_cat_phrases() -> Array[String]:
 	match attitude:
 		CharacterJournalManager.CharacterAttitude.FRIENDLY:
 			return [
-				"Are you looking for him too?",
-				"I know the roofs. I know the doors.",
-				"Stay close to the warm lights.",
+				"Ты тоже его ищешь?",
+				"Я знаю все крыши и двери.",
+				"Держись ближе к тёплому свету.",
 			]
 	return [
 		short_phrase,
 		"Mrr?",
-		"The street smells wrong tonight.",
+		"Сегодня ночью улица пахнет странно.",
 	]
 
 func _get_human_phrases() -> Array[String]:
 	match attitude:
 		CharacterJournalManager.CharacterAttitude.FRIENDLY:
 			return [
-				"Are you looking for him too?",
-				"I saw a strange light near the metro.",
-				"Be careful.",
+				"Ты тоже его ищешь?",
+				"Я видел странный свет возле метро.",
+				"Будь осторожен.",
 			]
 		CharacterJournalManager.CharacterAttitude.HOSTILE:
 			return [
-				"Do not come closer.",
-				"Go away.",
-				"This street is not safe.",
+				"Не подходи ближе.",
+				"Уходи.",
+				"На этой улице опасно.",
 			]
 	return [
 		short_phrase,
-		"Leave me alone.",
-		"I do not have time.",
+		"Оставь меня в покое.",
+		"У меня нет времени.",
 	]
 
 func _get_dog_phrases() -> Array[String]:
@@ -244,54 +244,54 @@ func _get_dog_phrases() -> Array[String]:
 		CharacterJournalManager.CharacterAttitude.FRIENDLY:
 			return [
 				"Woof.",
-				"I remember that scent.",
-				"Stay behind me.",
+				"Я помню этот запах.",
+				"Держись за мной.",
 			]
 		CharacterJournalManager.CharacterAttitude.HOSTILE:
 			return [
 				"Woof!",
-				"Do not come closer!",
-				"Mine. This gate is mine.",
+				"Не подходи ближе!",
+				"Моё. Эти ворота мои.",
 			]
 	return [
 		"Woof?",
-		"Something passed here.",
-		"I smell rain and fear.",
+		"Здесь кто-то прошёл.",
+		"Я чую дождь и страх.",
 	]
 
 func _get_bird_phrases() -> Array[String]:
 	match attitude:
 		CharacterJournalManager.CharacterAttitude.HOSTILE:
 			return [
-				"Caw-caw-caw!",
-				"Too close!",
-				"Eyes below, eyes below!",
+				"Кар-кар-кар!",
+				"Слишком близко!",
+				"Смотрите вниз, смотрите вниз!",
 			]
 	return [
 		"Caw.",
-		"I saw movement where there should be none.",
-		"The rooftops know.",
+		"Я видела движение там, где его не должно быть.",
+		"Крыши знают.",
 	]
 
 func _get_rat_phrases() -> Array[String]:
 	match attitude:
 		CharacterJournalManager.CharacterAttitude.HOSTILE:
 			return [
-				"Back off.",
-				"No cats in the pipes.",
-				"I said go away.",
+				"Отойди.",
+				"Котам в трубах не место.",
+				"Я сказал, уходи.",
 			]
 	return [
 		short_phrase,
-		"I know the way under the street.",
-		"Do not ask me. Not here.",
+		"Я знаю путь под улицей.",
+		"Не спрашивай меня. Не здесь.",
 	]
 
 func _get_shadow_phrases() -> Array[String]:
 	return [
-		"Do not come closer.",
-		"You heard that in another place.",
-		"The light is mistaken.",
+		"Не подходи ближе.",
+		"Ты слышал это в другом месте.",
+		"Свет ошибается.",
 	]
 
 func _validate_attitude(value: int) -> int:

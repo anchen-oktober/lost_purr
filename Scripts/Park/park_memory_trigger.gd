@@ -8,8 +8,8 @@ signal memory_played(event_id: String)
 @export var visual_memory_scene: PackedScene
 @export var duration := 3.0
 @export var journal_entry_id := ""
-@export_multiline var journal_title := "A Fading Memory"
-@export_multiline var journal_description := "A brief trace of the human remains here."
+@export_multiline var journal_title := "Угасающее воспоминание"
+@export_multiline var journal_description := "Здесь остался едва заметный след человека."
 var _playing := false
 func _ready() -> void: body_entered.connect(_on_body_entered)
 func _on_body_entered(body: Node3D) -> void:
