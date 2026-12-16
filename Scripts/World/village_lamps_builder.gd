@@ -23,6 +23,7 @@ func _add_lamp(lamp_name: String, position: Vector3) -> void:
 	var lamp: Node3D = preload("res://Scripts/World/healing_lamp.gd").new()
 	lamp.name = lamp_name
 	lamp.position = position
+	lamp.set_meta("_edit_group_", true)
 	_add_scene_child(self, lamp)
 
 	var pole: MeshInstance3D = MeshInstance3D.new()

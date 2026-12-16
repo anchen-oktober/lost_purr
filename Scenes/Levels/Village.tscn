@@ -17015,6 +17015,7 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.591507, 13.98403, 133.93945)
 visible = false
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_01" unique_id=1701041249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17043,6 +17044,7 @@ omni_range = 9.25
 [node name="StreetLamp_02" type="Node3D" parent="Village/StreetLamps" unique_id=858935171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.60137, 0, 130.17943)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_02" unique_id=1074818788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17071,6 +17073,7 @@ omni_range = 9.25
 [node name="StreetLamp_03" type="Node3D" parent="Village/StreetLamps" unique_id=210483829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.04226, 0, 130.17943)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_03" unique_id=1710294566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17099,6 +17102,7 @@ omni_range = 9.25
 [node name="StreetLamp_04" type="Node3D" parent="Village/StreetLamps" unique_id=856337646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.04226, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_04" unique_id=1782234753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17127,6 +17131,7 @@ omni_range = 9.25
 [node name="StreetLamp_05" type="Node3D" parent="Village/StreetLamps" unique_id=2076992106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.54393, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_05" unique_id=1899832765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17155,6 +17160,7 @@ omni_range = 9.25
 [node name="StreetLamp_06" type="Node3D" parent="Village/StreetLamps" unique_id=610087670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.41072, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_06" unique_id=1946699862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17183,6 +17189,7 @@ omni_range = 9.25
 [node name="StreetLamp_07" type="Node3D" parent="Village/StreetLamps" unique_id=1341251627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.4464, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_07" unique_id=1363711062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17211,6 +17218,7 @@ omni_range = 9.25
 [node name="StreetLamp_08" type="Node3D" parent="Village/StreetLamps" unique_id=467048419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.11214, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_08" unique_id=810029993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17239,6 +17247,7 @@ omni_range = 9.25
 [node name="StreetLamp_09" type="Node3D" parent="Village/StreetLamps" unique_id=672444011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.0879, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_09" unique_id=263442663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17267,6 +17276,7 @@ omni_range = 9.25
 [node name="StreetLamp_10" type="Node3D" parent="Village/StreetLamps" unique_id=1435699924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.76714, 0, 129.70598)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_10" unique_id=1406018583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17295,6 +17305,7 @@ omni_range = 9.25
 [node name="StreetLamp_11" type="Node3D" parent="Village/StreetLamps" unique_id=27935457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.08704, 0, 129.70598)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_11" unique_id=2091879307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17323,6 +17334,7 @@ omni_range = 9.25
 [node name="StreetLamp_12" type="Node3D" parent="Village/StreetLamps" unique_id=108264124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.85279, 0, 137.29837)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_12" unique_id=635573148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17351,6 +17363,7 @@ omni_range = 9.25
 [node name="StreetLamp_26" type="Node3D" parent="Village/StreetLamps" unique_id=513588880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120.862526, 0, 143.94112)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_26" unique_id=260729515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17379,6 +17392,7 @@ omni_range = 9.25
 [node name="StreetLamp_15" type="Node3D" parent="Village/StreetLamps" unique_id=745134581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.64098, 0, 137.35988)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_15" unique_id=50110388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17407,6 +17421,7 @@ omni_range = 9.25
 [node name="StreetLamp_16" type="Node3D" parent="Village/StreetLamps" unique_id=186741403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.64098, 0, 129.5625)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_16" unique_id=1314573050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17435,6 +17450,7 @@ omni_range = 9.25
 [node name="StreetLamp_18" type="Node3D" parent="Village/StreetLamps" unique_id=1312194835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.64098, 0, 123.20293)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_18" unique_id=1678643711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17463,6 +17479,7 @@ omni_range = 9.25
 [node name="StreetLamp_17" type="Node3D" parent="Village/StreetLamps" unique_id=2096240435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.64098, 0, 117.78346)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_17" unique_id=1478907061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17491,6 +17508,7 @@ omni_range = 9.25
 [node name="StreetLamp_21" type="Node3D" parent="Village/StreetLamps" unique_id=369196896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.64098, 0, 108.96495)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_21" unique_id=1971134837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17519,6 +17537,7 @@ omni_range = 9.25
 [node name="StreetLamp_22" type="Node3D" parent="Village/StreetLamps" unique_id=269286620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.486244, 0, 108.96495)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_22" unique_id=291879145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17547,6 +17566,7 @@ omni_range = 9.25
 [node name="StreetLamp_23" type="Node3D" parent="Village/StreetLamps" unique_id=826442064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.486244, 0, 99.72974)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_23" unique_id=856720039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17575,6 +17595,7 @@ omni_range = 9.25
 [node name="StreetLamp_27" type="Node3D" parent="Village/StreetLamps" unique_id=312097746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.56455, 0, 99.72974)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_27" unique_id=1693177936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17603,6 +17624,7 @@ omni_range = 9.25
 [node name="StreetLamp_24" type="Node3D" parent="Village/StreetLamps" unique_id=309083120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.486244, 0, 91.54524)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_24" unique_id=298908197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17631,6 +17653,7 @@ omni_range = 9.25
 [node name="StreetLamp_28" type="Node3D" parent="Village/StreetLamps" unique_id=232185077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.60917, 0, 91.54524)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_28" unique_id=1169613344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17659,6 +17682,7 @@ omni_range = 9.25
 [node name="StreetLamp_25" type="Node3D" parent="Village/StreetLamps" unique_id=858470748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.486244, 0, 85.07507)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_25" unique_id=783095247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17687,6 +17711,7 @@ omni_range = 9.25
 [node name="StreetLamp_29" type="Node3D" parent="Village/StreetLamps" unique_id=1540434544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.65937, 0, 85.07507)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_29" unique_id=1203801144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17715,6 +17740,7 @@ omni_range = 9.25
 [node name="StreetLamp_30" type="Node3D" parent="Village/StreetLamps" unique_id=379602948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.65937, 0, 72.437744)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_30" unique_id=1261643608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17743,6 +17769,7 @@ omni_range = 9.25
 [node name="StreetLamp_32" type="Node3D" parent="Village/StreetLamps" unique_id=280661860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.55927, 0, 72.437744)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_32" unique_id=1566127569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17771,6 +17798,7 @@ omni_range = 9.25
 [node name="StreetLamp_33" type="Node3D" parent="Village/StreetLamps" unique_id=1590485574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.55927, 0, 64.28139)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_33" unique_id=1232154698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17799,6 +17827,7 @@ omni_range = 9.25
 [node name="StreetLamp_34" type="Node3D" parent="Village/StreetLamps" unique_id=736661545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.4553, 0, 64.28139)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_34" unique_id=1117353998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17827,6 +17856,7 @@ omni_range = 9.25
 [node name="StreetLamp_48" type="Node3D" parent="Village/StreetLamps" unique_id=556675377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.19544, 0, 53.79015)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_48" unique_id=605986959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17855,6 +17885,7 @@ omni_range = 9.25
 [node name="StreetLamp_49" type="Node3D" parent="Village/StreetLamps" unique_id=1921559709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.19544, 0, 45.150303)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_49" unique_id=1672400325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17883,6 +17914,7 @@ omni_range = 9.25
 [node name="StreetLamp_50" type="Node3D" parent="Village/StreetLamps" unique_id=727305767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.19544, 0, 35.725018)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_50" unique_id=791085478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17911,6 +17943,7 @@ omni_range = 9.25
 [node name="StreetLamp_51" type="Node3D" parent="Village/StreetLamps" unique_id=45103321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.19544, 0, 27.421791)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_51" unique_id=463989569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17939,6 +17972,7 @@ omni_range = 9.25
 [node name="StreetLamp_52" type="Node3D" parent="Village/StreetLamps" unique_id=1322031283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.19544, 0, 19.399078)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_52" unique_id=328109876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17967,6 +18001,7 @@ omni_range = 9.25
 [node name="StreetLamp_53" type="Node3D" parent="Village/StreetLamps" unique_id=1793229821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.19544, 0, 11.15572)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_53" unique_id=1501874105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -17995,6 +18030,7 @@ omni_range = 9.25
 [node name="StreetLamp_54" type="Node3D" parent="Village/StreetLamps" unique_id=1124393890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.333725, 0, 13.52187)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_54" unique_id=1181057687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18023,6 +18059,7 @@ omni_range = 9.25
 [node name="StreetLamp_55" type="Node3D" parent="Village/StreetLamps" unique_id=1060820492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.06081, 0, 5.2489433)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_55" unique_id=1127748160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18051,6 +18088,7 @@ omni_range = 9.25
 [node name="StreetLamp_57" type="Node3D" parent="Village/StreetLamps" unique_id=1723887647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.273094, 0, 1.3599625)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_57" unique_id=1499984733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18079,6 +18117,7 @@ omni_range = 9.25
 [node name="StreetLamp_56" type="Node3D" parent="Village/StreetLamps" unique_id=1559436139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.868668, 0, -4.08461)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_56" unique_id=85770434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18107,6 +18146,7 @@ omni_range = 9.25
 [node name="StreetLamp_59" type="Node3D" parent="Village/StreetLamps" unique_id=823151708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -13.948885)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_59" unique_id=1412303772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18135,6 +18175,7 @@ omni_range = 9.25
 [node name="StreetLamp_60" type="Node3D" parent="Village/StreetLamps" unique_id=319224200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -23.873293)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_60" unique_id=1048164509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18163,6 +18204,7 @@ omni_range = 9.25
 [node name="StreetLamp_61" type="Node3D" parent="Village/StreetLamps" unique_id=1383246533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -41.090286)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_61" unique_id=842072704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18191,6 +18233,7 @@ omni_range = 9.25
 [node name="StreetLamp_62" type="Node3D" parent="Village/StreetLamps" unique_id=1714664211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -63.50368)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_62" unique_id=1734197545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18219,6 +18262,7 @@ omni_range = 9.25
 [node name="StreetLamp_63" type="Node3D" parent="Village/StreetLamps" unique_id=1851026247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -74.12529)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_63" unique_id=1992484516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18247,6 +18291,7 @@ omni_range = 9.25
 [node name="StreetLamp_64" type="Node3D" parent="Village/StreetLamps" unique_id=2086652901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -93.22946)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_64" unique_id=1841576512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18275,6 +18320,7 @@ omni_range = 9.25
 [node name="StreetLamp_65" type="Node3D" parent="Village/StreetLamps" unique_id=683666642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -99.06525)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_65" unique_id=1580346298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18303,6 +18349,7 @@ omni_range = 9.25
 [node name="StreetLamp_66" type="Node3D" parent="Village/StreetLamps" unique_id=1997850884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.592293, 0, -123.91469)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_66" unique_id=192861982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18331,6 +18378,7 @@ omni_range = 9.25
 [node name="StreetLamp_67" type="Node3D" parent="Village/StreetLamps" unique_id=357901823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -13.948885)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_67" unique_id=1671221907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18359,6 +18407,7 @@ omni_range = 9.25
 [node name="StreetLamp_68" type="Node3D" parent="Village/StreetLamps" unique_id=1264360391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -23.873293)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_68" unique_id=1034532195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18387,6 +18436,7 @@ omni_range = 9.25
 [node name="StreetLamp_69" type="Node3D" parent="Village/StreetLamps" unique_id=22315212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -41.090286)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_69" unique_id=1599775608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18415,6 +18465,7 @@ omni_range = 9.25
 [node name="StreetLamp_70" type="Node3D" parent="Village/StreetLamps" unique_id=1081768756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -63.50368)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_70" unique_id=171391416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18443,6 +18494,7 @@ omni_range = 9.25
 [node name="StreetLamp_71" type="Node3D" parent="Village/StreetLamps" unique_id=835919585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -74.12529)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_71" unique_id=1145813231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18471,6 +18523,7 @@ omni_range = 9.25
 [node name="StreetLamp_72" type="Node3D" parent="Village/StreetLamps" unique_id=2010970880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -93.22946)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_72" unique_id=761341838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18499,6 +18552,7 @@ omni_range = 9.25
 [node name="StreetLamp_73" type="Node3D" parent="Village/StreetLamps" unique_id=2090582713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -99.06525)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_73" unique_id=1725123324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18527,6 +18581,7 @@ omni_range = 9.25
 [node name="StreetLamp_74" type="Node3D" parent="Village/StreetLamps" unique_id=858562544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.99879, 0, -123.91469)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_74" unique_id=381616600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18555,6 +18610,7 @@ omni_range = 9.25
 [node name="StreetLamp_58" type="Node3D" parent="Village/StreetLamps" unique_id=70880623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.16507, 0, -7.83704)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_58" unique_id=968790644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18583,6 +18639,7 @@ omni_range = 9.25
 [node name="StreetLamp_35" type="Node3D" parent="Village/StreetLamps" unique_id=9787299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.96632, 0, 72.57103)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_35" unique_id=1011029345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18611,6 +18668,7 @@ omni_range = 9.25
 [node name="StreetLamp_36" type="Node3D" parent="Village/StreetLamps" unique_id=1882986866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.50227, 0, 76.951035)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_36" unique_id=811204147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18639,6 +18697,7 @@ omni_range = 9.25
 [node name="StreetLamp_47" type="Node3D" parent="Village/StreetLamps" unique_id=74735745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.58801, 0, 70.773224)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_47" unique_id=2093535776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18667,6 +18726,7 @@ omni_range = 9.25
 [node name="StreetLamp_37" type="Node3D" parent="Village/StreetLamps" unique_id=1670439276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.760925, 0, 76.951035)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_37" unique_id=1133996646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18695,6 +18755,7 @@ omni_range = 9.25
 [node name="StreetLamp_46" type="Node3D" parent="Village/StreetLamps" unique_id=1151440712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.931786, 0, 70.81673)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_46" unique_id=662883143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18723,6 +18784,7 @@ omni_range = 9.25
 [node name="StreetLamp_38" type="Node3D" parent="Village/StreetLamps" unique_id=1458306708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.910065, 0, 76.951035)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_38" unique_id=2084345253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18751,6 +18813,7 @@ omni_range = 9.25
 [node name="StreetLamp_45" type="Node3D" parent="Village/StreetLamps" unique_id=1535382392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.777016, 0, 70.81673)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_45" unique_id=274891619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18779,6 +18842,7 @@ omni_range = 9.25
 [node name="StreetLamp_39" type="Node3D" parent="Village/StreetLamps" unique_id=628545840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.906235, 0, 76.951035)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_39" unique_id=283367312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18807,6 +18871,7 @@ omni_range = 9.25
 [node name="StreetLamp_44" type="Node3D" parent="Village/StreetLamps" unique_id=933904895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.552498, 0, 70.83684)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_44" unique_id=1314114847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18835,6 +18900,7 @@ omni_range = 9.25
 [node name="StreetLamp_40" type="Node3D" parent="Village/StreetLamps" unique_id=1726774099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.18245, 0, 76.951035)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_40" unique_id=1244909056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18863,6 +18929,7 @@ omni_range = 9.25
 [node name="StreetLamp_42" type="Node3D" parent="Village/StreetLamps" unique_id=1776277557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.91445, 0, 70.79283)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_42" unique_id=2119126329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18891,6 +18958,7 @@ omni_range = 9.25
 [node name="StreetLamp_75" type="Node3D" parent="Village/StreetLamps" unique_id=122215892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.653404, 0, 66.76396)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_75" unique_id=217007486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18919,6 +18987,7 @@ omni_range = 9.25
 [node name="StreetLamp_77" type="Node3D" parent="Village/StreetLamps" unique_id=1910870792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.653404, 0, 55.22288)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_77" unique_id=548029537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18947,6 +19016,7 @@ omni_range = 9.25
 [node name="StreetLamp_78" type="Node3D" parent="Village/StreetLamps" unique_id=1614995182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.653404, 0, 44.252087)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_78" unique_id=414136588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -18975,6 +19045,7 @@ omni_range = 9.25
 [node name="StreetLamp_79" type="Node3D" parent="Village/StreetLamps" unique_id=1055387092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.653404, 0, 33.432613)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_79" unique_id=1967476684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19003,6 +19074,7 @@ omni_range = 9.25
 [node name="StreetLamp_80" type="Node3D" parent="Village/StreetLamps" unique_id=1188183981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.653404, 0, 24.807297)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_80" unique_id=1659373077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19031,6 +19103,7 @@ omni_range = 9.25
 [node name="StreetLamp_81" type="Node3D" parent="Village/StreetLamps" unique_id=1929929115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.508472, 0, 24.807297)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_81" unique_id=1790357303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19059,6 +19132,7 @@ omni_range = 9.25
 [node name="StreetLamp_82" type="Node3D" parent="Village/StreetLamps" unique_id=1754756110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.508472, 0, 33.34185)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_82" unique_id=39118349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19087,6 +19161,7 @@ omni_range = 9.25
 [node name="StreetLamp_83" type="Node3D" parent="Village/StreetLamps" unique_id=849009104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.508472, 0, 44.21268)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_83" unique_id=1146544007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19115,6 +19190,7 @@ omni_range = 9.25
 [node name="StreetLamp_84" type="Node3D" parent="Village/StreetLamps" unique_id=1237775823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.508472, 0, 54.979267)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_84" unique_id=534925552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19143,6 +19219,7 @@ omni_range = 9.25
 [node name="StreetLamp_85" type="Node3D" parent="Village/StreetLamps" unique_id=1986097785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.508472, 0, 66.89311)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_85" unique_id=143583414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19171,6 +19248,7 @@ omni_range = 9.25
 [node name="StreetLamp_86" type="Node3D" parent="Village/StreetLamps" unique_id=155377570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.889149, 0, 66.89311)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_86" unique_id=680365307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19199,6 +19277,7 @@ omni_range = 9.25
 [node name="StreetLamp_87" type="Node3D" parent="Village/StreetLamps" unique_id=192172711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6515465, 0, 66.89311)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_87" unique_id=58984123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19227,6 +19306,7 @@ omni_range = 9.25
 [node name="StreetLamp_88" type="Node3D" parent="Village/StreetLamps" unique_id=646179725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6515465, 0, 80.836716)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_88" unique_id=1388347664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19255,6 +19335,7 @@ omni_range = 9.25
 [node name="StreetLamp_89" type="Node3D" parent="Village/StreetLamps" unique_id=793541429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.065647, 0, 80.836716)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_89" unique_id=8864615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19283,6 +19364,7 @@ omni_range = 9.25
 [node name="StreetLamp_90" type="Node3D" parent="Village/StreetLamps" unique_id=1650143133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.653141, 0, 93.11119)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_90" unique_id=711308466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19311,6 +19393,7 @@ omni_range = 9.25
 [node name="StreetLamp_91" type="Node3D" parent="Village/StreetLamps" unique_id=1708725230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1123543, 0, 93.11119)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_91" unique_id=1136259332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19339,6 +19422,7 @@ omni_range = 9.25
 [node name="StreetLamp_92" type="Node3D" parent="Village/StreetLamps" unique_id=1446524728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.135899, 0, 93.11119)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_92" unique_id=1075934165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19367,6 +19451,7 @@ omni_range = 9.25
 [node name="StreetLamp_96" type="Node3D" parent="Village/StreetLamps" unique_id=1575275156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 93.11119)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_96" unique_id=1514086831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19395,6 +19480,7 @@ omni_range = 9.25
 [node name="StreetLamp_97" type="Node3D" parent="Village/StreetLamps" unique_id=640188708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 83.21042)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_97" unique_id=982831893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19423,6 +19509,7 @@ omni_range = 9.25
 [node name="StreetLamp_113" type="Node3D" parent="Village/StreetLamps" unique_id=1057878623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.240513, 0, 83.21042)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_113" unique_id=854309295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19451,6 +19538,7 @@ omni_range = 9.25
 [node name="StreetLamp_98" type="Node3D" parent="Village/StreetLamps" unique_id=1413361812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 73.69469)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_98" unique_id=1804670064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19479,6 +19567,7 @@ omni_range = 9.25
 [node name="StreetLamp_112" type="Node3D" parent="Village/StreetLamps" unique_id=221274496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.135086, 0, 73.69469)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_112" unique_id=1191691724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19507,6 +19596,7 @@ omni_range = 9.25
 [node name="StreetLamp_99" type="Node3D" parent="Village/StreetLamps" unique_id=100259872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 65.53792)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_99" unique_id=1693623078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19535,6 +19625,7 @@ omni_range = 9.25
 [node name="StreetLamp_111" type="Node3D" parent="Village/StreetLamps" unique_id=261905601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.373608, 0, 65.53792)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_111" unique_id=1424137889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19563,6 +19654,7 @@ omni_range = 9.25
 [node name="StreetLamp_100" type="Node3D" parent="Village/StreetLamps" unique_id=753130097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 56.01968)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_100" unique_id=1531617815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19591,6 +19683,7 @@ omni_range = 9.25
 [node name="StreetLamp_110" type="Node3D" parent="Village/StreetLamps" unique_id=1509185256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.053013, 0, 56.01968)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_110" unique_id=646099244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19619,6 +19712,7 @@ omni_range = 9.25
 [node name="StreetLamp_101" type="Node3D" parent="Village/StreetLamps" unique_id=249584670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 45.80344)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_101" unique_id=978039492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19654,6 +19748,7 @@ omni_range = 9.25
 [node name="StreetLamp_102" type="Node3D" parent="Village/StreetLamps" unique_id=1133863828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.091679, 0, 34.92589)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_102" unique_id=41302978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19682,6 +19777,7 @@ omni_range = 9.25
 [node name="StreetLamp_109" type="Node3D" parent="Village/StreetLamps" unique_id=1933740585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.998611, 0, 34.92589)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_109" unique_id=1235960058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19711,6 +19807,7 @@ omni_range = 9.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.918848, 0, 5.897667)
 script = ExtResource("HealingLamp")
 light_enabled = false
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_103" unique_id=1736904057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19742,6 +19839,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.616943, 0, 6.200123)
 script = ExtResource("HealingLamp")
 light_enabled = false
 trigger_radius = 2.9
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_104" unique_id=668259005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19771,6 +19869,7 @@ omni_range = 9.25
 [node name="StreetLamp_105" type="Node3D" parent="Village/StreetLamps" unique_id=463572422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.999456, 0, 11.610512)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_105" unique_id=560473972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19799,6 +19898,7 @@ omni_range = 9.25
 [node name="StreetLamp_106" type="Node3D" parent="Village/StreetLamps" unique_id=80061988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.044056, 0, 10.9108925)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_106" unique_id=1017571097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19827,6 +19927,7 @@ omni_range = 9.25
 [node name="StreetLamp_107" type="Node3D" parent="Village/StreetLamps" unique_id=228057350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.878025, 0, 18.886547)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_107" unique_id=1204443762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19855,6 +19956,7 @@ omni_range = 9.25
 [node name="StreetLamp_108" type="Node3D" parent="Village/StreetLamps" unique_id=1418919871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.377392, 0, 20.155643)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_108" unique_id=1992735724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19883,6 +19985,7 @@ omni_range = 9.25
 [node name="StreetLamp_93" type="Node3D" parent="Village/StreetLamps" unique_id=260447096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.135899, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_93" unique_id=1360949759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19911,6 +20014,7 @@ omni_range = 9.25
 [node name="StreetLamp_114" type="Node3D" parent="Village/StreetLamps" unique_id=631067283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.409866, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_114" unique_id=1654436939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19939,6 +20043,7 @@ omni_range = 9.25
 [node name="StreetLamp_119" type="Node3D" parent="Village/StreetLamps" unique_id=1047206659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.409866, 0, 93.14014)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_119" unique_id=1882365846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19967,6 +20072,7 @@ omni_range = 9.25
 [node name="StreetLamp_115" type="Node3D" parent="Village/StreetLamps" unique_id=1459830970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.230652, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_115" unique_id=1275622875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -19995,6 +20101,7 @@ omni_range = 9.25
 [node name="StreetLamp_116" type="Node3D" parent="Village/StreetLamps" unique_id=406311108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.71086, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_116" unique_id=568246849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20023,6 +20130,7 @@ omni_range = 9.25
 [node name="StreetLamp_118" type="Node3D" parent="Village/StreetLamps" unique_id=1919387490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.71086, 0, 93.419174)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_118" unique_id=488158374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20051,6 +20159,7 @@ omni_range = 9.25
 [node name="StreetLamp_117" type="Node3D" parent="Village/StreetLamps" unique_id=1168283529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.11466, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_117" unique_id=1822135184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20079,6 +20188,7 @@ omni_range = 9.25
 [node name="StreetLamp_136" type="Node3D" parent="Village/StreetLamps" unique_id=892299855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.11466, 0, 123.75003)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_136" unique_id=925769269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20107,6 +20217,7 @@ omni_range = 9.25
 [node name="StreetLamp_138" type="Node3D" parent="Village/StreetLamps" unique_id=1471967966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.68406, 0, 123.75003)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_138" unique_id=1651912877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20135,6 +20246,7 @@ omni_range = 9.25
 [node name="StreetLamp_140" type="Node3D" parent="Village/StreetLamps" unique_id=697535614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.558876, 0, 139.5986)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_140" unique_id=1544123631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20163,6 +20275,7 @@ omni_range = 9.25
 [node name="StreetLamp_141" type="Node3D" parent="Village/StreetLamps" unique_id=760900960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.558876, 0, 157.83649)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_141" unique_id=1312242485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20191,6 +20304,7 @@ omni_range = 9.25
 [node name="StreetLamp_143" type="Node3D" parent="Village/StreetLamps" unique_id=1537907201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.558876, 0, 181.15591)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_143" unique_id=602217511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20219,6 +20333,7 @@ omni_range = 9.25
 [node name="StreetLamp_145" type="Node3D" parent="Village/StreetLamps" unique_id=1121346181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.558876, 0, 168.67404)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_145" unique_id=559725547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20247,6 +20362,7 @@ omni_range = 9.25
 [node name="StreetLamp_149" type="Node3D" parent="Village/StreetLamps" unique_id=960566187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.037025, 0, 181.08829)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_149" unique_id=1831126176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20275,6 +20391,7 @@ omni_range = 9.25
 [node name="StreetLamp_150" type="Node3D" parent="Village/StreetLamps" unique_id=231294877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29197, 0, 181.08829)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_150" unique_id=1695604821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20303,6 +20420,7 @@ omni_range = 9.25
 [node name="StreetLamp_151" type="Node3D" parent="Village/StreetLamps" unique_id=1507928108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29197, 0, 163.72989)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_151" unique_id=1698504112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20331,6 +20449,7 @@ omni_range = 9.25
 [node name="StreetLamp_152" type="Node3D" parent="Village/StreetLamps" unique_id=1697966645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29197, 0, 163.72989)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_152" unique_id=2071998246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20359,6 +20478,7 @@ omni_range = 9.25
 [node name="StreetLamp_153" type="Node3D" parent="Village/StreetLamps" unique_id=261256887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29197, 0, 147.9213)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_153" unique_id=1789494641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20387,6 +20507,7 @@ omni_range = 9.25
 [node name="StreetLamp_154" type="Node3D" parent="Village/StreetLamps" unique_id=38702453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29197, 0, 132.29959)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_154" unique_id=905734100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20415,6 +20536,7 @@ omni_range = 9.25
 [node name="StreetLamp_155" type="Node3D" parent="Village/StreetLamps" unique_id=298753579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29197, 0, 109.617584)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_155" unique_id=1821097349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20443,6 +20565,7 @@ omni_range = 9.25
 [node name="StreetLamp_156" type="Node3D" parent="Village/StreetLamps" unique_id=254857666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.422615, 0, 109.617584)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_156" unique_id=1930657971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20471,6 +20594,7 @@ omni_range = 9.25
 [node name="StreetLamp_157" type="Node3D" parent="Village/StreetLamps" unique_id=43085263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.422615, 0, 131.11392)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_157" unique_id=2049775895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20499,6 +20623,7 @@ omni_range = 9.25
 [node name="StreetLamp_158" type="Node3D" parent="Village/StreetLamps" unique_id=1026970890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.422615, 0, 150.38553)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_158" unique_id=17510049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20527,6 +20652,7 @@ omni_range = 9.25
 [node name="StreetLamp_159" type="Node3D" parent="Village/StreetLamps" unique_id=976559861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.422615, 0, 166.73734)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_159" unique_id=2035570805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20555,6 +20681,7 @@ omni_range = 9.25
 [node name="StreetLamp_160" type="Node3D" parent="Village/StreetLamps" unique_id=555131230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.422615, 0, 166.73734)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_160" unique_id=66605338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20583,6 +20710,7 @@ omni_range = 9.25
 [node name="StreetLamp_120" type="Node3D" parent="Village/StreetLamps" unique_id=1809440238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.37042, 0, 93.08003)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_120" unique_id=28702020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20611,6 +20739,7 @@ omni_range = 9.25
 [node name="StreetLamp_121" type="Node3D" parent="Village/StreetLamps" unique_id=1315027911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.79144, 0, 73.83322)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_121" unique_id=2112900815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20639,6 +20768,7 @@ omni_range = 9.25
 [node name="StreetLamp_122" type="Node3D" parent="Village/StreetLamps" unique_id=1443528328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.79144, 0, 66.561554)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_122" unique_id=1092782151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20667,6 +20797,7 @@ omni_range = 9.25
 [node name="StreetLamp_123" type="Node3D" parent="Village/StreetLamps" unique_id=532230170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.79144, 0, 56.173443)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_123" unique_id=648805235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20695,6 +20826,7 @@ omni_range = 9.25
 [node name="StreetLamp_124" type="Node3D" parent="Village/StreetLamps" unique_id=310619497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, 46.48894)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_124" unique_id=1085330493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20723,6 +20855,7 @@ omni_range = 9.25
 [node name="StreetLamp_125" type="Node3D" parent="Village/StreetLamps" unique_id=18703990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, 35.371616)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_125" unique_id=1811240518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20751,6 +20884,7 @@ omni_range = 9.25
 [node name="StreetLamp_161" type="Node3D" parent="Village/StreetLamps" unique_id=1429771992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, 32.195164)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_161" unique_id=1185791561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20779,6 +20913,7 @@ omni_range = 9.25
 [node name="StreetLamp_162" type="Node3D" parent="Village/StreetLamps" unique_id=1576605991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, 41.16138)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_162" unique_id=386185176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20807,6 +20942,7 @@ omni_range = 9.25
 [node name="StreetLamp_163" type="Node3D" parent="Village/StreetLamps" unique_id=1794411564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, 23.606236)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_163" unique_id=530729269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20835,6 +20971,7 @@ omni_range = 9.25
 [node name="StreetLamp_164" type="Node3D" parent="Village/StreetLamps" unique_id=106739587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, 14.6062355)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_164" unique_id=1169214154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20863,6 +21000,7 @@ omni_range = 9.25
 [node name="StreetLamp_165" type="Node3D" parent="Village/StreetLamps" unique_id=1653930853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, 6.112522)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_165" unique_id=2131455951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20891,6 +21029,7 @@ omni_range = 9.25
 [node name="StreetLamp_166" type="Node3D" parent="Village/StreetLamps" unique_id=230893883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, -1.8176231)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_166" unique_id=45524973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20919,6 +21058,7 @@ omni_range = 9.25
 [node name="StreetLamp_167" type="Node3D" parent="Village/StreetLamps" unique_id=315121833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.06999, 0, -22.831417)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_167" unique_id=275380221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20947,6 +21087,7 @@ omni_range = 9.25
 [node name="StreetLamp_168" type="Node3D" parent="Village/StreetLamps" unique_id=531060312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.596725, 0, -22.831417)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_168" unique_id=1399117681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -20975,6 +21116,7 @@ omni_range = 9.25
 [node name="StreetLamp_169" type="Node3D" parent="Village/StreetLamps" unique_id=1230368025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.57762, 0, -22.831417)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_169" unique_id=572961618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21003,6 +21145,7 @@ omni_range = 9.25
 [node name="StreetLamp_170" type="Node3D" parent="Village/StreetLamps" unique_id=2082036391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, -22.831417)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_170" unique_id=671700045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21031,6 +21174,7 @@ omni_range = 9.25
 [node name="StreetLamp_171" type="Node3D" parent="Village/StreetLamps" unique_id=37932010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, -8.350307)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_171" unique_id=699247470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21059,6 +21203,7 @@ omni_range = 9.25
 [node name="StreetLamp_172" type="Node3D" parent="Village/StreetLamps" unique_id=1279937450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, -2.0635948)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_172" unique_id=2048938715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21087,6 +21232,7 @@ omni_range = 9.25
 [node name="StreetLamp_173" type="Node3D" parent="Village/StreetLamps" unique_id=1736644641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, 6.166111)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_173" unique_id=749031576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21115,6 +21261,7 @@ omni_range = 9.25
 [node name="StreetLamp_174" type="Node3D" parent="Village/StreetLamps" unique_id=1508779348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, 14.790867)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_174" unique_id=1640462833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21143,6 +21290,7 @@ omni_range = 9.25
 [node name="StreetLamp_175" type="Node3D" parent="Village/StreetLamps" unique_id=1131037736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, 14.790867)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_175" unique_id=123727355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21171,6 +21319,7 @@ omni_range = 9.25
 [node name="StreetLamp_176" type="Node3D" parent="Village/StreetLamps" unique_id=701180352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, 22.274265)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_176" unique_id=811864130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21199,6 +21348,7 @@ omni_range = 9.25
 [node name="StreetLamp_177" type="Node3D" parent="Village/StreetLamps" unique_id=1786732531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.81065, 0, 41.06003)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_177" unique_id=622312599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21227,6 +21377,7 @@ omni_range = 9.25
 [node name="StreetLamp_178" type="Node3D" parent="Village/StreetLamps" unique_id=2072961240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.38718, 0, 44.337864)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_178" unique_id=1353387077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21255,6 +21406,7 @@ omni_range = 9.25
 [node name="StreetLamp_179" type="Node3D" parent="Village/StreetLamps" unique_id=911814480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.83118, 0, 38.077854)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_179" unique_id=893222747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21283,6 +21435,7 @@ omni_range = 9.25
 [node name="StreetLamp_180" type="Node3D" parent="Village/StreetLamps" unique_id=1260468499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188.2189, 0, 24.756077)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_180" unique_id=2098347383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21311,6 +21464,7 @@ omni_range = 9.25
 [node name="StreetLamp_181" type="Node3D" parent="Village/StreetLamps" unique_id=1549340167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, 7.0927467)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_181" unique_id=965165422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21339,6 +21493,7 @@ omni_range = 9.25
 [node name="StreetLamp_182" type="Node3D" parent="Village/StreetLamps" unique_id=553788281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -11.573635)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_182" unique_id=1290586109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21367,6 +21522,7 @@ omni_range = 9.25
 [node name="StreetLamp_183" type="Node3D" parent="Village/StreetLamps" unique_id=522248166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -32.405056)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_183" unique_id=346298706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21395,6 +21551,7 @@ omni_range = 9.25
 [node name="StreetLamp_184" type="Node3D" parent="Village/StreetLamps" unique_id=697013487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -60.60635)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_184" unique_id=1155274593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21423,6 +21580,7 @@ omni_range = 9.25
 [node name="StreetLamp_185" type="Node3D" parent="Village/StreetLamps" unique_id=1957840133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -60.60635)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_185" unique_id=1744277826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21451,6 +21609,7 @@ omni_range = 9.25
 [node name="StreetLamp_186" type="Node3D" parent="Village/StreetLamps" unique_id=761515263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -84.959625)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_186" unique_id=2024441407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21479,6 +21638,7 @@ omni_range = 9.25
 [node name="StreetLamp_187" type="Node3D" parent="Village/StreetLamps" unique_id=265216355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -97.017365)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_187" unique_id=1113907707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21507,6 +21667,7 @@ omni_range = 9.25
 [node name="StreetLamp_188" type="Node3D" parent="Village/StreetLamps" unique_id=1395026688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.08359, 0, -97.017365)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_188" unique_id=827844437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21535,6 +21696,7 @@ omni_range = 9.25
 [node name="StreetLamp_126" type="Node3D" parent="Village/StreetLamps" unique_id=1457800929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, 23.578197)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_126" unique_id=1808556056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21563,6 +21725,7 @@ omni_range = 9.25
 [node name="StreetLamp_127" type="Node3D" parent="Village/StreetLamps" unique_id=1392472428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, 14.722874)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_127" unique_id=1670658059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21591,6 +21754,7 @@ omni_range = 9.25
 [node name="StreetLamp_128" type="Node3D" parent="Village/StreetLamps" unique_id=1570736937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, 0.8038292)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_128" unique_id=114094371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21619,6 +21783,7 @@ omni_range = 9.25
 [node name="StreetLamp_129" type="Node3D" parent="Village/StreetLamps" unique_id=850626875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -38.60626)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_129" unique_id=997993641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21647,6 +21812,7 @@ omni_range = 9.25
 [node name="StreetLamp_131" type="Node3D" parent="Village/StreetLamps" unique_id=1474611389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -63.242565)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_131" unique_id=1929074810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21675,6 +21841,7 @@ omni_range = 9.25
 [node name="StreetLamp_132" type="Node3D" parent="Village/StreetLamps" unique_id=2046645053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -73.43504)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_132" unique_id=313035912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21703,6 +21870,7 @@ omni_range = 9.25
 [node name="StreetLamp_133" type="Node3D" parent="Village/StreetLamps" unique_id=1862601627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -93.51918)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_133" unique_id=1075853875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21731,6 +21899,7 @@ omni_range = 9.25
 [node name="StreetLamp_134" type="Node3D" parent="Village/StreetLamps" unique_id=1303135242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -97.752914)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_134" unique_id=618728808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21759,6 +21928,7 @@ omni_range = 9.25
 [node name="StreetLamp_135" type="Node3D" parent="Village/StreetLamps" unique_id=1539380434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_135" unique_id=1011322022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21787,6 +21957,7 @@ omni_range = 9.25
 [node name="StreetLamp_137" type="Node3D" parent="Village/StreetLamps" unique_id=1320725585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.063522, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_137" unique_id=901936744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21815,6 +21986,7 @@ omni_range = 9.25
 [node name="StreetLamp_139" type="Node3D" parent="Village/StreetLamps" unique_id=2067660706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.172287, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_139" unique_id=462296756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21843,6 +22015,7 @@ omni_range = 9.25
 [node name="StreetLamp_142" type="Node3D" parent="Village/StreetLamps" unique_id=1714326099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.842575, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_142" unique_id=1282410192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21871,6 +22044,7 @@ omni_range = 9.25
 [node name="StreetLamp_144" type="Node3D" parent="Village/StreetLamps" unique_id=472704945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.714066, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_144" unique_id=1950851996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21899,6 +22073,7 @@ omni_range = 9.25
 [node name="StreetLamp_146" type="Node3D" parent="Village/StreetLamps" unique_id=2022584003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.752151, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_146" unique_id=2065623403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21927,6 +22102,7 @@ omni_range = 9.25
 [node name="StreetLamp_147" type="Node3D" parent="Village/StreetLamps" unique_id=1851176532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.96675, 0, -123.740295)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_147" unique_id=1666313795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21955,6 +22131,7 @@ omni_range = 9.25
 [node name="StreetLamp_148" type="Node3D" parent="Village/StreetLamps" unique_id=71567566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.655777, 0, -131.4833)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_148" unique_id=1325844197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -21983,6 +22160,7 @@ omni_range = 9.25
 [node name="StreetLamp_130" type="Node3D" parent="Village/StreetLamps" unique_id=1199196771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.72502, 0, -21.658909)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_130" unique_id=2107858700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22011,6 +22189,7 @@ omni_range = 9.25
 [node name="StreetLamp_94" type="Node3D" parent="Village/StreetLamps" unique_id=1835351677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.460888, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_94" unique_id=911033714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22039,6 +22218,7 @@ omni_range = 9.25
 [node name="StreetLamp_95" type="Node3D" parent="Village/StreetLamps" unique_id=978817213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.620373, 0, 99.335205)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_95" unique_id=1929096364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22067,6 +22247,7 @@ omni_range = 9.25
 [node name="StreetLamp_76" type="Node3D" parent="Village/StreetLamps" unique_id=816572898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.653404, 0, 79.379105)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_76" unique_id=698874028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22095,6 +22276,7 @@ omni_range = 9.25
 [node name="StreetLamp_31" type="Node3D" parent="Village/StreetLamps" unique_id=1653649298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.65937, 0, 64.07237)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_31" unique_id=889584467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22123,6 +22305,7 @@ omni_range = 9.25
 [node name="StreetLamp_19" type="Node3D" parent="Village/StreetLamps" unique_id=994081502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.49082, 0, 117.78346)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_19" unique_id=228202756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22151,6 +22334,7 @@ omni_range = 9.25
 [node name="StreetLamp_20" type="Node3D" parent="Village/StreetLamps" unique_id=802085008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.49082, 0, 123.3705)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_20" unique_id=1233695886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22179,6 +22363,7 @@ omni_range = 9.25
 [node name="StreetLamp_13" type="Node3D" parent="Village/StreetLamps" unique_id=173225709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.5886, 0, 129.75977)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_13" unique_id=342922493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -22207,6 +22392,7 @@ omni_range = 9.25
 [node name="StreetLamp_14" type="Node3D" parent="Village/StreetLamps" unique_id=574586021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.15739, 0, 129.75977)
 script = ExtResource("HealingLamp")
+metadata/_edit_group_ = true
 
 [node name="TriggerArea" type="Area3D" parent="Village/StreetLamps/StreetLamp_14" unique_id=309153387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

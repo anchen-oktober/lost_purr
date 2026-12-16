@@ -270,6 +270,7 @@ surface_material_override/0 = SubResource("Mat_construction")
 script = ExtResource("HealingLamp")
 light_path = NodePath("Lamp_01_Glow")
 head_path = NodePath("Lamp_01_Head")
+metadata/_edit_group_ = true
 
 [node name="Lamp_01_Pole" type="MeshInstance3D" parent="CityLayout/StreetLamps/Lamp_01"]
 transform = Transform3D(0.16, 0, 0, 0, 3.2, 0, 0, 0, 0.16, -7, 1.6, -23)
@@ -300,6 +301,7 @@ shape = SubResource("SphereShape_healing_lamp")
 script = ExtResource("HealingLamp")
 light_path = NodePath("Lamp_02_Glow")
 head_path = NodePath("Lamp_02_Head")
+metadata/_edit_group_ = true
 
 [node name="Lamp_02_Pole" type="MeshInstance3D" parent="CityLayout/StreetLamps/Lamp_02"]
 transform = Transform3D(0.16, 0, 0, 0, 3.2, 0, 0, 0, 0.16, 8, 1.6, 14)

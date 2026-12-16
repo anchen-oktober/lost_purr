@@ -486,6 +486,7 @@ mesh = SubResource("BoxMesh_feuad")
 script = ExtResource("HealingLamp")
 light_path = NodePath("PlaygroundLamp_01_Glow")
 head_path = NodePath("PlaygroundLamp_01_Head")
+metadata/_edit_group_ = true
 
 [node name="PlaygroundLamp_01_Pole" type="MeshInstance3D" parent="Playground/PlaygroundLamp_01" unique_id=733402520]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -62, 1.35, 66)
@@ -514,6 +515,7 @@ shape = SubResource("SphereShape3D_d3pem")
 script = ExtResource("HealingLamp")
 light_path = NodePath("PlaygroundLamp_02_Glow")
 head_path = NodePath("PlaygroundLamp_02_Head")
+metadata/_edit_group_ = true
 
 [node name="PlaygroundLamp_02_Pole" type="MeshInstance3D" parent="Playground/PlaygroundLamp_02" unique_id=221850705]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -101, 1.35, 68)
@@ -544,6 +546,7 @@ shape = SubResource("SphereShape3D_kaqmq")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CentralLamp_01_Glow")
 head_path = NodePath("CentralLamp_01_Head")
+metadata/_edit_group_ = true
 
 [node name="CentralLamp_01_Pole" type="MeshInstance3D" parent="CentralSquare/CentralLamp_01" unique_id=372594327]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 31, 1.35, 0)
@@ -572,6 +575,7 @@ shape = SubResource("SphereShape3D_15ykr")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CentralLamp_02_Glow")
 head_path = NodePath("CentralLamp_02_Head")
+metadata/_edit_group_ = true
 
 [node name="CentralLamp_02_Pole" type="MeshInstance3D" parent="CentralSquare/CentralLamp_02" unique_id=1937892041]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 15.5, 1.35, 20.784609)
@@ -600,6 +604,7 @@ shape = SubResource("SphereShape3D_drvil")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CentralLamp_03_Glow")
 head_path = NodePath("CentralLamp_03_Head")
+metadata/_edit_group_ = true
 
 [node name="CentralLamp_03_Pole" type="MeshInstance3D" parent="CentralSquare/CentralLamp_03" unique_id=1603380087]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -15.5, 1.35, 20.784609)
@@ -628,6 +633,7 @@ shape = SubResource("SphereShape3D_cvqfq")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CentralLamp_04_Glow")
 head_path = NodePath("CentralLamp_04_Head")
+metadata/_edit_group_ = true
 
 [node name="CentralLamp_04_Pole" type="MeshInstance3D" parent="CentralSquare/CentralLamp_04" unique_id=287465767]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -31, 1.35, 2.9390552e-15)
@@ -656,6 +662,7 @@ shape = SubResource("SphereShape3D_xewtb")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CentralLamp_05_Glow")
 head_path = NodePath("CentralLamp_05_Head")
+metadata/_edit_group_ = true
 
 [node name="CentralLamp_05_Pole" type="MeshInstance3D" parent="CentralSquare/CentralLamp_05" unique_id=708626470]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -15.5, 1.35, -20.784609)
@@ -684,6 +691,7 @@ shape = SubResource("SphereShape3D_bytuc")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CentralLamp_06_Glow")
 head_path = NodePath("CentralLamp_06_Head")
+metadata/_edit_group_ = true
 
 [node name="CentralLamp_06_Pole" type="MeshInstance3D" parent="CentralSquare/CentralLamp_06" unique_id=242269869]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 15.5, 1.35, -20.784609)
@@ -776,6 +784,7 @@ mesh = SubResource("BoxMesh_feuad")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CrowOakLamp_01_Glow")
 head_path = NodePath("CrowOakLamp_01_Head")
+metadata/_edit_group_ = true
 
 [node name="CrowOakLamp_01_Pole" type="MeshInstance3D" parent="CrowOak/CrowOakLamp_01" unique_id=1254059899]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 45, 1.35, 52)
@@ -804,6 +813,7 @@ shape = SubResource("SphereShape3D_7n1c2")
 script = ExtResource("HealingLamp")
 light_path = NodePath("CrowOakLamp_02_Glow")
 head_path = NodePath("CrowOakLamp_02_Head")
+metadata/_edit_group_ = true
 
 [node name="CrowOakLamp_02_Pole" type="MeshInstance3D" parent="CrowOak/CrowOakLamp_02" unique_id=852827788]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 78, 1.35, 32)
@@ -854,6 +864,7 @@ mesh = SubResource("BoxMesh_feuad")
 script = ExtResource("HealingLamp")
 light_path = NodePath("ExitLamp_01_Glow")
 head_path = NodePath("ExitLamp_01_Head")
+metadata/_edit_group_ = true
 
 [node name="ExitLamp_01_Pole" type="MeshInstance3D" parent="CityExit/ExitLamp_01" unique_id=518965514]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 110, 1.35, 89)
@@ -882,6 +893,7 @@ shape = SubResource("SphereShape3D_do5jh")
 script = ExtResource("HealingLamp")
 light_path = NodePath("ExitLamp_02_Glow")
 head_path = NodePath("ExitLamp_02_Head")
+metadata/_edit_group_ = true
 
 [node name="ExitLamp_02_Pole" type="MeshInstance3D" parent="CityExit/ExitLamp_02" unique_id=997345735]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, 127, 1.35, 104)
@@ -1314,6 +1326,7 @@ mesh = SubResource("BoxMesh_feuad")
 script = ExtResource("HealingLamp")
 light_path = NodePath("EntranceLamp_01_Glow")
 head_path = NodePath("EntranceLamp_01_Head")
+metadata/_edit_group_ = true
 
 [node name="EntranceLamp_01_Pole" type="MeshInstance3D" parent="ParkEntrance/EntranceLamp_01" unique_id=1356992409]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -121, 1.35, 86)
@@ -1342,6 +1355,7 @@ shape = SubResource("SphereShape3D_rwn8w")
 script = ExtResource("HealingLamp")
 light_path = NodePath("EntranceLamp_02_Glow")
 head_path = NodePath("EntranceLamp_02_Head")
+metadata/_edit_group_ = true
 
 [node name="EntranceLamp_02_Pole" type="MeshInstance3D" parent="ParkEntrance/EntranceLamp_02" unique_id=1923955142]
 transform = Transform3D(0.18, 0, 0, 0, 2.7, 0, 0, 0, 0.18, -100, 1.35, 74)
