@@ -25,7 +25,7 @@ const CATEGORY_NAMES: Dictionary = {
 const CHAPTER1_QUEST_DEFINITIONS: Dictionary = {
 	"Cutscene_Intro": {"title": "Пробуждение", "objective": "Вспомнить, что случилось с хозяином."},
 	"Quest_01_GoToCarTracks": {"title": "Найти следы шин", "objective": "Добраться до следов машины."},
-	"Tutorial_01_Run": {"title": "Бег", "objective": "Удерживать Shift, чтобы бежать."},
+	"Tutorial_01_Run": {"title": "Бег", "objective": "Для бега удерживай Shift. В Syberia дважды щёлкни ЛКМ."},
 	"Quest_02_InspectTracksWithCatVision": {"title": "Изучить следы", "objective": "Удерживая Q, нажать E у следов шин."},
 	"Tutorial_02_CatVision": {"title": "Кошачье зрение", "objective": "Удерживать Q, чтобы увидеть скрытые ауры."},
 	"Quest_03_FollowOwnerAura": {"title": "След хозяина", "objective": "Идти по знакомой ауре."},

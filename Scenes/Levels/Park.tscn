@@ -255,6 +255,9 @@ emission_energy_multiplier = 1.7
 [sub_resource type="BoxShape3D" id="BoxShape3D_park_trigger"]
 size = Vector3(7, 3, 7)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_arch_occluder"]
+size = Vector3(1.4, 1.1, 17.88854)
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_park_interact"]
 radius = 3.2
 
@@ -1287,6 +1290,15 @@ mesh = SubResource("BoxMesh_feuad")
 transform = Transform3D(0.626099, 0, 16.000002, 0, 1.1, 0, -1.2521981, 0, 7.9999995, -122, 5, 100)
 material_override = SubResource("StandardMaterial3D_jdd6x")
 mesh = SubResource("BoxMesh_feuad")
+
+[node name="ArchOccluder" type="StaticBody3D" parent="ParkEntrance"]
+transform = Transform3D(0.4472136, 0, 0.8944272, 0, 1, 0, -0.8944272, 0, 0.4472136, -122, 5, 100)
+collision_layer = 2
+collision_mask = 0
+metadata/occlusion_visual_root_path = NodePath("../../ParkEntrance/Arch_TopBeam")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParkEntrance/ArchOccluder"]
+shape = SubResource("BoxShape3D_arch_occluder")
 
 [node name="InfoBoard_Post" type="MeshInstance3D" parent="ParkEntrance" unique_id=830204952]
 transform = Transform3D(0.35, 0, 0, 0, 2.2, 0, 0, 0, 0.35, -109, 1.1, 89)

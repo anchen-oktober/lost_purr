@@ -42,8 +42,8 @@ enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/ter
 
 [internationalization]
 
-locale/fallback="ru"
 locale/translations=PackedStringArray("res://Translations/park.en.po", "res://Translations/game.ru.po")
+locale/fallback="ru"
 
 [physics]
 

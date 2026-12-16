@@ -31,7 +31,14 @@ func _ready() -> void:
 	add_child(blend_camera)
 	active_camera = _cameras()[0]
 	active_camera.make_current()
+	target.connect("navigation_mode_changed", _on_navigation_mode_changed)
 	_update_mode_label()
+
+func _on_navigation_mode_changed(_mode: int) -> void:
+	# A blend started before N still contains the previous mode's camera pose.
+	if transitioning:
+		transitioning = false
+		active_camera.make_current()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.physical_keycode == KEY_C:

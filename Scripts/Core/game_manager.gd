@@ -186,7 +186,7 @@ func return_to_main_menu() -> void:
 
 func register_current_scene_player() -> void:
 	# A transition already owns spawn restoration and level registration.
-	if pending_spawn_name != "":
+	if is_loading_level or pending_spawn_name != "":
 		return
 	var scene: Node = get_tree().current_scene
 	if scene != null:
@@ -272,6 +272,7 @@ func _store_player_state() -> void:
 		return
 
 	player_state["velocity"] = player.velocity
+	player_state["navigation_mode"] = player.get("navigation_mode")
 
 func _restore_player_at_spawn() -> void:
 	var player: CharacterBody3D = _find_player()
@@ -330,6 +331,11 @@ func _validate_gameplay_startup(level_id: String) -> void:
 				active_camera.call("_update_isometric_camera")
 		if player != null and not active_camera.is_position_in_frustum(player.global_position):
 			push_error("[STARTUP ERROR] Active Camera3D cannot see PlayerCat after loading %s." % level_id)
+
+	# Validate the spawn in the scene's original view before switching to eye level.
+	# The trial mode follows level transitions only within this play session.
+	if player != null and player_state.has("navigation_mode"):
+		player.call("set_navigation_mode", player_state["navigation_mode"])
 
 func _find_player() -> CharacterBody3D:
 	if get_tree().current_scene == null:

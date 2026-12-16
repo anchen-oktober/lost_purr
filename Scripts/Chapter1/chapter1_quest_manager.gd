@@ -203,22 +203,16 @@ func _process(delta: float) -> void:
 			show_hint("Зелёный свет — переходи к островку и дальше." if green else "Красный свет — подожди у края дороги.")
 
 func _physics_process(delta: float) -> void:
-	if is_quest_active("Quest_04_EscapeAnimalControl"):
-		_update_fence_jump()
-		if is_quest_active("Quest_04_EscapeAnimalControl"):
-			_update_chase(delta)
-
-func _input(event: InputEvent) -> void:
-	if event is not InputEventKey:
-		return
-	var key_event := event as InputEventKey
-	if not key_event.pressed or key_event.echo:
-		return
-	if is_quest_active("Quest_01_GoToCarTracks") and not _run_tutorial_completed and key_event.physical_keycode == KEY_SHIFT:
+	if (not _run_tutorial_completed and is_quest_active("Quest_01_GoToCarTracks")
+			and _player != null and _player.get("is_running") and not JournalManager.is_scene_input_blocked()):
 		_run_tutorial_completed = true
 		complete_quest("Tutorial_01_Run")
 		show_transient_hint("Бег помогает быстрее добираться до следа.", 2.5)
 		print("[Chapter1Quest] tutorial=run result=completed")
+	if is_quest_active("Quest_04_EscapeAnimalControl"):
+		_update_fence_jump()
+		if is_quest_active("Quest_04_EscapeAnimalControl"):
+			_update_chase(delta)
 
 func start_quest(quest_id: String) -> void:
 	if quest_id == "":
@@ -628,7 +622,7 @@ func _begin_car_tracks_quest() -> void:
 	_activate_stage("Quest_01_GoToCarTracks")
 	_activate_stage("Tutorial_01_Run")
 	show_hint("Найти следы шин")
-	show_transient_hint("Удерживай Shift, чтобы бежать", 4.0)
+	show_transient_hint("Для бега удерживай Shift. В Syberia дважды щёлкни ЛКМ.", 4.0)
 	_set_trigger_enabled("TR_CarTracks", true)
 
 func _begin_cat_vision_tutorial() -> void:

@@ -71,7 +71,16 @@ func _update_purr_label_position() -> void:
 	if purr_target == null:
 		return
 
-	purr_label.position = camera.unproject_position(purr_target.global_position + Vector3(0.0, 1.45, 0.0)) - Vector2(42.0, 18.0)
+	# In first person the point above the cat lies on the camera plane.
+	var screen_position := get_viewport().get_visible_rect().size * Vector2(0.5, 0.7)
+	if camera.global_position.distance_to(purr_target.global_position) > 1.0:
+		screen_position = _project_label(camera, purr_target.global_position + Vector3.UP * 1.45)
+	purr_label.position = screen_position - Vector2(42.0, 18.0)
+
+func _project_label(camera: Camera3D, point: Vector3) -> Vector2:
+	if camera.is_position_behind(point):
+		return get_viewport().get_visible_rect().size * 0.5
+	return camera.unproject_position(point)
 
 func show_prompt(text: String) -> void:
 	prompt_text = text
@@ -523,7 +532,7 @@ func _update_popup_position() -> void:
 	var popup_size: Vector2 = POPUP_SIZE
 	popup_panel.size = POPUP_SIZE
 
-	var screen_position: Vector2 = camera.unproject_position(popup_world_position + Vector3(0.0, 1.2, 0.0))
+	var screen_position := _project_label(camera, popup_world_position + Vector3.UP * 1.2)
 	var desired_position: Vector2 = screen_position - popup_size * 0.5
 	var margin: float = 24.0
 	desired_position.x = clampf(desired_position.x, margin, maxf(margin, viewport_size.x - popup_size.x - margin))
@@ -543,7 +552,7 @@ func _update_prompt_position() -> void:
 	if prompt_size.x <= 1.0 or prompt_size.y <= 1.0:
 		prompt_size = prompt_label.get_minimum_size()
 
-	var screen_position: Vector2 = camera.unproject_position(prompt_target.global_position + Vector3(0.0, 1.1, 0.0))
+	var screen_position := _project_label(camera, prompt_target.global_position + Vector3.UP * 1.1)
 	var desired_position: Vector2 = screen_position - Vector2(prompt_size.x * 0.5, prompt_size.y + 12.0)
 	var margin: float = 18.0
 	desired_position.x = clampf(desired_position.x, margin, maxf(margin, viewport_size.x - prompt_size.x - margin))
@@ -563,7 +572,7 @@ func _update_world_text_position() -> void:
 	if text_size.x <= 1.0 or text_size.y <= 1.0:
 		text_size = world_text_label.get_minimum_size()
 
-	var screen_position: Vector2 = camera.unproject_position(world_text_target.global_position + Vector3(0.0, 1.65, 0.0))
+	var screen_position := _project_label(camera, world_text_target.global_position + Vector3.UP * 1.65)
 	var desired_position: Vector2 = screen_position - Vector2(text_size.x * 0.5, text_size.y + 10.0)
 	var margin: float = 18.0
 	desired_position.x = clampf(desired_position.x, margin, maxf(margin, viewport_size.x - text_size.x - margin))

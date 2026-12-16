@@ -33,6 +33,7 @@ func _run() -> void:
 	quest.set("_intro_played", true)
 	player.set("controls_locked", false)
 	quest.call("_begin_car_tracks_quest")
+	_next_mode() # Sengoku: investigate the tracks with Q + E.
 	player.global_position = tracks.global_position + Vector3(0.0, 0.35, 0.0)
 	await physics_frame
 	await physics_frame
@@ -94,7 +95,7 @@ func _run() -> void:
 	if chase_zone == null or chase_end == null or neighbor_zone == null or other_cat_zone == null:
 		_fail("Later Chapter 1 triggers are missing")
 		return
-	if chase_zone.get("activation_type") != 0 or chase_end.get("activation_type") != 0 or neighbor_zone.get("activation_type") != 2 or other_cat_zone.get("activation_type") != 1:
+	if chase_zone.get("activation_type") != 0 or chase_end.get("activation_type") != 0 or neighbor_zone.get("activation_type") != 1 or other_cat_zone.get("activation_type") != 1:
 		_fail("Chapter 1 trigger activation methods changed")
 		return
 	await _enter_zone(player, chase_zone)
@@ -105,12 +106,42 @@ func _run() -> void:
 	if not quest.call("is_quest_active", "Quest_04_EscapeAnimalControl"):
 		_fail("Chase quest did not start")
 		return
-	await _enter_zone(player, chase_end)
+	# The chase ends only after the cat actually jumps across the fence.
+	_next_mode() # Syberia
+	var fence := scene.find_child("07_JumpTutorial", true, false) as Node3D
+	player.global_position = fence.global_position + Vector3(-1.25, 0.46, 0)
+	player.velocity = Vector3.ZERO
+	for i in 6:
+		await physics_frame
+	var click := InputEventMouseButton.new()
+	click.position = root.get_camera_3d().unproject_position(fence.global_position + Vector3.RIGHT * 2.3)
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.double_click = true
+	root.push_input(click, true)
+	click.pressed = false
+	root.push_input(click, true)
+	_send_key(KEY_SPACE, true)
+	_send_key(KEY_SPACE, false)
+	for i in 42:
+		await physics_frame
 	if not quest.call("is_quest_active", "Quest_045_PurrWithNeighbor"):
-		_fail("Neighbor quest did not start")
+		_fail("Jumping the fence did not start the neighbor quest")
 		return
+	_next_mode() # Call of the Sea
 	await _enter_zone(player, neighbor_zone)
+	_send_key(KEY_E, false)
+	_send_key(KEY_E, true)
+	await process_frame
+	if dialogue.get("active_dialogue_id") != "DIALOGUE_KindNeighbor_BeforePurr":
+		_fail("E did not start the neighbor dialogue")
+		return
+	dialogue.call("finish_dialogue")
+	if neighbor_zone.get("activation_type") != 2:
+		_fail("Neighbor did not switch to purr interaction")
+		return
 	_send_key(KEY_R, true)
+	_send_key(KEY_R, false)
 	await process_frame
 	if dialogue.get("active_dialogue_id") != "DIALOGUE_KindNeighbor_AfterPurr":
 		_fail("Purring did not trigger the neighbor event")
@@ -119,6 +150,7 @@ func _run() -> void:
 	if not quest.call("is_quest_active", "Quest_05_TalkToOtherCat"):
 		_fail("Other cat quest did not start")
 		return
+	_next_mode() # Current
 	await _enter_zone(player, other_cat_zone)
 	_send_key(KEY_E, false)
 	_send_key(KEY_E, true)
@@ -139,6 +171,7 @@ func _run() -> void:
 	if not quest.call("is_quest_active", "Quest_07_CrossRoadToPark"):
 		_fail("Road crossing quest did not start on zone entry")
 		return
+	await _enter_zone(player, scene.find_child("TR_RoadSafeIsland", true, false))
 	await _enter_zone(player, road_end)
 	if dialogue.get("active_dialogue_id") != "DIALOGUE_ChapterEnd":
 		_fail("Chapter end dialogue did not start on zone entry")
@@ -156,6 +189,11 @@ func _restore_journal() -> void:
 	if _journal != null and _saved_entries != null:
 		_journal.set("collected_entries", _saved_entries)
 		_journal.call("save_progress")
+
+func _next_mode() -> void:
+	_send_key(KEY_N, true)
+	_send_key(KEY_N, false)
+	Input.flush_buffered_events()
 
 func _send_key(keycode: Key, pressed: bool) -> void:
 	var event := InputEventKey.new()

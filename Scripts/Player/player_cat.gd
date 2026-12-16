@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+enum NavigationMode { CURRENT, SENGOKU, SYBERIA, CALL_OF_THE_SEA }
+const NAVIGATION_NAMES := ["Current", "Sengoku", "Syberia", "Call of the Sea"]
+
 const FearReturnPath = preload("res://Scripts/Player/fear_return_path.gd")
 
 const TraumaRadiusVisualScript: Script = preload("res://Scripts/Trauma/trauma_radius_visual.gd")
@@ -11,6 +14,7 @@ signal fear_changed(fear: float, calmness: float, state: String, is_critical: bo
 signal trauma_avoidance_changed(is_active: bool, blocked_zone_name: String, radius_visible: bool)
 signal movement_blocked(details: Dictionary)
 signal jump_started(position: Vector3)
+signal navigation_mode_changed(mode: NavigationMode)
 
 @export var speed: float = 5.0
 @export_range(1.0, 5.0, 0.1) var run_speed_multiplier: float = 1.7
@@ -45,6 +49,12 @@ var is_running: bool = false
 var mouse_down: bool = false
 var hold_time: float = 0.0
 var _keep_mouse_target_until_motion: bool = false
+var _held_cursor: Vector2
+var navigation_mode := NavigationMode.CURRENT
+var _navigation_label: Label
+var _navigation_hint: Label
+var _navigation_timer: Timer
+var _mouse_captured := false
 var purr_tween: Tween
 var fear: float = 0.0
 var is_critical_fear: bool = false
@@ -74,6 +84,7 @@ var fallback_trigger: Area3D = null
 
 func _ready() -> void:
 	add_to_group("player")
+	_create_navigation_hud()
 	is_running = Input.is_key_pressed(KEY_SHIFT)
 	if OS.has_feature("debug") and "--movement-debug" in OS.get_cmdline_user_args():
 		movement_debug_enabled = true
@@ -98,9 +109,85 @@ func _ready() -> void:
 	else:
 		print("AnimationPlayer не найден!")
 
+func _create_navigation_hud() -> void:
+	var hud := CanvasLayer.new()
+	hud.name = "NavigationHUD"
+	hud.layer = 8
+	add_child(hud)
+	# Match the camera shortcut in the upper left, below the main menu button.
+	_navigation_hint = Label.new()
+	_navigation_hint.name = "NavigationHint"
+	_navigation_hint.position = Vector2(24, 110)
+	_navigation_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_navigation_hint.add_theme_font_size_override("font_size", 18)
+	_navigation_hint.add_theme_color_override("font_color", Color.WHITE)
+	_navigation_hint.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	_navigation_hint.add_theme_constant_override("shadow_offset_x", 1)
+	_navigation_hint.add_theme_constant_override("shadow_offset_y", 1)
+	hud.add_child(_navigation_hint)
+	_update_navigation_hint()
+
+	_navigation_label = Label.new()
+	hud.add_child(_navigation_label)
+	_navigation_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_navigation_label.offset_top = 36
+	_navigation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_navigation_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_navigation_label.add_theme_font_size_override("font_size", 24)
+	_navigation_label.add_theme_constant_override("outline_size", 5)
+	_navigation_label.hide()
+	_navigation_timer = Timer.new()
+	_navigation_timer.one_shot = true
+	_navigation_timer.timeout.connect(_navigation_label.hide)
+	hud.add_child(_navigation_timer)
+
+func _update_navigation_hint() -> void:
+	_navigation_hint.text = "Навигация — %s  [N]" % NAVIGATION_NAMES[navigation_mode]
+
+func _uses_keyboard() -> bool:
+	return navigation_mode in [NavigationMode.SENGOKU, NavigationMode.CALL_OF_THE_SEA]
+
+func _capture_mouse(capture: bool) -> void:
+	if capture == _mouse_captured:
+		return
+	_mouse_captured = capture
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
+
+func _exit_tree() -> void:
+	_capture_mouse(false)
+
+func set_navigation_mode(mode: NavigationMode) -> void:
+	if navigation_mode == mode:
+		return
+	navigation_mode = mode
+	mouse_down = false
+	hold_time = 0.0
+	_keep_mouse_target_until_motion = false
+	moving = false
+	is_running = false
+	target_position = global_position
+	_stop_horizontal_movement()
+	_stop_walk_animation()
+	var first_person := mode == NavigationMode.CALL_OF_THE_SEA
+	if cat_model != null:
+		cat_model.visible = not first_person
+	var glow := get_node_or_null("CatBehindWallsGlow") as Sprite3D
+	if glow != null:
+		glow.set_physics_process(not first_person)
+		if first_person:
+			glow.hide()
+	_capture_mouse(_uses_keyboard() and not JournalManager.is_scene_input_blocked())
+	navigation_mode_changed.emit(mode)
+	_update_navigation_hint()
+	_navigation_label.text = NAVIGATION_NAMES[mode]
+	_navigation_label.show()
+	_navigation_timer.start(3.0)
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and not event.relative.is_zero_approx():
 		_keep_mouse_target_until_motion = false
+		if mouse_down:
+			_held_cursor = event.position
 	if OS.has_feature("debug") and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F8:
 		movement_debug_enabled = not movement_debug_enabled
 		get_tree().debug_collisions_hint = movement_debug_enabled
@@ -112,7 +199,7 @@ func _input(event: InputEvent) -> void:
 			_report_movement_blockage("logic", {"reason": "controls_locked", "phase": fear_recovery_phase})
 		return
 
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	if not _uses_keyboard() and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if JournalManager.is_scene_input_blocked():
 			_report_movement_blockage("logic", {"reason": "journal_input_blocked"})
 			mouse_down = false
@@ -124,28 +211,36 @@ func _input(event: InputEvent) -> void:
 			_keep_mouse_target_until_motion = false
 			mouse_down = true
 			hold_time = 0.0
-			update_target_from_mouse(event.position)
-			moving = true
-			cat_animation_player.play("cat_armature|walk")
-			cat_animation_player.speed_scale = 5
+			_held_cursor = event.position
+			if navigation_mode == NavigationMode.SYBERIA:
+				is_running = event.double_click
+			update_target_from_mouse(_held_cursor)
+			moving = mouse_down
+			if moving:
+				_play_walk_animation()
 		else:
 			mouse_down = false
 
 			if hold_time >= hold_threshold:
 				moving = false
-				cat_animation_player.stop()
+				_stop_walk_animation()
+				if navigation_mode == NavigationMode.SYBERIA:
+					is_running = false
 				_stop_horizontal_movement()
 				
 	if event is InputEventKey:
 		var key_event := event as InputEventKey
-		if key_event.physical_keycode == KEY_SHIFT or key_event.keycode == KEY_SHIFT:
+		if navigation_mode != NavigationMode.SYBERIA and (key_event.physical_keycode == KEY_SHIFT or key_event.keycode == KEY_SHIFT):
 			# Running is intentionally independent from Cat Vision, which uses Q.
 			is_running = key_event.pressed
 
 		if not key_event.pressed or key_event.echo:
 			return
 
-		if key_event.physical_keycode == KEY_SPACE and is_on_floor():
+		if key_event.physical_keycode == KEY_N and not JournalManager.is_scene_input_blocked():
+			set_navigation_mode(((navigation_mode + 1) % NavigationMode.size()) as NavigationMode)
+			get_viewport().set_input_as_handled()
+		elif key_event.physical_keycode == KEY_SPACE and is_on_floor():
 			velocity.y = jump_velocity
 			jump_started.emit(global_position)
 		elif key_event.physical_keycode == KEY_F6:
@@ -160,7 +255,10 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	# A missed key-up event (for example after an alt-tab) must never leave the
 	# cat running. Input state also keeps a held Shift working across level loads.
-	is_running = Input.is_key_pressed(KEY_SHIFT)
+	if navigation_mode != NavigationMode.SYBERIA:
+		is_running = Input.is_key_pressed(KEY_SHIFT)
+	var blocked := controls_locked or JournalManager.is_scene_input_blocked()
+	_capture_mouse(_uses_keyboard() and not blocked)
 	if positive_restore_block_time > 0.0:
 		positive_restore_block_time = maxf(positive_restore_block_time - delta, 0.0)
 	if purr_restore_cooldown_left > 0.0:
@@ -177,11 +275,12 @@ func _physics_process(delta: float) -> void:
 		_process_fear_recovery(delta)
 		return
 
-	if controls_locked or JournalManager.is_scene_input_blocked():
+	if blocked:
 		if moving or mouse_down:
 			_report_movement_blockage("logic", {"reason": "controls_locked" if controls_locked else "journal_input_blocked"})
 		mouse_down = false
 		moving = false
+		_stop_walk_animation()
 		_stop_horizontal_movement()
 
 	if controls_locked:
@@ -190,9 +289,13 @@ func _physics_process(delta: float) -> void:
 
 	_update_interaction_fallback()
 
-	if mouse_down:
+	if not blocked and _uses_keyboard():
+		_update_keyboard_target()
+	elif mouse_down:
 		hold_time += delta
-		update_target_from_mouse()
+		update_target_from_mouse(_held_cursor)
+		if navigation_mode == NavigationMode.SYBERIA and mouse_down:
+			moving = true
 
 	if moving:
 		var direction: Vector3 = target_position - global_position
@@ -215,7 +318,7 @@ func _physics_process(delta: float) -> void:
 				movement_speed_multiplier *= run_speed_multiplier
 			velocity.x = direction.x * speed * movement_speed_multiplier
 			velocity.z = direction.z * speed * movement_speed_multiplier
-			_update_movement_animation_speed()
+			_play_walk_animation()
 		else:
 			_stop_horizontal_movement()
 			moving = false
@@ -223,6 +326,25 @@ func _physics_process(delta: float) -> void:
 		_stop_horizontal_movement()
 
 	_move_with_trauma_boundary(delta)
+	if not moving and navigation_mode != NavigationMode.CURRENT:
+		_stop_walk_animation()
+		if navigation_mode == NavigationMode.SYBERIA and not mouse_down:
+			is_running = false
+
+func _update_keyboard_target() -> void:
+	# Read the visible camera every tick, including the intermediate poses of a C blend.
+	var camera := get_viewport().get_camera_3d()
+	var axes := Vector2(
+		int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A)),
+		int(Input.is_physical_key_pressed(KEY_W)) - int(Input.is_physical_key_pressed(KEY_S))
+	)
+	moving = camera != null and not axes.is_zero_approx()
+	target_position = global_position
+	if moving:
+		var forward := -camera.global_basis.z
+		forward.y = 0.0
+		forward = forward.normalized()
+		target_position += forward * axes.y + forward.cross(Vector3.UP) * axes.x
 
 func _move_with_trauma_boundary(delta: float) -> void:
 	var previous: Vector3 = global_position
@@ -359,7 +481,7 @@ func preserve_camera_movement_target() -> void:
 	_keep_mouse_target_until_motion = mouse_down
 
 func update_target_from_mouse(event_position: Vector2 = Vector2.INF) -> void:
-	if _keep_mouse_target_until_motion:
+	if _uses_keyboard() or _keep_mouse_target_until_motion:
 		return
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
@@ -369,9 +491,15 @@ func update_target_from_mouse(event_position: Vector2 = Vector2.INF) -> void:
 	var ray_origin: Vector3 = camera.project_ray_origin(mouse_pos)
 	var ray_direction: Vector3 = camera.project_ray_normal(mouse_pos)
 
-	var ground_y: float = 0.0
-	var distance: float = (ground_y - ray_origin.y) / ray_direction.y
-	target_position = ray_origin + ray_direction * distance
+	if navigation_mode == NavigationMode.SYBERIA:
+		# Village has uneven terrain. Ignore the cat and trigger areas when picking.
+		var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_direction * camera.far, collision_mask, [get_rid()])
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		target_position = hit.get("position", global_position)
+	else:
+		var ground_y: float = 0.0
+		var distance: float = (ground_y - ray_origin.y) / ray_direction.y
+		target_position = ray_origin + ray_direction * distance
 
 	if _is_position_blocked_by_trauma(target_position):
 		_report_movement_blockage("logic", {"reason": "trauma_target", "zone": blocked_zone_name, "center": last_fear_source_position, "radius": trauma_block_radius})
@@ -385,9 +513,16 @@ func _stop_horizontal_movement() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 
-func _update_movement_animation_speed() -> void:
-	if cat_animation_player != null and cat_animation_player.is_playing():
-		cat_animation_player.speed_scale = 5.0 * (run_speed_multiplier if is_running else 1.0)
+func _play_walk_animation() -> void:
+	if cat_animation_player == null:
+		return
+	if not cat_animation_player.is_playing():
+		cat_animation_player.play("cat_armature|walk")
+	cat_animation_player.speed_scale = 5.0 * (run_speed_multiplier if is_running else 1.0)
+
+func _stop_walk_animation() -> void:
+	if cat_animation_player != null and cat_animation_player.current_animation == "cat_armature|walk":
+		cat_animation_player.stop()
 
 func apply_fear_damage(amount: float, source_node: Node = null) -> void:
 	if is_critical_fear or amount <= 0.0:
