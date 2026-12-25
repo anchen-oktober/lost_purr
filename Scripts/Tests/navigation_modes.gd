@@ -2,7 +2,7 @@ extends SceneTree
 
 # godot --headless --fixed-fps 60 --script res://Scripts/Tests/navigation_modes.gd -- --village-regression
 const MODES := ["Current", "Sengoku", "Syberia", "Call of the Sea"]
-const VIEWS := {"Village": 2, "Park": 3, "City": 2, "Metro": 2, "OtherWorld": 2}
+const VIEWS := ["OldCamera", "DynamicCamera", "Camera3D"]
 var player: CharacterBody3D
 var failures := 0
 var context := ""
@@ -47,17 +47,25 @@ func _run() -> void:
 		printerr("Use -- --village-regression to isolate journal progress")
 		quit(2)
 		return
-	for level: String in VIEWS:
+	var game := root.get_node("GameManager")
+	for level_id: String in game.LEVELS:
+		var path: String = game.LEVELS[level_id]["path"]
+		var level := path.get_file().get_basename()
+		context = level
 		if level == "Park":
 			for i in 3:
 				_tap(KEY_N)
-			await root.get_node("GameManager").jump_to_level("park")
+			_tap(KEY_2)
+			_check(game.is_loading_level, "quick travel did not start")
+			while game.is_loading_level:
+				await process_frame
 		else:
-			if change_scene_to_file("res://Scenes/Levels/%s.tscn" % level) != OK:
+			if change_scene_to_file(path) != OK:
 				quit(2)
 				return
 			await scene_changed
 		await _ticks(24)
+		_check(game.current_level_id == level_id and current_scene.scene_file_path == path, "level registration")
 		# Stop streaming audio early so the dummy driver can drain before unload.
 		for audio in current_scene.find_children("*", "AudioStreamPlayer", true, false):
 			audio.stop()
@@ -77,6 +85,7 @@ func _run() -> void:
 			_tap(KEY_N)
 		if level == "Park":
 			_check(player.get("navigation_mode") == 3, "navigation lost on travel")
+			_check(root.get_camera_3d().name == &"DynamicCamera", "camera lost on travel")
 			_tap(KEY_E)
 			_tap(KEY_E)
 			_tap(KEY_N)
@@ -85,14 +94,24 @@ func _run() -> void:
 		var vision := current_scene.find_child("CatVisionManager", true, false)
 		var label: Label = player.get("_navigation_label")
 		var hint: Label = player.get_node("NavigationHUD/NavigationHint")
+		var camera_hint: Label = current_scene.get_node("CameraRig/CameraModeHUD/Label")
+		var hud := current_scene.get_node("CatStatusHUD")
+		_tap(KEY_F6)
+		_check(player.fear == 25.0 and hud.current_fear == 25.0 and hud.fear_debug_label.is_visible_in_tree(), "F6 and HUD")
+		_tap(KEY_F7)
+		_check(player.fear == 0.0 and hud.current_fear == 0.0, "F7 and HUD")
 		for mode in MODES.size():
-			for view in VIEWS[level]:
+			var seen := []
+			for view in VIEWS.size():
 				context = "%s %s view %d" % [level, MODES[mode], view]
 				print("TEST ", context)
 				_check(get_nodes_in_group("player").size() == 1, "duplicate cat")
 				_check(player.get("navigation_mode") == mode, "unexpected mode")
 				_check(hint.is_visible_in_tree() and hint.text == "Навигация — %s  [N]" % MODES[mode], "navigation hint")
 				var camera := root.get_camera_3d()
+				_check(camera.name in VIEWS and camera.name not in seen, "missing or duplicate view")
+				seen.append(camera.name)
+				_check(camera_hint.is_visible_in_tree() and camera_hint.text.contains("[C]"), "camera hint")
 				var first_person := mode == 3
 				_check(player.get_node("cat").visible != first_person, "cat visibility")
 				_check((camera.global_position.distance_to(player.global_position) < 0.8) == first_person, "viewpoint")
@@ -105,11 +124,10 @@ func _run() -> void:
 					await _keyboard()
 				else:
 					await _pointer(mode == 2)
-				var previous_mode: int = camera.get("camera_mode")
 				_tap(KEY_C)
 				await _ticks(28)
 				_check(player.get("navigation_mode") == mode, "C changed navigation")
-				_check(camera != root.get_camera_3d() or camera.get("camera_mode") != previous_mode, "C did not switch")
+				_check(camera != root.get_camera_3d(), "C did not switch")
 				player.global_position = spawn
 				await _ticks(8)
 			var selected := root.get_camera_3d()
@@ -125,12 +143,11 @@ func _run() -> void:
 		await create_timer(2.5).timeout
 		_check(not label.visible, "label timeout")
 		_check(hint.is_visible_in_tree() and hint.text.contains("Current"), "navigation hint disappeared")
-		if level in ["Village", "Park"]:
-			_tap(KEY_C)
+		_tap(KEY_C)
+		_tap(KEY_N)
+		_check(root.get_camera_3d() == current_scene.get_node("CameraRig").active_camera, "stale camera blend")
+		for i in 3:
 			_tap(KEY_N)
-			_check(root.get_camera_3d() == current_scene.get_node("CameraRig").active_camera, "stale camera blend")
-			for i in 3:
-				_tap(KEY_N)
 	unload_current_scene()
 	await _ticks(5)
 	print("NAVIGATION failures=", failures)
@@ -160,9 +177,10 @@ func _keyboard() -> void:
 	_check(not player.get("moving"), "key release")
 	_tap(KEY_J)
 	_key(KEY_W, true)
+	_tap(KEY_C)
 	_tap(KEY_N)
 	await _ticks(2)
-	_check(not player.get("moving"), "journal lock")
+	_check(not player.get("moving") and root.get_camera_3d() == camera, "journal lock")
 	_key(KEY_W, false)
 	_tap(KEY_J)
 	await _ticks(2)
@@ -199,7 +217,6 @@ func _pointer(syberia: bool) -> void:
 		right.button_index = MOUSE_BUTTON_RIGHT
 		right.pressed = true
 		root.push_input(right, true)
-		# Both C views on a single Camera3D share their manual offset.
 		var center: float = camera.get("_view_yaw")
 		motion.relative = Vector2(-1200.0 if angle_difference(center, initial_yaw) < 0 else 1200.0, 0.0)
 		root.push_input(motion, true)

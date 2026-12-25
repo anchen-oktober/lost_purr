@@ -30,42 +30,21 @@ var eye_base_position: Vector2
 
 func _ready() -> void:
 	eye_base_position = cat_eyes_indicator.position
-	# Direct scene launches assign current_scene after _ready.
-	call_deferred("_bind_fear_system")
 
-func _bind_fear_system() -> void:
-	var current_scene: Node = get_tree().current_scene
-	if current_scene != null:
-		cat_vision_manager = current_scene.find_child("CatVisionManager", true, false)
-		player_cat = current_scene.find_child("PlayerCat", true, false)
+func bind_fear_system(player: CharacterBody3D, vision: Node) -> void:
+	player_cat = player
+	cat_vision_manager = vision
+	cat_vision_manager.cat_state_changed.connect(_on_cat_state_changed)
+	player_cat.fear_changed.connect(_on_fear_changed)
+	player_cat.trauma_avoidance_changed.connect(_on_trauma_avoidance_changed)
 
-	if cat_vision_manager != null and cat_vision_manager.has_signal("cat_state_changed"):
-		cat_vision_manager.connect("cat_state_changed", _on_cat_state_changed)
-
-	if cat_vision_manager != null and cat_vision_manager.has_method("get_cat_state"):
-		_on_cat_state_changed(int(cat_vision_manager.call("get_cat_state")))
-	else:
-		_on_cat_state_changed(NORMAL_STATE)
-
-	if player_cat != null and player_cat.has_signal("fear_changed"):
-		player_cat.connect("fear_changed", _on_fear_changed)
-		if player_cat.has_signal("trauma_avoidance_changed"):
-			player_cat.connect("trauma_avoidance_changed", _on_trauma_avoidance_changed)
-		if player_cat.has_method("get_calmness") and player_cat.has_method("get_fear_state"):
-			_on_fear_changed(
-				float(player_cat.get("fear")),
-				float(player_cat.call("get_calmness")),
-				String(player_cat.call("get_fear_state")),
-				bool(player_cat.get("is_critical_fear"))
-			)
-		if player_cat.has_method("get_blocked_zone_name") and player_cat.has_method("is_blocked_zone_radius_visible"):
-			_on_trauma_avoidance_changed(
-				bool(player_cat.get("has_active_trauma_avoidance")),
-				String(player_cat.call("get_blocked_zone_name")),
-				bool(player_cat.call("is_blocked_zone_radius_visible"))
-			)
-	else:
-		_update_fear_debug_text()
+	_on_cat_state_changed(cat_vision_manager.get_cat_state())
+	_on_fear_changed(player_cat.fear, player_cat.get_calmness(), player_cat.get_fear_state(), player_cat.is_critical_fear)
+	_on_trauma_avoidance_changed(
+		player_cat.has_active_trauma_avoidance,
+		player_cat.get_blocked_zone_name(),
+		player_cat.is_blocked_zone_radius_visible()
+	)
 
 func _process(delta: float) -> void:
 	if _should_shake_eye():
@@ -151,7 +130,7 @@ func _update_fear_debug_text() -> void:
 		return
 
 	fear_debug_label.visible = debug_text_visible
-	var state_names := {"Calm": "Спокоен", "Uneasy": "Встревожен", "Scared": "Напуган", "Critical": "Критическое", "Hiding": "Прячется"}
+	var state_names := {"Calm": "Спокоен", "Uneasy": "Встревожен", "Scared": "Напуган", "Panic": "Паника", "Critical": "Критическое", "Hiding": "Прячется"}
 	fear_debug_label.text = "Страх: %d / 100\nСпокойствие: %d%%\nСостояние: %s\nИзбегание травмы: %s\nЗаблокированная зона: %s\nРадиус зоны виден: %s" % [
 		roundi(current_fear),
 		roundi(current_calmness),

@@ -5,7 +5,6 @@ extends Area3D
 @export var prompt_text: String = "[E] Travel"
 
 var player_inside: bool = false
-var is_transitioning: bool = false
 var prompt_layer: CanvasLayer
 var prompt_label: Label
 
@@ -15,7 +14,7 @@ func _ready() -> void:
 	_create_prompt()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not player_inside or is_transitioning:
+	if not player_inside or GameManager.is_loading_level or JournalManager.is_scene_input_blocked():
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -41,10 +40,10 @@ func _start_transition() -> void:
 	if target_level_id == "":
 		return
 
-	is_transitioning = true
 	_set_prompt_visible(false)
-	await GameManager.change_level(target_level_id, target_spawn_name)
-	is_transitioning = false
+	# GameManager owns the loading guard. The outgoing portal is freed during
+	# the switch and cannot resume an await on the destination scene.
+	GameManager.change_level(target_level_id, target_spawn_name)
 
 func _create_prompt() -> void:
 	prompt_layer = CanvasLayer.new()

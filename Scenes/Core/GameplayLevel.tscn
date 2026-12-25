@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/gameplay_level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerCat.tscn" id="2_player"]
+[ext_resource type="Script" path="res://Scripts/Camera/camera_switcher.gd" id="3_rig"]
+[ext_resource type="Script" path="res://Scripts/Camera/camera_3d.gd" id="4_camera"]
+[ext_resource type="Script" path="res://Scripts/CatVision/cat_vision_manager.gd" id="5_vision"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/JournalUI.tscn" id="6_journal"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/CatStatusHUD.tscn" id="7_hud"]
+
+[node name="GameplayLevel" type="Node3D"]
+script = ExtResource("1_level")
+
+[node name="PlayerCat" parent="." instance=ExtResource("2_player")]
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("target", "initial_camera")]
+script = ExtResource("3_rig")
+target = NodePath("../PlayerCat")
+initial_camera = NodePath("OldCamera")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" node_paths=PackedStringArray("target")]
+position = Vector3(13.406, 3, 15.35)
+fov = 58.0
+script = ExtResource("4_camera")
+target = NodePath("../../PlayerCat")
+
+[node name="OldCamera" type="Camera3D" parent="CameraRig" node_paths=PackedStringArray("target")]
+position = Vector3(13.40593, 21.964584, 18)
+fov = 58.0
+script = ExtResource("4_camera")
+target = NodePath("../../PlayerCat")
+
+[node name="DynamicCamera" type="Camera3D" parent="CameraRig" node_paths=PackedStringArray("target")]
+fov = 62.0
+near = 0.03
+far = 1000.0
+script = ExtResource("4_camera")
+target = NodePath("../../PlayerCat")
+dynamic_mode = true
+
+[node name="CameraModeHUD" type="CanvasLayer" parent="CameraRig"]
+layer = 8
+
+[node name="Label" type="Label" parent="CameraRig/CameraModeHUD"]
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 240.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="CatVisionManager" type="Node" parent="."]
+script = ExtResource("5_vision")
+
+[node name="JournalUI" parent="." instance=ExtResource("6_journal")]
+
+[node name="CatStatusHUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="SpawnPoints" type="Node3D" parent="."]

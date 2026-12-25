@@ -42,6 +42,7 @@ var _debug_refresh: float = 0.0
 var _body_shape := SphereShape3D.new()
 var _surface_initialized: bool = false
 var _terrain: Node3D
+var _terrain_lookup_done := false
 var _fear_debug_left: float = 0.0
 var _was_detecting: bool = false
 
@@ -53,6 +54,7 @@ func _ready() -> void:
 	hide()
 	_spawn_position = global_position
 	_random.randomize()
+	_debug_refresh = _random.randf_range(0.0, 0.1)
 	_pick_wander_target()
 	# Start from the placed transform; never teleport to the first route marker.
 	if not patrol_points.is_empty():
@@ -88,7 +90,11 @@ func _physics_process(delta: float) -> void:
 		print("[QuietEntity %s] CatDetected=%s FearBefore=%.3f FearAfter=%.3f FearRate=%.2f" % [get_path(), detecting, fear_before, fear_after, fear_rate])
 		_fear_debug_left = 1.0
 	_was_detecting = detecting
-	_update_debug()
+	# The preview mesh can refresh independently of patrol and detection.
+	_debug_refresh -= delta
+	if _debug_refresh <= 0.0:
+		_debug_refresh = 0.1
+		_update_debug()
 
 func _patrol(delta: float) -> void:
 	if movement_speed <= 0.0:
@@ -192,8 +198,9 @@ func _surface_at(point: Vector3) -> Dictionary:
 		return hit
 	# Terrain3D streams physics collision near the player. Its height data is
 	# available for distant patrols too, so off-screen watchers must use it.
-	if not is_instance_valid(_terrain) and get_tree().current_scene != null:
+	if not _terrain_lookup_done and get_tree().current_scene != null:
 		_terrain = get_tree().current_scene.find_child("Terrain3D", true, false) as Node3D
+		_terrain_lookup_done = true
 	if is_instance_valid(_terrain):
 		var data: Object = _terrain.get("data")
 		if data != null:

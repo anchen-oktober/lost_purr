@@ -25,6 +25,7 @@ enum CatState {
 @export var normal_ambient_energy: float = 1.05
 @export var vision_ambient_energy: float = 0.65
 @export var danger_ambient_energy: float = 0.72
+@export var normal_fog_color: Color = Color(0.42, 0.43, 0.43, 1.0)
 @export var normal_fog_density: float = 0.0
 @export var vision_fog_density: float = 0.018
 @export var danger_fog_density: float = 0.012
@@ -72,7 +73,8 @@ func _initialize_scene() -> void:
 
 	_set_revealed_objects_visible(false)
 	_apply_environment(0.0, 0.0)
-	set_location(_detect_current_location_id())
+	if current_location_id.is_empty():
+		set_location(_detect_current_location_id())
 	cat_state_changed.emit(current_state)
 
 func _input(event: InputEvent) -> void:
@@ -272,7 +274,7 @@ func _apply_environment(vision: float, danger: float) -> void:
 	var background_color: Color = normal_background_color.lerp(vision_background_color, vision)
 	var ambient_color: Color = normal_ambient_color.lerp(vision_ambient_color, vision)
 	var ambient_energy: float = lerpf(normal_ambient_energy, vision_ambient_energy, vision)
-	var fog_color: Color = Color(0.42, 0.43, 0.43, 1.0).lerp(Color(0.16, 0.36, 0.34, 1.0), vision)
+	var fog_color: Color = normal_fog_color.lerp(Color(0.16, 0.36, 0.34, 1.0), vision)
 	var fog_density: float = lerpf(normal_fog_density, vision_fog_density, vision)
 	var volumetric_density: float = lerpf(
 		normal_volumetric_fog_density,
@@ -286,7 +288,7 @@ func _apply_environment(vision: float, danger: float) -> void:
 	environment.background_color = background_color.lerp(danger_background_color, danger)
 	environment.ambient_light_color = ambient_color.lerp(danger_ambient_color, danger)
 	environment.ambient_light_energy = lerpf(ambient_energy, danger_ambient_energy, danger)
-	environment.fog_enabled = maxf(vision, danger) > 0.01
+	environment.fog_enabled = normal_fog_density > 0.0 or maxf(vision, danger) > 0.01
 	environment.fog_light_color = fog_color.lerp(Color(0.38, 0.13, 0.11, 1.0), danger)
 	environment.fog_density = lerpf(fog_density, danger_fog_density, danger)
 	environment.volumetric_fog_enabled = maxf(vision, danger) > 0.01

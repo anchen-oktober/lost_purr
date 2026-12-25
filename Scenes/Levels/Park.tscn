@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://cak72dxgl7m06"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Player/PlayerCat.tscn" id="1_vnmf1"]
-[ext_resource type="Script" uid="uid://ligvtd7i5o31" path="res://Scripts/Camera/camera_3d.gd" id="6_aj7p5"]
+[ext_resource type="PackedScene" path="res://Scenes/Core/GameplayLevel.tscn" id="BaseLevel"]
 [ext_resource type="AudioStream" uid="uid://blgh1cskovv0x" path="res://Art/Audio/Music/Contemplation.mp3" id="7_24vvy"]
 [ext_resource type="AudioStream" uid="uid://t12hewewpnfp" path="res://Art/Audio/Music/LostInABadPlace.ogg" id="8_a0c2j"]
-[ext_resource type="Script" uid="uid://d0bllj7m7hfhw" path="res://Scripts/CatVision/cat_vision_manager.gd" id="9_d3pem"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/JournalUI.tscn" id="10_2v0qu"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/CatStatusHUD.tscn" id="12_0hrds"]
 [ext_resource type="PackedScene" path="res://Scenes/Portals/ScenePortal.tscn" id="17_cvqfq"]
 [ext_resource type="Script" uid="uid://d2nwegrqwt4vi" path="res://Scripts/Park/cat_vision_trail.gd" id="18_trail"]
 [ext_resource type="Script" uid="uid://hprtdgrool6q" path="res://Scripts/Park/park_memory_trigger.gd" id="19_memory"]
@@ -22,8 +18,6 @@
 [ext_resource type="Script" uid="uid://by5jl6nnv02r" path="res://Scripts/Park/park_interactive_object.gd" id="28_park_interactive"]
 [ext_resource type="Script" uid="uid://cfeo53fr7wynn" path="res://Scripts/Triggers/LPTrigger.gd" id="29_lp_trigger"]
 [ext_resource type="Script" uid="uid://cfti5lrgx1hld" path="res://Scripts/Triggers/LPSafePoint.gd" id="30_safe_point"]
-[ext_resource type="Script" uid="uid://c3b2066grwo38" path="res://Scripts/Camera/camera_switcher.gd" id="CameraSwitcher"]
-[ext_resource type="Script" uid="uid://4ow038eg65xo" path="res://Scripts/World/village_builder.gd" id="DirectLaunch"]
 [ext_resource type="Script" uid="uid://bl2l8mwcrl7th" path="res://Scripts/World/healing_lamp.gd" id="HealingLamp"]
 
 [ext_resource type="Script" path="res://Scripts/Park/park_story.gd" id="story_director"]
@@ -299,50 +293,13 @@ albedo_color = Color(0.05, 0.09, 0.12, 0.7)
 [sub_resource type="StandardMaterial3D" id="story_crow"]
 albedo_color = Color(0.025, 0.035, 0.045, 1)
 
-[node name="Park" type="Node3D" unique_id=1965551222]
-script = ExtResource("DirectLaunch")
+[node name="Park" unique_id=1965551222 instance=ExtResource("BaseLevel")]
 
-[node name="PlayerCat" parent="." unique_id=1297715493 instance=ExtResource("1_vnmf1")]
+[node name="PlayerCat" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 0.5, 98)
 
-[node name="CameraRig" type="Node3D" parent="." unique_id=31899292 node_paths=PackedStringArray("target")]
-script = ExtResource("CameraSwitcher")
-target = NodePath("../PlayerCat")
-
-[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=533201626 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.8642748, -0.4120498, 0.2885204, 0, 0.57357645, 0.81915206, -0.5030199, -0.70797247, 0.4957277, 13.406, 3, 15.35)
-fov = 58.0
-script = ExtResource("6_aj7p5")
-target = NodePath("../../PlayerCat")
-
-[node name="OldCamera" type="Camera3D" parent="CameraRig" unique_id=1879938404 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.8642748, -0.4120498, 0.2885204, 0, 0.57357645, 0.81915206, -0.5030199, -0.70797247, 0.4957277, 13.40593, 21.964584, 18)
-fov = 58.0
-script = ExtResource("6_aj7p5")
-target = NodePath("../../PlayerCat")
-
-[node name="DynamicCamera" type="Camera3D" parent="CameraRig" unique_id=844057601 node_paths=PackedStringArray("target")]
-fov = 62.0
-near = 0.03
-far = 1000.0
-script = ExtResource("6_aj7p5")
-target = NodePath("../../PlayerCat")
-dynamic_mode = true
-
-[node name="CameraModeHUD" type="CanvasLayer" parent="CameraRig" unique_id=1840232951]
-layer = 8
-
-[node name="Label" type="Label" parent="CameraRig/CameraModeHUD" unique_id=372556720]
-offset_left = 24.0
-offset_top = 80.0
-offset_right = 240.0
-offset_bottom = 110.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 18
-text = "Новая камера  [C]"
+[node name="CameraRig" parent="." index="1" node_paths=PackedStringArray("initial_camera")]
+initial_camera = NodePath("Camera3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1943597082]
 transform = Transform3D(0.81915206, 0.3984397, -0.41259637, 0, 0.7193398, 0.6946584, 0.57357645, -0.5690309, 0.58924866, 0, 0, 0)
@@ -362,13 +319,6 @@ autoplay = true
 stream = ExtResource("8_a0c2j")
 volume_db = -80.0
 autoplay = true
-
-[node name="CatVisionManager" type="Node" parent="." unique_id=729151459]
-script = ExtResource("9_d3pem")
-
-[node name="JournalUI" parent="." unique_id=1226404952 instance=ExtResource("10_2v0qu")]
-
-[node name="CatStatusHUD" parent="." unique_id=536755293 instance=ExtResource("12_0hrds")]
 
 [node name="Playground" type="Node3D" parent="." unique_id=659463040]
 
@@ -1379,8 +1329,6 @@ collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ParkEntrance/EntranceLamp_02/TriggerArea" unique_id=1128101663]
 shape = SubResource("SphereShape3D_qvkle")
-
-[node name="SpawnPoints" type="Node3D" parent="." unique_id=759799477]
 
 [node name="SpawnFromVillage" type="Marker3D" parent="SpawnPoints" unique_id=1045576748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 0.5, 98)

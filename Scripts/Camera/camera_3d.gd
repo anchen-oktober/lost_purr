@@ -16,6 +16,7 @@ const SYBERIA_TURN_LIMIT := deg_to_rad(30.0)
 @export var third_person_smoothness: float = 7.0
 @export var third_person_turn_smoothness: float = 1.5
 @export var third_person_auto_follow_movement: bool = false
+@export_flags_3d_physics var terrain_collision_mask: int = 0
 
 @export_category("Dynamic follow camera")
 ## Enables the close-to-wide, over-the-shoulder camera on this instance.
@@ -143,7 +144,7 @@ func _toggle_camera_mode() -> void:
 
 func _update_isometric_camera() -> void:
 	var rotated_offset: Vector3 = base_offset.rotated(Vector3.UP, yaw) * current_zoom
-	global_position = target.global_position + rotated_offset
+	global_position = _clear_terrain(target.global_position + rotated_offset)
 	look_at(target.global_position, Vector3.UP)
 
 func _update_third_person_camera(delta: float) -> void:
@@ -152,8 +153,16 @@ func _update_third_person_camera(delta: float) -> void:
 	var rotated_back: Vector3 = Vector3(0.0, 0.0, third_person_distance).rotated(Vector3.UP, yaw)
 	var desired_position: Vector3 = target.global_position + rotated_back + Vector3.UP * third_person_height
 	var follow_weight: float = 1.0 - exp(-third_person_smoothness * delta)
-	global_position = global_position.lerp(desired_position, follow_weight)
+	global_position = _clear_terrain(global_position.lerp(desired_position, follow_weight))
 	look_at(target.global_position + Vector3.UP * third_person_look_height, Vector3.UP)
+
+
+func _clear_terrain(desired_position: Vector3) -> Vector3:
+	if terrain_collision_mask == 0:
+		return desired_position
+	var pivot := target.global_position + Vector3.UP * 0.35
+	return _resolve_dynamic_collision(pivot, desired_position, terrain_collision_mask)
+
 
 func _update_third_person_yaw(delta: float) -> void:
 	if not third_person_auto_follow_movement or is_rotating_with_mouse:
@@ -314,7 +323,7 @@ func _update_dynamic_camera(delta: float, snap: bool = false) -> void:
 	look_at(look_target, Vector3.UP)
 
 
-func _resolve_dynamic_collision(pivot: Vector3, desired_position: Vector3) -> Vector3:
+func _resolve_dynamic_collision(pivot: Vector3, desired_position: Vector3, layer_mask: int = -1) -> Vector3:
 	var motion := desired_position - pivot
 	if motion.length_squared() <= 0.0001 or collision_radius <= 0.0:
 		return desired_position
@@ -325,7 +334,7 @@ func _resolve_dynamic_collision(pivot: Vector3, desired_position: Vector3) -> Ve
 	query.shape = shape
 	query.transform = Transform3D(Basis.IDENTITY, pivot)
 	query.motion = motion
-	query.collision_mask = collision_mask
+	query.collision_mask = (collision_mask | terrain_collision_mask) if layer_mask < 0 else layer_mask
 	if target is CollisionObject3D:
 		query.exclude = [target.get_rid()]
 	var cast_result := get_world_3d().direct_space_state.cast_motion(query)

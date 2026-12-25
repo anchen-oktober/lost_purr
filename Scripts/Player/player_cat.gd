@@ -19,6 +19,9 @@ signal navigation_mode_changed(mode: NavigationMode)
 @export var speed: float = 5.0
 @export_range(1.0, 5.0, 0.1) var run_speed_multiplier: float = 1.7
 @export var hold_threshold: float = 0.2
+## Leave empty for the original flat-ground controls. Multi-storey levels can
+## put walkable floors on a separate layer, so scenery never intercepts clicks.
+@export_flags_3d_physics var floor_pick_mask: int = 0
 @export var jump_velocity: float = 4.5
 @export var gravity: float = 18.0
 @export var max_fear: float = 100.0
@@ -94,7 +97,6 @@ func _ready() -> void:
 	level_start_transform = global_transform
 	last_recovery_transform = level_start_transform
 	last_fear_source_position = global_position
-	call_deferred("_find_cat_vision_manager")
 	call_deferred("_cache_interaction_candidates")
 	_update_fear_state()
 	var calm_manager: Node = get_node_or_null("/root/CatCalmManager")
@@ -194,7 +196,7 @@ func _input(event: InputEvent) -> void:
 		print("[Movement] Diagnostics and collision shapes: ", movement_debug_enabled)
 		get_viewport().set_input_as_handled()
 		return
-	if controls_locked:
+	if controls_locked or GameManager.is_loading_level:
 		if event is InputEventMouseButton and event.pressed:
 			_report_movement_blockage("logic", {"reason": "controls_locked", "phase": fear_recovery_phase})
 		return
@@ -234,10 +236,10 @@ func _input(event: InputEvent) -> void:
 			# Running is intentionally independent from Cat Vision, which uses Q.
 			is_running = key_event.pressed
 
-		if not key_event.pressed or key_event.echo:
+		if not key_event.pressed or key_event.echo or JournalManager.is_scene_input_blocked():
 			return
 
-		if key_event.physical_keycode == KEY_N and not JournalManager.is_scene_input_blocked():
+		if key_event.physical_keycode == KEY_N:
 			set_navigation_mode(((navigation_mode + 1) % NavigationMode.size()) as NavigationMode)
 			get_viewport().set_input_as_handled()
 		elif key_event.physical_keycode == KEY_SPACE and is_on_floor():
@@ -257,7 +259,7 @@ func _physics_process(delta: float) -> void:
 	# cat running. Input state also keeps a held Shift working across level loads.
 	if navigation_mode != NavigationMode.SYBERIA:
 		is_running = Input.is_key_pressed(KEY_SHIFT)
-	var blocked := controls_locked or JournalManager.is_scene_input_blocked()
+	var blocked := GameManager.is_loading_level or JournalManager.is_scene_input_blocked()
 	_capture_mouse(_uses_keyboard() and not blocked)
 	if positive_restore_block_time > 0.0:
 		positive_restore_block_time = maxf(positive_restore_block_time - delta, 0.0)
@@ -491,11 +493,22 @@ func update_target_from_mouse(event_position: Vector2 = Vector2.INF) -> void:
 	var ray_origin: Vector3 = camera.project_ray_origin(mouse_pos)
 	var ray_direction: Vector3 = camera.project_ray_normal(mouse_pos)
 
-	if navigation_mode == NavigationMode.SYBERIA:
+	if navigation_mode == NavigationMode.SYBERIA or floor_pick_mask != 0:
 		# Village has uneven terrain. Ignore the cat and trigger areas when picking.
-		var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_direction * camera.far, collision_mask, [get_rid()])
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		var mask := floor_pick_mask if floor_pick_mask != 0 else collision_mask
+		var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_origin + ray_direction * camera.far, mask, [get_rid()])
+		var space := get_world_3d().direct_space_state
+		var hit := space.intersect_ray(query)
+		if floor_pick_mask != 0 and hit.is_empty():
+			# Heightfield rays can miss precisely where the triangles meet.
+			var nudge := Vector3(0.012, 0.0, 0.017)
+			query.from += nudge
+			query.to += nudge
+			hit = space.intersect_ray(query)
 		target_position = hit.get("position", global_position)
+		# Keep steering when holding the cursor past the edge of a narrow floor.
+		if floor_pick_mask != 0 and hit.is_empty() and ray_direction.y < -0.001:
+			target_position = ray_origin + ray_direction * ((global_position.y - ray_origin.y) / ray_direction.y)
 	else:
 		var ground_y: float = 0.0
 		var distance: float = (ground_y - ray_origin.y) / ray_direction.y
@@ -585,9 +598,17 @@ func set_recovery_point(recovery_transform: Transform3D, restore_now: bool = fal
 	if restore_now:
 		restore_fear_quarter()
 
-func set_level_start_recovery_point(start_transform: Transform3D) -> void:
-	level_start_transform = start_transform
+func start_level(travel_state: Dictionary) -> void:
+	# Movement, the safe point and any trauma zone belong to this map only.
+	level_start_transform = global_transform
 	last_recovery_transform = level_start_transform
+	target_position = global_position
+	moving = false
+	mouse_down = false
+	velocity = Vector3.ZERO
+	fear = clampf(travel_state.get("fear", 0.0), 0.0, max_fear)
+	purr_restore_cooldown_left = travel_state.get("purr_cooldown", 0.0)
+	_update_fear_state()
 
 func capture_progress(save_transform: Transform3D) -> Dictionary:
 	return {
@@ -752,7 +773,7 @@ func _clear_trauma_avoidance() -> void:
 func _show_temporary_trauma_radius() -> void:
 	temporary_trauma_radius = TraumaRadiusVisualScript.new()
 	temporary_trauma_radius.name = "TemporaryTraumaRadius"
-	get_tree().current_scene.add_child(temporary_trauma_radius)
+	get_parent().add_child(temporary_trauma_radius)
 	temporary_trauma_radius.global_position = Vector3(last_fear_source_position.x, last_fear_source_position.y - 0.4, last_fear_source_position.z)
 	temporary_trauma_radius.call("set_radius", trauma_block_radius)
 	temporary_trauma_radius.call("set_trauma_radius_visible", true)
@@ -780,11 +801,6 @@ func _pulse_active_trauma_warning() -> void:
 
 func _emit_trauma_avoidance_changed() -> void:
 	trauma_avoidance_changed.emit(has_active_trauma_avoidance, blocked_zone_name, is_blocked_zone_radius_visible())
-
-func _find_cat_vision_manager() -> void:
-	var current_scene: Node = get_tree().current_scene
-	if current_scene != null:
-		cat_vision_manager = current_scene.find_child("CatVisionManager", true, false)
 
 func play_purr_effect() -> void:
 	if purr_tween != null:
