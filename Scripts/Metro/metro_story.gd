@@ -133,7 +133,7 @@ func _say(text: String, seconds := 2.8) -> void:
 func _process(delta: float) -> void:
 	elapsed += delta
 	var pos: Vector3 = cat.global_position
-	surface.set_shader_parameter("cat_position",Vector3(0,-99,0) if filming else pos)
+	surface.set_shader_parameter("cat_position",Vector3(0,-99,0) if filming or cat.is_first_person() else pos)
 	for i in lamps.size():
 		var power := powers[i]
 		# The weaker the lamp, the more often and the longer it fails.
@@ -321,6 +321,7 @@ func _platform_echo(pos: Vector3) -> void:
 
 func _start_shot() -> void:
 	filming = true
+	vision.close_eyes()
 	model_was_visible = cat.cat_model.visible
 	cat.cat_model.show()
 	_set_hud(false)

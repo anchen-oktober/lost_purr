@@ -43,6 +43,13 @@ func _input(event: InputEvent) -> void:
 	if GameManager.is_loading_level or JournalManager.is_scene_input_blocked():
 		active_camera.set("is_rotating_with_mouse", false)
 		return
+	# While the cat looks for itself the rig keeps its zoom and heading. C only
+	# chooses the camera to return to.
+	if target.looking_through_eyes:
+		if event is InputEventKey and event.physical_keycode == KEY_C and event.pressed and not event.echo:
+			active_camera = cameras[(cameras.find(active_camera) + 1) % cameras.size()]
+			_update_mode_label()
+		return
 	if event is InputEventKey and event.physical_keycode == KEY_C:
 		if event.pressed and not event.echo:
 			toggle_camera()
@@ -63,12 +70,6 @@ func finish_transition() -> Camera3D:
 	active_camera.make_current()
 	_update_mode_label()
 	return active_camera
-
-
-func is_cat_vision_available() -> bool:
-	if active_camera != dynamic_camera:
-		return true
-	return bool(dynamic_camera.call("is_cat_vision_available"))
 
 func toggle_camera() -> void:
 	var visible_camera: Camera3D = get_viewport().get_camera_3d()

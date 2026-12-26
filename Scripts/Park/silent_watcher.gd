@@ -329,3 +329,6 @@ func _update_debug() -> void:
 	mesh.surface_add_vertex(origin)
 	mesh.surface_end()
 	_debug_mesh.mesh = mesh
+	if not Engine.is_editor_hint():
+		# Lay the cone on the ground: at aim height it hangs over the cat's eyes.
+		_debug_mesh.global_position = global_position + Vector3.DOWN * (cat_target_height + 0.35)

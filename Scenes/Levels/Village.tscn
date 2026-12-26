@@ -50,6 +50,13 @@
 [ext_resource type="Texture2D" path="res://Scenes/Environment/Village/VillagePlaster.res" id="VillagePlaster"]
 
 [ext_resource type="Texture2D" path="res://Art/3D/Environment/Shared/Textures/worn_asphalt/worn_asphalt_rough_1k.jpg" id="VillageRoofGrain"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/animal_control.tres" id="form_animal_control"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/person.tres" id="form_person"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/cat.tres" id="form_cat"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/dog.tres" id="form_dog"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/bird.tres" id="form_bird"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/rat.tres" id="form_rat"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/quiet.tres" id="form_quiet"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6ur1"]
 resource_name = "M_Village_Grass_Muted"
@@ -23545,37 +23552,44 @@ visual_dimensions = Vector3(0.7, 0.35, 1.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.70804, 0, 213.37917)
 
 [node name="StrayCat" parent="NPCs" unique_id=267664119 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_cat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.466492, 0.05, -120.51077)
 authored_dimensions = Vector3(0.7, 0.55, 0.7)
 collision_mask = 17
 
 [node name="OldWoman" parent="NPCs" unique_id=1142439175 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_person")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7431946, 0.08, 2.7195764)
 visible = false
 authored_dimensions = Vector3(0.85, 1.15, 0.85)
 collision_mask = 17
 
 [node name="YardDog" parent="NPCs" unique_id=1126439114 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_dog")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.396065, 0.06, 15)
 authored_dimensions = Vector3(1.1, 0.72, 0.85)
 collision_mask = 17
 
 [node name="RoofBird" parent="NPCs" unique_id=1537616708 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_bird")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.08, -7)
 authored_dimensions = Vector3(0.45, 0.45, 0.45)
 collision_mask = 17
 
 [node name="RoofBird2" parent="NPCs" unique_id=926136242 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_bird")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.08, -7)
 authored_dimensions = Vector3(0.45, 0.45, 0.45)
 collision_mask = 17
 
 [node name="PipeRat" parent="NPCs" unique_id=583182739 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_rat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.075325, 0.04, -7.433855)
 authored_dimensions = Vector3(0.45, 0.32, 0.7)
 collision_mask = 17
 
 [node name="WrongShadow" parent="NPCs" unique_id=1736152238 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_quiet")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.627518, 1.1442989, 33.8968)
 authored_dimensions = Vector3(0.7, 1.6, 0.511029)
 collision_mask = 17
@@ -23815,6 +23829,7 @@ trigger_id = "TR_ChaseEnd"
 shape = SubResource("BoxShape3D_trigger_wide")
 
 [node name="NPC_AnimalControl_01" parent="Chapter1/06_AnimalControl_Chase" unique_id=1821912465 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_animal_control")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 story_npc = true
 id = "village_control_1"
@@ -23824,6 +23839,7 @@ metadata/_edit_group_ = true
 collision_mask = 17
 
 [node name="NPC_AnimalControl_02" parent="Chapter1/06_AnimalControl_Chase" unique_id=64774769 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_animal_control")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1)
 story_npc = true
 id = "village_control_2"
@@ -23878,6 +23894,7 @@ one_shot = false
 shape = SubResource("SphereShape3D_trigger")
 
 [node name="NPC_KindNeighbor" parent="Chapter1/08_KindNeighbor_Purr" unique_id=1116751121 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_person")
 transform = Transform3D(6.9594126, 0, 0, 0, 1, 0, 0, 0, 1.5863117, 22, 0, 8)
 authored_dimensions = Vector3(0.14369029, 1, 0.63039315)
 story_npc = true
@@ -23910,6 +23927,7 @@ context_hint = "E - поговорить"
 shape = SubResource("SphereShape3D_trigger")
 
 [node name="NPC_OtherCat" parent="Chapter1/09_OtherCat_Dialogue" unique_id=1631052743 instance=ExtResource("17_28pre")]
+vision_form = ExtResource("form_cat")
 transform = Transform3D(9.550715, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 authored_dimensions = Vector3(0.1047042, 1, 1)
 story_npc = true

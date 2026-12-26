@@ -7,6 +7,9 @@
 [ext_resource type="Script" path="res://Scripts/UI/dialogue_manager.gd" id="5_dialogue"]
 [ext_resource type="PackedScene" path="res://Scenes/NPC/NPC.tscn" id="6_npc"]
 [ext_resource type="Script" path="res://Scripts/Chapter1/chapter1_moving_car.gd" id="7_car"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/animal_control.tres" id="form_animal_control"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/person.tres" id="form_person"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/cat.tres" id="form_cat"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_trigger_small"]
 size = Vector3(3, 2, 3)
@@ -219,6 +222,7 @@ shape = SubResource("BoxShape3D_trigger_wide")
 [node name="NPC" type="Node3D" parent="."]
 
 [node name="NPC_AnimalControl_01" parent="NPC" instance=ExtResource("6_npc")]
+vision_form = ExtResource("form_animal_control")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 id = "animal_control_01"
 character_name = "Служба отлова"
@@ -228,6 +232,7 @@ short_phrase = "Не дай ему уйти!"
 patrol_enabled = false
 
 [node name="NPC_AnimalControl_02" parent="NPC" instance=ExtResource("6_npc")]
+vision_form = ExtResource("form_animal_control")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1)
 id = "animal_control_02"
 character_name = "Служба отлова"
@@ -237,6 +242,7 @@ short_phrase = "Вон еще один!"
 patrol_enabled = false
 
 [node name="NPC_KindNeighbor" parent="NPC" instance=ExtResource("6_npc")]
+vision_form = ExtResource("form_person")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 8)
 id = "kind_neighbor"
 character_name = "Соседка"
@@ -246,6 +252,7 @@ short_phrase = "Иди домой, малыш."
 patrol_enabled = false
 
 [node name="NPC_OtherCat" parent="NPC" instance=ExtResource("6_npc")]
+vision_form = ExtResource("form_cat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
 id = "other_cat_chapter1"
 character_name = "Другой кот"

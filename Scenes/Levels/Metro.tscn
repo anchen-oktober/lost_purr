@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://Scripts/Metro/metro_audio.gd" id="10_audio"]
 
 [ext_resource type="Script" path="res://Scripts/Metro/metro_siege.gd" id="11_siege"]
+[ext_resource type="Script" path="res://Scripts/CatVision/cat_vision_character.gd" id="cat_vision_character"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/owner.tres" id="form_owner"]
 
 [sub_resource type="Environment" id="MetroNight"]
 background_mode = 1
@@ -19,6 +21,7 @@ tonemap_exposure = 1.14
 tonemap_white = 3.3
 fog_enabled = true
 fog_density = 0.007
+fog_sky_affect = 0.2
 fog_light_color = Color(0.075, 0.15, 0.215, 1)
 glow_enabled = true
 glow_intensity = 0.62
@@ -110,3 +113,8 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CatVisionLook" type="Node3D" parent="."]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_owner")
+character = NodePath("../Station/Terminus/RescueBench/Owner")

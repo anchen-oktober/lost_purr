@@ -58,6 +58,9 @@ var _navigation_label: Label
 var _navigation_hint: Label
 var _navigation_timer: Timer
 var _mouse_captured := false
+## Set by CatEyes while Q shows the world from the cat's head.
+var looking_through_eyes := false
+var _steering := false
 var purr_tween: Tween
 var fear: float = 0.0
 var is_critical_fear: bool = false
@@ -147,7 +150,35 @@ func _update_navigation_hint() -> void:
 	_navigation_hint.text = "Навигация — %s  [N]" % NAVIGATION_NAMES[navigation_mode]
 
 func _uses_keyboard() -> bool:
-	return navigation_mode in [NavigationMode.SENGOKU, NavigationMode.CALL_OF_THE_SEA]
+	return looking_through_eyes or navigation_mode in [NavigationMode.SENGOKU, NavigationMode.CALL_OF_THE_SEA]
+
+func is_first_person() -> bool:
+	return looking_through_eyes or navigation_mode == NavigationMode.CALL_OF_THE_SEA
+
+func _refresh_model_visibility() -> void:
+	var first_person := is_first_person()
+	if cat_model != null:
+		cat_model.visible = not first_person
+	var glow := get_node_or_null("CatBehindWallsGlow") as Sprite3D
+	if glow != null:
+		glow.set_physics_process(not first_person)
+		if first_person:
+			glow.hide()
+
+func set_looking_through_eyes(enabled: bool) -> void:
+	if looking_through_eyes == enabled:
+		return
+	looking_through_eyes = enabled
+	# A route chosen by a click carries on, a held button or key does not.
+	if mouse_down or _steering:
+		mouse_down = false
+		moving = false
+		target_position = global_position
+		_stop_horizontal_movement()
+	_steering = false
+	if not moving:
+		_stop_walk_animation()
+	_refresh_model_visibility()
 
 func _capture_mouse(capture: bool) -> void:
 	if capture == _mouse_captured:
@@ -170,14 +201,7 @@ func set_navigation_mode(mode: NavigationMode) -> void:
 	target_position = global_position
 	_stop_horizontal_movement()
 	_stop_walk_animation()
-	var first_person := mode == NavigationMode.CALL_OF_THE_SEA
-	if cat_model != null:
-		cat_model.visible = not first_person
-	var glow := get_node_or_null("CatBehindWallsGlow") as Sprite3D
-	if glow != null:
-		glow.set_physics_process(not first_person)
-		if first_person:
-			glow.hide()
+	_refresh_model_visibility()
 	_capture_mouse(_uses_keyboard() and not JournalManager.is_scene_input_blocked())
 	navigation_mode_changed.emit(mode)
 	_update_navigation_hint()
@@ -232,7 +256,7 @@ func _input(event: InputEvent) -> void:
 				
 	if event is InputEventKey:
 		var key_event := event as InputEventKey
-		if navigation_mode != NavigationMode.SYBERIA and (key_event.physical_keycode == KEY_SHIFT or key_event.keycode == KEY_SHIFT):
+		if (looking_through_eyes or navigation_mode != NavigationMode.SYBERIA) and (key_event.physical_keycode == KEY_SHIFT or key_event.keycode == KEY_SHIFT):
 			# Running is intentionally independent from Cat Vision, which uses Q.
 			is_running = key_event.pressed
 
@@ -257,7 +281,7 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	# A missed key-up event (for example after an alt-tab) must never leave the
 	# cat running. Input state also keeps a held Shift working across level loads.
-	if navigation_mode != NavigationMode.SYBERIA:
+	if looking_through_eyes or navigation_mode != NavigationMode.SYBERIA:
 		is_running = Input.is_key_pressed(KEY_SHIFT)
 	var blocked := GameManager.is_loading_level or JournalManager.is_scene_input_blocked()
 	_capture_mouse(_uses_keyboard() and not blocked)
@@ -340,6 +364,13 @@ func _update_keyboard_target() -> void:
 		int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A)),
 		int(Input.is_physical_key_pressed(KEY_W)) - int(Input.is_physical_key_pressed(KEY_S))
 	)
+	if looking_through_eyes:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			axes.y = 1.0
+		# Keep walking the clicked route until the player takes over.
+		if axes.is_zero_approx() and not _steering:
+			return
+		_steering = not axes.is_zero_approx()
 	moving = camera != null and not axes.is_zero_approx()
 	target_position = global_position
 	if moving:

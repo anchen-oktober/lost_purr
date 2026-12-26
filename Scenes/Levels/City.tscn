@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://Art/3D/Characters/Dog_1/texture_diffuse.png" id="8_fur"]
 [ext_resource type="AudioStream" path="res://Art/Audio/SFX/ParkDogBark.wav" id="9_bark"]
 [ext_resource type="PackedScene" path="res://Scenes/Portals/ScenePortal.tscn" id="10_metro"]
+[ext_resource type="Script" path="res://Scripts/CatVision/cat_vision_character.gd" id="cat_vision_character"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/dog.tres" id="form_dog"]
 
 [sub_resource type="StandardMaterial3D" id="Fur"]
 albedo_texture = ExtResource("8_fur")
@@ -94,3 +96,7 @@ vision_ambient_color = Color(0.36, 0.71, 0.79, 1)
 vision_brightness = 1.1
 vision_fog_density = 0.023
 vision_volumetric_fog_density = 0.006
+
+[node name="CatVisionLook" type="Node3D" parent="YardDog"]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_dog")

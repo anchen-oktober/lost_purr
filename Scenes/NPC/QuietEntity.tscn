@@ -1,9 +1,17 @@
 [gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Park/silent_watcher.gd" id="1_watcher"]
+[ext_resource type="Script" path="res://Scripts/CatVision/cat_vision_character.gd" id="cat_vision_character"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/quiet.tres" id="form_quiet"]
 
 [node name="QuietEntity" type="Node3D"]
 script = ExtResource("1_watcher")
 
 debug_enabled = true
 follow_surface = true
+
+[node name="CatVisionLook" type="Node3D" parent="."]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_quiet")
+size = Vector3(0.7, 1.9, 0.7)
+center = Vector3(0, 0.1, 0)

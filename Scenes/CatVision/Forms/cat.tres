@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CatVisionForm" format=3]
+
+[ext_resource type="Script" path="res://Scripts/CatVision/cat_vision_form.gd" id="1_form"]
+
+[resource]
+script = ExtResource("1_form")
+aura_color = Color(0.3, 1, 0.38, 1)
+changes_when_trusted = true
+trusted_aura_color = Color(1, 0.76, 0.18, 1)
+brightness = 0.9
+pulse = 0.45

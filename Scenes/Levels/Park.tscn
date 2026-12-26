@@ -30,6 +30,12 @@
 [ext_resource type="Texture2D" path="res://Art/3D/Characters/Dog_1/texture_diffuse.png" id="story_dog_texture"]
 
 [ext_resource type="AudioStream" path="res://Art/Audio/SFX/ParkDogBark.wav" id="story_bark"]
+[ext_resource type="Script" path="res://Scripts/CatVision/cat_vision_character.gd" id="cat_vision_character"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/animal_control.tres" id="form_animal_control"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/person.tres" id="form_person"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/dog.tres" id="form_dog"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/bird.tres" id="form_bird"]
+[ext_resource type="Resource" path="res://Scenes/CatVision/Forms/owner.tres" id="form_owner"]
 
 [sub_resource type="Environment" id="Environment_55ydh"]
 background_mode = 1
@@ -2232,6 +2238,7 @@ position = Vector3(-43, 0.490, 49)
 position = Vector3(-20, 1.297, 45)
 
 [node name="Catcher" parent="Story/03_Dogcatchers" instance=ExtResource("story_npc")]
+vision_form = ExtResource("form_animal_control")
 position = Vector3(-43, -0.010, 49)
 story_npc = true
 id = "park_animal_control"
@@ -2401,3 +2408,21 @@ rotation = Vector3(0, 0.2, 0.12)
 scale = Vector3(3, 0.18, 1.2)
 mesh = SubResource("BoxMesh_feuad")
 material_override = SubResource("StandardMaterial3D_jfcn6")
+
+[node name="CatVisionLook" type="Node3D" parent="Story/05_DogEncounter/Human"]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_person")
+
+[node name="CatVisionLook" type="Node3D" parent="Story/05_DogEncounter/Dog"]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_dog")
+
+[node name="CatVisionLook" type="Node3D" parent="Story/02_PlaygroundMemories/Visions/Owner"]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_owner")
+
+[node name="CatVisionLook" type="Node3D" parent="Story/07_WiseCrow/Crow"]
+script = ExtResource("cat_vision_character")
+form = ExtResource("form_bird")
+size = Vector3(0.5, 0.7, 0.7)
+center = Vector3(0, 2.1, -0.05)

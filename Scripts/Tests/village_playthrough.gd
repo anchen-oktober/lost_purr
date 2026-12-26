@@ -140,6 +140,16 @@ func read_dialogue(id: String):
 	await checkpoint()
 
 func click_world(point: Vector3) -> void:
+	# Q hides the cursor: turn the head with the mouse and walk with W.
+	if player.looking_through_eyes:
+		var eyes := root.get_camera_3d()
+		var way := point - player.global_position
+		var turn := InputEventMouseMotion.new()
+		turn.relative.x = -wrapf(atan2(-way.x, -way.z) - eyes.global_rotation.y, -PI, PI) / eyes.look_sensitivity
+		root.push_input(turn, true)
+		key(KEY_W, true)
+		return
+	key(KEY_W, false)
 	var screen := root.get_camera_3d().unproject_position(point)
 	var motion := InputEventMouseMotion.new()
 	motion.position = screen
@@ -188,6 +198,7 @@ func walk(node_name: String):
 	var deadline := Time.get_ticks_msec() + 90000
 	while Vector2(player.global_position.x-target.x, player.global_position.z-target.z).length() > 0.9:
 		if dialogue.get("is_open"):
+			key(KEY_W, false)
 			print("WALK interrupted by dialogue: ", dialogue.get("active_dialogue_id"))
 			return
 		while route_index < route.size()-1 and Vector2(player.global_position.x-route[route_index].x, player.global_position.z-route[route_index].z).length() < 0.4:
@@ -198,6 +209,7 @@ func walk(node_name: String):
 			print("MOUSE target=", player.get("target_position"), " moving=", player.get("moving"))
 			check(false, "Movement blocked at " + node_name)
 			return
+	key(KEY_W, false)
 	print("ARRIVED ", node_name, " position=", player.global_position)
 	await create_timer(0.2).timeout
 	await checkpoint()

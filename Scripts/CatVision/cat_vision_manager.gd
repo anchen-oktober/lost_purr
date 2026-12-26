@@ -3,7 +3,10 @@ extends Node
 signal cat_state_changed(state: int)
 
 const OTHER_WORLD_LOCATION_ID: String = "OtherWorld"
-const DISTANCE_HINT_TEXT: String = "A cat sees many things, but not that far."
+const CatEyes = preload("res://Scripts/CatVision/cat_eyes.gd")
+const PALETTE_DISTANCE := 26.0
+const VOLUMETRIC_FOG_LENGTH := 64.0
+const CHARACTER_GROUP := "cat_vision_characters"
 
 enum CatState {
 	NORMAL,
@@ -46,17 +49,27 @@ enum CatState {
 
 var vision_amount: float = 0.0
 var danger_amount: float = 0.0
+## Follows Q alone, so characters keep their auras while DANGER owns the palette.
+var sight_amount: float = 0.0
 var is_cat_vision_enabled: bool = false
 var is_cat_vision_forced: bool = false
 var is_cat_critical: bool = false
 var current_location_id: String = ""
 var current_state: CatState = CatState.NORMAL
 var _cat_vision_key_held: bool = false
-var _distance_hint_shown_for_hold: bool = false
-var _cat_vision_was_available: bool = true
+var _eyes: CatEyes
 
 func _ready() -> void:
 	call_deferred("_initialize_scene")
+
+## The level hands over the cat and its cameras. Without them the mode only
+## changes the atmosphere.
+func bind_view(player: CharacterBody3D, camera_rig: Node3D) -> void:
+	_eyes = CatEyes.new()
+	_eyes.name = "CatEyes"
+	_eyes.player = player
+	_eyes.camera_rig = camera_rig
+	add_child(_eyes)
 
 func _initialize_scene() -> void:
 	_cat_vision_key_held = Input.is_key_pressed(KEY_Q)
@@ -98,18 +111,21 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _process(delta: float) -> void:
-	_update_camera_availability()
 	_refresh_state()
+	if _eyes != null:
+		_eyes.wanted = is_cat_vision_enabled and _cat_vision_key_held
 
 	var vision_target: float = 1.0 if current_state == CatState.CAT_VISION else 0.0
 	var danger_target: float = 1.0 if current_state == CatState.DANGER else 0.0
 	var weight: float = 1.0 - exp(-transition_speed * delta)
 	vision_amount = lerpf(vision_amount, vision_target, weight)
 	danger_amount = lerpf(danger_amount, danger_target, weight)
+	sight_amount = lerpf(sight_amount, 1.0 if is_cat_vision_enabled else 0.0, weight)
 
 	_apply_environment(vision_amount, danger_amount)
 	_update_cat_vision_music(vision_amount)
 	_update_revealed_objects(vision_amount)
+	get_tree().call_group(CHARACTER_GROUP, "set_cat_vision_amount", sight_amount)
 
 func set_location(location_id: String) -> void:
 	var next_location_id: String = _normalize_location_id(location_id)
@@ -129,15 +145,7 @@ func set_location(location_id: String) -> void:
 
 func set_cat_vision_held(is_held: bool) -> void:
 	_cat_vision_key_held = is_held
-	if not is_held:
-		_distance_hint_shown_for_hold = false
-	if is_cat_vision_forced:
-		is_cat_vision_enabled = true
-	elif is_held and not _is_camera_cat_vision_available():
-		is_cat_vision_enabled = false
-		_show_distance_hint_once()
-	else:
-		is_cat_vision_enabled = is_held
+	is_cat_vision_enabled = is_held or is_cat_vision_forced
 	_refresh_state()
 
 func set_cat_vision_enabled(is_enabled: bool) -> void:
@@ -154,6 +162,11 @@ func set_cat_critical(value: bool) -> void:
 func set_danger_active(is_active: bool) -> void:
 	set_cat_critical(is_active)
 
+## A cutscene takes the camera at once, without waiting for the blink.
+func close_eyes() -> void:
+	if _eyes != null:
+		_eyes.close_now()
+
 func get_cat_state() -> int:
 	return current_state
 
@@ -161,10 +174,6 @@ func _refresh_state() -> void:
 	var next_state: CatState = CatState.NORMAL
 	if is_cat_vision_forced:
 		is_cat_vision_enabled = true
-	elif not _is_camera_cat_vision_available():
-		# The wide end of DynamicCamera never enables Cat Vision, including
-		# programmatic requests that do not originate from the Q input handler.
-		is_cat_vision_enabled = false
 
 	if is_cat_critical:
 		next_state = CatState.DANGER
@@ -179,51 +188,6 @@ func _refresh_state() -> void:
 	current_state = next_state
 	cat_state_changed.emit(current_state)
 
-
-func _update_camera_availability() -> void:
-	var is_available := _is_camera_cat_vision_available()
-	if is_available == _cat_vision_was_available:
-		return
-	_cat_vision_was_available = is_available
-
-	if is_cat_vision_forced:
-		return
-	if is_available:
-		_hide_distance_hint()
-		# Q is a hold action, so zooming back in while it remains held restores
-		# Cat Vision without requiring a second key press.
-		is_cat_vision_enabled = _cat_vision_key_held
-	elif _cat_vision_key_held:
-		is_cat_vision_enabled = false
-		_show_distance_hint_once()
-
-
-func _is_camera_cat_vision_available() -> bool:
-	var scene_root := _find_scene_root()
-	if scene_root == null:
-		return true
-	var camera_rig := scene_root.find_child("CameraRig", true, false)
-	if camera_rig != null and camera_rig.has_method("is_cat_vision_available"):
-		return bool(camera_rig.call("is_cat_vision_available"))
-	return true
-
-
-func _show_distance_hint_once() -> void:
-	if _distance_hint_shown_for_hold:
-		return
-	_distance_hint_shown_for_hold = true
-	var hint_manager := _find_scene_root().find_child("TutorialHintManager", true, false)
-	if hint_manager != null and hint_manager.has_method("show_transient_hint"):
-		hint_manager.call("show_transient_hint", DISTANCE_HINT_TEXT, 3.0)
-
-
-func _hide_distance_hint() -> void:
-	var scene_root := _find_scene_root()
-	if scene_root == null:
-		return
-	var hint_manager := scene_root.find_child("TutorialHintManager", true, false)
-	if hint_manager != null and hint_manager.has_method("hide_transient_hint"):
-		hint_manager.call("hide_transient_hint")
 
 func _update_quiet_visibility() -> void:
 	for node in get_tree().get_nodes_in_group("silent"):
@@ -305,6 +269,17 @@ func _apply_environment(vision: float, danger: float) -> void:
 	environment.glow_enabled = maxf(vision, danger) > 0.02
 	environment.glow_intensity = lerpf(glow_intensity, danger_glow_intensity, danger)
 
+	if _eyes != null:
+		_apply_palette_at_eye_level(environment)
+		_eyes.set_cold(1.0 - danger)
+
+## The palette was tuned for a camera hanging PALETTE_DISTANCE away, where the fog
+## tints the whole picture. From the cat's head nearby things get almost no fog
+## and the horizon gets too much, so both are brought back to that distance.
+func _apply_palette_at_eye_level(environment: Environment) -> void:
+	environment.volumetric_fog_length = PALETTE_DISTANCE if _eyes.is_open else VOLUMETRIC_FOG_LENGTH
+	_eyes.set_veil(environment.fog_light_color, 1.0 - exp(-environment.fog_density * PALETTE_DISTANCE))
+
 func _set_revealed_objects_visible(is_visible: bool) -> void:
 	_update_revealed_objects(1.0 if is_visible else 0.0)
 
@@ -321,3 +296,8 @@ func _update_cat_vision_music(amount: float) -> void:
 		return
 
 	cat_vision_music.volume_db = lerpf(cat_vision_music_min_volume_db, cat_vision_music_max_volume_db, amount)
+
+func _notification(what: int) -> void:
+	# The release of Q never arrives when the window loses focus.
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _cat_vision_key_held:
+		set_cat_vision_held(false)

@@ -1,5 +1,16 @@
 extends CharacterBody3D
 
+const CatVisionCharacter = preload("res://Scripts/CatVision/cat_vision_character.gd")
+## Looks by character type, for an NPC without a form of its own.
+const DEFAULT_FORMS := [
+	preload("res://Scenes/CatVision/Forms/person.tres"),
+	preload("res://Scenes/CatVision/Forms/cat.tres"),
+	preload("res://Scenes/CatVision/Forms/dog.tres"),
+	preload("res://Scenes/CatVision/Forms/bird.tres"),
+	preload("res://Scenes/CatVision/Forms/rat.tres"),
+	preload("res://Scenes/CatVision/Forms/quiet.tres"),
+]
+
 @export var authored_dimensions: Vector3 = Vector3.ONE
 @export var story_npc: bool = false
 @export var id: String = "npc"
@@ -19,6 +30,8 @@ extends CharacterBody3D
 @export var patrol_wait_min: float = 1.2
 @export var patrol_wait_max: float = 3.4
 @export var random_phrases: Array[String] = []
+## Aura or model shown in Cat Vision. Empty picks one by character type.
+@export var vision_form: Resource
 
 var is_known: bool = false
 var player_is_near: bool = false
@@ -27,6 +40,7 @@ var pulse_time: float = 0.0
 var spawn_position: Vector3
 var patrol_target: Vector3
 var patrol_wait_time: float = 0.0
+var _vision_look: CatVisionCharacter
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var billboard: Sprite3D = $Billboard
@@ -58,6 +72,11 @@ func _ready() -> void:
 	glow_light.light_color = highlight_color
 	highlight_off()
 	_choose_new_patrol_target()
+	_vision_look = CatVisionCharacter.new()
+	_vision_look.name = "CatVisionLook"
+	_vision_look.form = vision_form if vision_form != null else DEFAULT_FORMS[character_type]
+	_vision_look.trusted = attitude == CharacterJournalManager.CharacterAttitude.FRIENDLY
+	add_child(_vision_look)
 
 func _process(delta: float) -> void:
 	if not player_is_near:
@@ -130,6 +149,8 @@ func start_dialogue() -> void:
 func change_attitude(new_attitude: int) -> void:
 	attitude = _validate_attitude(new_attitude)
 	CharacterJournalManager.update_character_attitude(id, attitude)
+	if _vision_look != null:
+		_vision_look.trusted = attitude == CharacterJournalManager.CharacterAttitude.FRIENDLY
 
 func receive_purr() -> void:
 	if not can_be_purred:

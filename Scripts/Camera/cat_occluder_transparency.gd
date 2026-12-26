@@ -70,6 +70,9 @@ func _refresh_occluders() -> void:
 
 	if target == null or occluder_collision_mask == 0:
 		return
+	# Nothing can hide the cat from its own eyes.
+	if target.has_method("is_first_person") and target.is_first_person():
+		return
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return

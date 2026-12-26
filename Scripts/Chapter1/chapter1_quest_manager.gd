@@ -740,15 +740,16 @@ func _complete_neighbor_purr() -> void:
 	hide_hint()
 	if _player != null and _player.has_method("play_purr_effect"):
 		_player.call("play_purr_effect")
-	var neighbor := _chapter_root.find_child("NPC_KindNeighbor", true, false) if _chapter_root != null else null
-	if neighbor != null and neighbor.has_method("change_attitude"):
-		neighbor.call("change_attitude", 0)
 	_open_neighbor_gate()
 	start_dialogue("DIALOGUE_KindNeighbor_AfterPurr")
 
 func _open_neighbor_gate() -> void:
 	if _chapter_root == null:
 		return
+	# Also runs for a loaded game, so her aura stays yellow once she lets the cat in.
+	var neighbor := _chapter_root.find_child("NPC_KindNeighbor", true, false)
+	if neighbor != null and neighbor.has_method("change_attitude"):
+		neighbor.call("change_attitude", 0)
 	var gate := _chapter_root.find_child("BLK_NeighborGate", true, false) as StaticBody3D
 	if gate == null:
 		push_warning("[Chapter1Quest] BLK_NeighborGate is missing; continuing without a gate change.")

@@ -6,6 +6,7 @@ extends Node3D
 
 func _ready() -> void:
 	player.cat_vision_manager = vision
+	vision.bind_view(player, camera_rig)
 	$CatStatusHUD.bind_fear_system(player, vision)
 	call_deferred("_register_direct_launch")
 
