@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cibuicvn804w1" path="res://Scripts/Cat/cat_outline_visibility.gd" id="4_outline_visibility"]
 [ext_resource type="Script" path="res://Scripts/Camera/cat_occluder_transparency.gd" id="5_occluder_transparency"]
 
-[ext_resource type="PackedScene" path="res://Art/3D/Characters/Cat_draft/Models/cat.fbx" id="6_cat_model"]
+[ext_resource type="PackedScene" path="res://Art/3D/Characters/WhiteCat/Cat_Anim2.glb" id="6_cat_model"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_player"]
 radius = 0.45
@@ -52,4 +52,4 @@ light_energy = 0.45
 omni_range = 2.4
 
 [node name="cat" parent="." instance=ExtResource("6_cat_model")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.3903885, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.4532, 0)

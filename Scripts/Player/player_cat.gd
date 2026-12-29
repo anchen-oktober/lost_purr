@@ -9,6 +9,7 @@ const TraumaRadiusVisualScript: Script = preload("res://Scripts/Trauma/trauma_ra
 
 @onready var cat_animation_player: AnimationPlayer = get_node_or_null("cat/AnimationPlayer")
 @onready var cat_model: Node3D = get_node_or_null("cat")
+@onready var cat_skeleton: Skeleton3D = get_node_or_null("cat/Armature/Skeleton3D")
 
 signal fear_changed(fear: float, calmness: float, state: String, is_critical: bool)
 signal trauma_avoidance_changed(is_active: bool, blocked_zone_name: String, radius_visible: bool)
@@ -106,11 +107,11 @@ func _ready() -> void:
 	if calm_manager != null and calm_manager.has_method("register_player"):
 		calm_manager.call("register_player", self)	
 	if cat_animation_player != null:
-		var walk_animation = cat_animation_player.get_animation("cat_armature|walk")
+		var walk_animation = cat_animation_player.get_animation("Walk_cat")
 		if walk_animation != null:
 			walk_animation.loop_mode = Animation.LOOP_LINEAR
 		else:
-			print("Анимация cat_armature|walk не найдена!")
+			push_warning("Анимация Walk_cat не найдена!")
 	else:
 		print("AnimationPlayer не найден!")
 
@@ -352,7 +353,7 @@ func _physics_process(delta: float) -> void:
 		_stop_horizontal_movement()
 
 	_move_with_trauma_boundary(delta)
-	if not moving and navigation_mode != NavigationMode.CURRENT:
+	if not moving:
 		_stop_walk_animation()
 		if navigation_mode == NavigationMode.SYBERIA and not mouse_down:
 			is_running = false
@@ -561,12 +562,14 @@ func _play_walk_animation() -> void:
 	if cat_animation_player == null:
 		return
 	if not cat_animation_player.is_playing():
-		cat_animation_player.play("cat_armature|walk")
-	cat_animation_player.speed_scale = 5.0 * (run_speed_multiplier if is_running else 1.0)
+		cat_animation_player.play("Walk_cat")
+	cat_animation_player.speed_scale = run_speed_multiplier if is_running else 1.0
 
 func _stop_walk_animation() -> void:
-	if cat_animation_player != null and cat_animation_player.current_animation == "cat_armature|walk":
+	if cat_animation_player != null and cat_animation_player.current_animation == "Walk_cat":
 		cat_animation_player.stop()
+		if cat_skeleton != null:
+			cat_skeleton.reset_bone_poses()
 
 func apply_fear_damage(amount: float, source_node: Node = null) -> void:
 	if is_critical_fear or amount <= 0.0:
@@ -710,6 +713,7 @@ func _update_fear_state() -> void:
 func _enter_critical_fear(_source_node: Node = null) -> void:
 	if is_critical_fear:
 		return
+	_stop_walk_animation()
 	last_fear_source_position = global_position
 	_activate_trauma_avoidance(null)
 	is_critical_fear = true
